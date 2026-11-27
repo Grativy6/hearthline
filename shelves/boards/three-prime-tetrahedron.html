@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Three-prime tetrahedron</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--foreground:#24332d;--muted-foreground:#5b6660;--border:#bfc6bf;--viz-series-1:#156059;--viz-series-2:#9a512b;--surface:#fffdf6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--viz-series-2:#efab79;--surface:#27312c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h1{font:600 clamp(1.7rem,4vw,2.7rem)/1.1 "STIX Two Text",Georgia,serif;margin:.8em 0 .65em}
+.viz-row,.viz-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.4rem}.viz-controls{align-items:end}.form-label{display:grid;gap:.3rem;flex:1 1 13rem}
+.form-select,.form-control,.btn{font:inherit;color:var(--foreground);background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.38rem .65rem}
+.form-range{margin:0;width:100%;accent-color:var(--viz-series-1);min-height:2.2rem}.form-label:has(output){display:block}.form-label:has(output) input{display:block}
+a{color:var(--viz-series-1)}footer{margin-top:2rem;line-height:1.7}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--viz-series-2);outline-offset:3px}
+.text-small{font-size:.8rem}.form-control{min-width:0;width:100%}h1{margin:.4em 0 .2em}.viz-controls .form-label{margin:0}.residue-plot text{font-family:inherit}output{font-variant-numeric:tabular-nums}footer{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+
+:root{--background:var(--bg);--card:var(--surface);--card-foreground:var(--foreground)}.form-range{width:100%;accent-color:var(--viz-series-1)}.text-small{font-size:.88em}.text-muted{color:var(--muted-foreground)}.tabular-nums{font-variant-numeric:tabular-nums}#three-prime-offset-value{margin-inline-start:.45em}footer{margin-top:1.5rem}
+#three-prime-title{font-family:"STIX Two Text",Georgia,serif;font-weight:500;margin:0}</style></head><body><main>
+<section id="three-prime-tetrahedron" aria-labelledby="three-prime-title">
+  <style>
+    #three-prime-tetrahedron { display: grid; gap: calc(var(--font-size-base) * .65); color: var(--foreground); }
+    #three-prime-tetrahedron .heading { display: grid; gap: calc(var(--font-size-base) * .25); }
+    #three-prime-tetrahedron .plot { display: block; width: 100%; height: auto; overflow: visible; }
+    #three-prime-tetrahedron .face { pointer-events: none; stroke: none; }
+    #three-prime-tetrahedron .back { fill: color-mix(in srgb, var(--foreground) 4%, transparent); }
+    #three-prime-tetrahedron .base { fill: color-mix(in srgb, var(--viz-series-1) 11%, transparent); }
+    #three-prime-tetrahedron .edge { stroke: color-mix(in srgb, var(--foreground) 49%, var(--background)); stroke-width: 1.1; pointer-events: none; }
+    #three-prime-tetrahedron .edge.far { stroke-dasharray: 3 4; }
+    #three-prime-tetrahedron .site { fill: var(--background); stroke: var(--foreground); stroke-width: 1.2; }
+    #three-prime-tetrahedron .site.active { fill: var(--viz-series-1); stroke: var(--viz-series-1); }
+    #three-prime-tetrahedron svg text { fill: var(--foreground); font-family: inherit; }
+    #three-prime-tetrahedron .halo { fill: none; stroke: var(--viz-series-1); stroke-width: 2.2; pointer-events: none; transition: transform .22s ease-out; }
+    #three-prime-tetrahedron .readings { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(var(--font-size-base) * .65); }
+    #three-prime-tetrahedron .readings span { white-space: nowrap; }
+    #three-prime-tetrahedron .readings output { margin-inline-start: .3em; font-weight: 500; }
+    #three-prime-tetrahedron .ticks { display: flex; justify-content: space-between; }
+    #three-prime-tetrahedron .control { display: grid; gap: calc(var(--font-size-base) * .25); }
+    @media (prefers-reduced-motion: reduce) { #three-prime-tetrahedron .halo { transition: none; } }
+  </style>
+  <div class="heading">
+    <h2 id="three-prime-title">Three-prime tetrahedron</h2>
+    <span class="text-muted text-small">Normalized exponents in the order 479, 535919, 665279</span>
+  </div>
+  <svg class="plot" role="img" aria-labelledby="three-prime-plot-title three-prime-plot-desc">
+    <title id="three-prime-plot-title">Four corners and six measured positions</title>
+    <desc id="three-prime-plot-desc">An oblique view of the three exponent coordinates. Four positions are corners, one bisects an edge and one lies inside the triangular base.</desc>
+    <g class="faces" aria-hidden="true"></g>
+    <g class="edges" aria-hidden="true"></g>
+    <g class="sites"></g>
+    <circle class="halo" r="9" aria-hidden="true"></circle>
+  </svg>
+  <div class="readings tabular-nums" aria-label="Current normalized exponents">
+    <span>479 <output data-probe="0">−1</output></span>
+    <span>535919 <output data-probe="1">−1</output></span>
+    <span>665279 <output data-probe="2">−1</output></span>
+  </div>
+  <div class="control">
+    <label class="form-label" for="three-prime-offset">Offset <output id="three-prime-offset-value" class="tabular-nums" for="three-prime-offset">0</output></label>
+    <input id="three-prime-offset" class="form-range" type="range" min="0" max="71" step="1" value="0" aria-describedby="three-prime-detail">
+    <div class="ticks text-small text-muted" aria-hidden="true"><span>0</span><span>71</span></div>
+  </div>
+  <div id="three-prime-detail" class="text-small" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const root = document.getElementById("three-prime-tetrahedron");
+      const plot = root.querySelector(".plot");
+      const slider = root.querySelector("input");
+      const number = root.querySelector("#three-prime-offset-value");
+      const detail = root.querySelector("#three-prime-detail");
+      const halo = plot.querySelector(".halo");
+      const groups = [6, 1, 36];
+      const primes = [479, 535919, 665279];
+      const ns = "http://www.w3.org/2000/svg";
+      const sign = v => v < 0 ? "−1" : v > 0 ? "+1" : "0";
+      const reading = t => groups.map(g => t % (2 * g) === 0 ? -1 : t % g === 0 ? 1 : 0);
+      const sites = [
+        {values: [-1,-1,-1], kind: "Corner", base: [1,0,0,0], dx: 0, dy: 23, anchor: "middle"},
+        {values: [-1,-1,1], kind: "Corner", base: [0,1,0,0], dx: 9, dy: -10, anchor: "start"},
+        {values: [1,-1,0], kind: "Corner", base: [0,0,1,0], dx: 0, dy: 23, anchor: "middle"},
+        {values: [0,1,0], kind: "Corner", base: [0,0,0,1], dx: 0, dy: -14, anchor: "middle"},
+        {values: [-1,-1,0], kind: "Edge midpoint", base: [.5,.5,0,0], dx: 9, dy: 2, anchor: "start"},
+        {values: [0,-1,0], kind: "Base interior", base: [.25,.25,.5,0], dx: 0, dy: 41, anchor: "middle"}
+      ];
+      const offsets = Array.from({length: 72}, (_, t) => reading(t).join(","));
+      const parts = sites.map(site => {
+        const tag = site.values.join(",");
+        const text = "(" + site.values.map(sign).join(", ") + ")";
+        const count = offsets.filter(k => k === tag).length;
+        const mark = document.createElementNS(ns, "circle");
+        const label = document.createElementNS(ns, "text");
+        mark.setAttribute("class", "site");
+        mark.setAttribute("r", "4");
+        mark.setAttribute("data-tooltip", site.kind + " " + text + " · " + count + " of 72 offsets");
+        label.textContent = text;
+        label.setAttribute("class", "text-small tabular-nums");
+        label.setAttribute("text-anchor", site.anchor);
+        label.setAttribute("aria-hidden", "true");
+        plot.querySelector(".sites").append(mark, label);
+        return {site, tag, count, mark, label};
+      });
+      const make = (group, name, css) => {
+        const el = document.createElementNS(ns, name);
+        el.setAttribute("class", css);
+        plot.querySelector(group).appendChild(el);
+        return el;
+      };
+      const faces = [
+        {el: make(".faces", "polygon", "face back"), vertices: [0,3,2]},
+        {el: make(".faces", "polygon", "face base"), vertices: [0,1,2]}
+      ];
+      const edges = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].map(([a,b]) =>
+        ({a, b, el: make(".edges", "line", a === 1 && b === 3 ? "edge far" : "edge")}));
+      let current = 0;
+      const renderState = () => {
+        const tag = offsets[current];
+        const active = parts.find(part => part.tag === tag);
+        number.textContent = String(current);
+        slider.value = String(current);
+        parts.forEach(part => part.mark.classList.toggle("active", part === active));
+        halo.style.transform = "translate(" + active.mark.getAttribute("cx") + "px," + active.mark.getAttribute("cy") + "px)";
+        active.site.values.forEach((value, i) => {
+          root.querySelector('[data-probe="' + i + '"]').textContent = sign(value);
+        });
+        detail.textContent = active.site.kind + " · " + active.count +
+          (active.count === 1 ? " matching offset" : " matching offsets") + " out of 72.";
+        slider.setAttribute("aria-valuetext", "Offset " + current + ". " +
+          primes.map((p,i) => p + " reads " + sign(active.site.values[i])).join(", "));
+      };
+      const layout = () => {
+        const width = Math.max(250, root.clientWidth);
+        const height = Math.max(216, Math.min(286, width * .45));
+        plot.setAttribute("viewBox", "0 0 " + width + " " + height);
+        const vertices = [[.13,.80],[.405,.49],[.87,.82],[.55,.13]].map(([x,y]) => [x*width,y*height]);
+        faces.forEach(face => face.el.setAttribute("points", face.vertices.map(i => vertices[i].join(",")).join(" ")));
+        edges.forEach(({a,b,el}) => ["x1","y1","x2","y2"].forEach((key,i) =>
+          el.setAttribute(key, String([...vertices[a],...vertices[b]][i]))));
+        parts.forEach(({site,mark,label}) => {
+          const [x,y] = [0,1].map(j => site.base.reduce((total, w, i) => total + w*vertices[i][j], 0));
+          mark.setAttribute("cx", String(x)); mark.setAttribute("cy", String(y));
+          label.setAttribute("x", String(x+site.dx)); label.setAttribute("y", String(y+site.dy));
+        });
+        renderState();
+      };
+      const readState = state => {
+        const n = state && state.modelContent && state.modelContent.offset;
+        if (Number.isInteger(n) && n >= 0 && n < 72) current = n;
+      };
+      readState(window.openai && window.openai.widgetState);
+      layout();
+      const observer = new ResizeObserver(layout);
+      observer.observe(root);
+      slider.addEventListener("input", () => {
+        current = Number(slider.value);
+        renderState();
+      });
+      slider.addEventListener("change", () => {
+        if (window.openai && window.openai.setWidgetState) {
+          window.openai.setWidgetState({modelContent: {offset: current}, privateContent: null}).catch(() => {});
+        }
+      });
+      window.addEventListener("openai:set_globals", e => {
+        if (e.detail && e.detail.globals && e.detail.globals.widgetState) {
+          readState(e.detail.globals.widgetState);
+          renderState();
+        }
+      });
+    })();
+  </script>
+</section>
+
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/marked-prime-collisions/the-three-prime-tetrahedron.md">Read the pencil proof</a><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/boards/README.md">More boards</a></footer>
+</main></body></html>

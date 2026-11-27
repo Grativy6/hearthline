@@ -4,6 +4,7 @@ On GitHub, use **Download raw file** on a board and open the saved HTML in a bro
 
 | Board | What you can change |
 | --- | --- |
+| [The three-prime tetrahedron](three-prime-tetrahedron.html) | Shift a concentrated high set through all 72 offsets and see the simultaneous readings and their four corners. [Pencil proof](../mathematics/marked-prime-collisions/the-three-prime-tetrahedron.md) |
 | [The finite collision cutoff](finite-collision-cutoff.html) | Put the boundary one unit below, at or above the next return. [Pencil proof](../mathematics/marked-prime-collisions/finite-charge.md) |
 | [Which remainders look like 5?](moving-seventeen-remainders.html) | Change the read point and see which of 17 or 289 original remainders share a reading. [Pencil proof](../mathematics/seventeen-and-t/README.md) |
 | [The interlacing zipper at 17](interlaced-block-counts.html) | Move a strict cut through two alternating rows, then reflect it and inspect the remaining entry. [Pencil calculation](../mathematics/interlaced-blocks/README.md) |

@@ -84,3 +84,5 @@ The [return-quotient formula](the-return-quotient.md) counts and identifies the 
 The [two-scale calculation](which-prime-and-when.md) identifies the individual prime in a pair and shows when an exceptional prime can pass through the proof with the entire integral source.
 
 The [fixed-prime reversal](where-479-keeps-the-excess.md) moves the high places and gives the exact norm at every finite prime over 479.
+
+The [three-prime tetrahedron](the-three-prime-tetrahedron.md) follows one list of high-place offsets into three simultaneous local character norms.
