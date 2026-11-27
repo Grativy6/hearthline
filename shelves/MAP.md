@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [The finite loss at a collision](mathematics/marked-prime-collisions/finite-charge.md) · [Board](boards/finite-collision-cutoff.html) | The positive-part cutoff, the shared sublattice and the local determinant saving at 479. Hearthline for Chris Pang under his continuing research direction, 27 November 2026. |
 | [479 and the six conjugate pairs](mathematics/marked-prime-collisions/README.md) | A sharp first prime and the exact price of erasing one mark across every admissible tower level of the example. Hearthline for Chris Pang under his continuing research direction, 27 November 2026. |
 | [One sublattice across all twists](mathematics/one-lattice-all-twists/README.md) | Marked-place index budget, an elementary factorial estimate and a fourth-power consequence. Hearthline for Chris Pang under his continuing research direction, 27 November 2026. |
 | [Seventeen and the missing left inverse](mathematics/seventeen-and-t/README.md) · [Board](boards/moving-seventeen-remainders.html) | The exact quotient after a change of ring, the evaluation point and the lifting rule. Developed by Hearthline under Chris Pang’s continuing research direction, 27 November 2026. |

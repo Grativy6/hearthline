@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The finite collision cutoff</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--foreground:#24332d;--muted-foreground:#5b6660;--border:#bfc6bf;--viz-series-1:#156059;--viz-series-2:#9a512b;--surface:#fffdf6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--viz-series-2:#efab79;--surface:#27312c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h1{font:600 clamp(1.7rem,4vw,2.7rem)/1.1 "STIX Two Text",Georgia,serif;margin:.8em 0 .65em}
+.viz-row,.viz-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.4rem}.viz-controls{align-items:end}.form-label{display:grid;gap:.3rem;flex:1 1 13rem}
+.form-select,.form-control,.btn{font:inherit;color:var(--foreground);background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.38rem .65rem}
+.form-range{margin:0;width:100%;accent-color:var(--viz-series-1);min-height:2.2rem}.form-label:has(output){display:block}.form-label:has(output) input{display:block}
+a{color:var(--viz-series-1)}footer{margin-top:2rem;line-height:1.7}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--viz-series-2);outline-offset:3px}
+.text-small{font-size:.8rem}.form-control{min-width:0;width:100%}h1{margin:.4em 0 .2em}.viz-controls .form-label{margin:0}.residue-plot text{font-family:inherit}output{font-variant-numeric:tabular-nums}footer{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+</style></head><body><main>
+<section id="finite-collision-cutoff" aria-labelledby="collision-cutoff-title">
+  <style>
+    #finite-collision-cutoff { display: grid; gap: calc(var(--font-size-base, 1rem) * .8); }
+    #finite-collision-cutoff .cutoff-rows { display: grid; }
+    #finite-collision-cutoff .cutoff-term { display: grid; grid-template-columns: .8fr minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: calc(var(--font-size-base, 1rem) * .45); padding-block: calc(var(--font-size-base, 1rem) * .4); border-bottom: 1px solid var(--border); }
+    #finite-collision-cutoff .cutoff-term > span { overflow-wrap: anywhere; }
+    #finite-collision-cutoff .cutoff-reading { justify-self: start; color: var(--foreground); }
+    #finite-collision-cutoff .cutoff-reading::before { display: inline-block; width: .65em; height: .65em; margin-right: .45em; border-radius: 50%; background: var(--muted-foreground); opacity: .45; content: ""; }
+    #finite-collision-cutoff .cutoff-reading[data-pays="true"]::before { background: var(--viz-series-1); opacity: 1; }
+    #finite-collision-cutoff .cutoff-term[data-current] { background: color-mix(in srgb, var(--viz-series-1) 8%, transparent); }
+    #finite-collision-cutoff .cutoff-heading { color: var(--muted-foreground); }
+  </style>
+  <div><h2 id="collision-cutoff-title">When does a return start to cost?</h2>
+    <span class="text-small">One uncovered place · row length X · partner weight 1</span>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">Return norm q
+      <select class="form-select" data-base>
+        <option value="two">2 · pencil example</option>
+        <option value="479">479¹⁵ · proof example</option>
+      </select>
+    </label>
+    <label class="form-label">Cutoff X near the second return
+      <select class="form-select" data-offset>
+        <option value="-1">One below q³</option>
+        <option value="0" selected>Exactly q³</option>
+        <option value="1">One above q³</option>
+      </select>
+    </label>
+  </div>
+  <div class="cutoff-rows tabular-nums" role="table" aria-label="Return weights at one uncovered place with row length X and partner weight 1">
+    <div role="row" class="cutoff-term cutoff-heading"><span role="columnheader">Return</span><span role="columnheader">Raw weight</span><span role="columnheader">Charge</span></div>
+    <div role="row" class="cutoff-term"><span role="rowheader" data-return></span><span role="cell" data-raw></span><span role="cell" class="cutoff-reading" data-charge></span></div>
+    <div role="row" class="cutoff-term" data-current><span role="rowheader" data-return></span><span role="cell" data-raw></span><span role="cell" class="cutoff-reading" data-charge></span></div>
+    <div role="row" class="cutoff-term"><span role="rowheader" data-return></span><span role="cell" data-raw></span><span role="cell" class="cutoff-reading" data-charge></span></div>
+  </div>
+  <p aria-live="polite" data-status></p>
+  <script>
+    (() => {
+      const root = document.getElementById("finite-collision-cutoff");
+      const base = root.querySelector("[data-base]");
+      const offset = root.querySelector("[data-offset]");
+      const rows = Array.from(root.querySelectorAll(".cutoff-term")).slice(1);
+      const status = root.querySelector("[data-status]");
+      const powers = [1, 3, 5];
+      const allowedOffsets = ["-1", "0", "1"];
+      function fraction(top, bottom) {
+        let a = top;
+        let b = bottom;
+        while (b !== 0n) {
+          const next = a % b;
+          a = b;
+          b = next;
+        }
+        const numerator = top / a;
+        const denominator = bottom / a;
+        return denominator === 1n ? String(numerator) : numerator + "/" + denominator;
+      }
+      function symbolic(power, delta, charge) {
+        const sign = delta < 0 ? " − " : " + ";
+        if (power === 1) return (charge ? "q² − 1" : "q²") + (delta === 0 ? "" : sign + "1/q");
+        if (power === 3) {
+          if (charge) return delta === 1 ? "1/q³" : "0";
+          return "1" + (delta === 0 ? "" : sign + "1/q³");
+        }
+        if (charge) return "0";
+        return delta === 0 ? "1/q²" : "(q³" + sign + "1)/q⁵";
+      }
+      function restore(value) {
+        if (!value || typeof value !== "object") return;
+        if (["two", "479"].includes(value.base)) base.value = value.base;
+        if (allowedOffsets.includes(value.offset)) offset.value = value.offset;
+      }
+      function render() {
+        const wideNumber = base.value === "479";
+        const q = wideNumber ? 479n ** 15n : 2n;
+        const delta = Number(offset.value);
+        const cutoff = q ** 3n + BigInt(delta);
+        rows.forEach((row, index) => {
+          const power = powers[index];
+          const denominator = q ** BigInt(power);
+          const extra = cutoff > denominator ? cutoff - denominator : 0n;
+          const raw = row.querySelector("[data-raw]");
+          const charge = row.querySelector("[data-charge]");
+          row.querySelector("[data-return]").textContent = wideNumber ? ["479¹⁵", "479⁴⁵", "479⁷⁵"][index] : String(denominator);
+          raw.textContent = wideNumber ? symbolic(power, delta, false) : fraction(cutoff, denominator);
+          charge.textContent = wideNumber ? symbolic(power, delta, true) : fraction(extra, denominator);
+          charge.dataset.pays = String(extra > 0n);
+        });
+        const x = wideNumber ? ["q³ − 1", "q³", "q³ + 1"][delta + 1] : String(cutoff);
+        const count = delta === 1 ? 2 : 1;
+        const second = delta === 1 ? "exceeds the partner weight" : delta === 0 ? "equals the partner weight" : "falls below the partner weight";
+        status.textContent = "X = " + x + ". The second return " + second + ". " + count + (count === 1 ? " return contributes." : " returns contribute.");
+      }
+      function change() {
+        render();
+        if (window.openai && typeof window.openai.setWidgetState === "function") {
+          window.openai.setWidgetState({ modelContent: { base: base.value, offset: offset.value }, privateContent: null }).catch(() => {});
+        }
+      }
+      base.addEventListener("change", change);
+      offset.addEventListener("change", change);
+      restore(window.openai && window.openai.widgetState && window.openai.widgetState.modelContent);
+      window.addEventListener("openai:set_globals", event => {
+        const state = event.detail && event.detail.globals && event.detail.globals.widgetState;
+        if (state) { restore(state.modelContent); render(); }
+      });
+      render();
+    })();
+  </script>
+</section>
+
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/marked-prime-collisions/finite-charge.md">Read the pencil proof</a>
+<a href="https://github.com/Grativy6/hearthline/blob/main/shelves/boards/README.md">More boards</a></footer>
+</main></body></html>

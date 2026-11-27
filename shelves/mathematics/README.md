@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| When does a return still cost a power of the prime? | [The finite long-row charge](marked-prime-collisions/finite-charge.md) · [Move the cutoff](../boards/finite-collision-cutoff.html) |
 | Which prime can carry the first collision, and what does one mark cover? | [479 and the six conjugate pairs](marked-prime-collisions/README.md) |
 | How much does one sublattice cost across all twists? | [A sharper Theorem A(b) and a finite prime-remainder bound](one-lattice-all-twists/README.md) |
 | How many modular remainders survive a change of ring? | [Seventeen and the missing left inverse](seventeen-and-t/README.md) · [Move the read point](../boards/moving-seventeen-remainders.html) |
