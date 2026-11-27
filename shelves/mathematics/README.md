@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| Can the same finite prime read opposite extremes with the same level and ranks? | [Move the weights and read the same prime again](marked-prime-collisions/where-479-keeps-the-excess.md) |
 | Can one exceptional prime change which proof step it needs? | [The same prime at two scales](marked-prime-collisions/which-prime-and-when.md) |
 | Can the same base residue call for one operator or thirty-six? | [The integer left by the first return](marked-prime-collisions/the-return-quotient.md) |
 | When does a return still cost a power of the prime? | [The finite long-row charge](marked-prime-collisions/finite-charge.md) · [Move the cutoff](../boards/finite-collision-cutoff.html) |

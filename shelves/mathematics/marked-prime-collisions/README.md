@@ -82,3 +82,5 @@ The [finite-charge calculation](finite-charge.md) follows the weight cutoff into
 The [return-quotient formula](the-return-quotient.md) counts and identifies the pairs for any exceptional prime. Two primes with the same base class give one member in a full mark and 36 in another.
 
 The [two-scale calculation](which-prime-and-when.md) identifies the individual prime in a pair and shows when an exceptional prime can pass through the proof with the entire integral source.
+
+The [fixed-prime reversal](where-479-keeps-the-excess.md) moves the high places and gives the exact norm at every finite prime over 479.
