@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Two zeroes on the tape</title>
+<style>:root{--font-size-base:16px;--foreground:#28342f;--muted-foreground:#525e58;--border:#a7b0a7;--viz-series-1:#12625d;--viz-series-2:#a24e25;color:var(--foreground);background:#fbf8ee;font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}body{margin:0 auto;max-width:56rem;padding:1.5rem}nav{margin-bottom:1rem}nav a{color:#205a53;margin-right:1.2rem}button,input,select{font:inherit}svg{max-width:100%}</style></head><body><div id="two-zeros-on-the-tape" aria-label="Three ways to read the same three bytes">
+  <style>
+    #two-zeros-on-the-tape {display:grid;gap:calc(var(--font-size-base) * .75)}
+    #two-zeros-on-the-tape table {width:100%;table-layout:fixed}
+    #two-zeros-on-the-tape th:first-child {width:31%}
+    #two-zeros-on-the-tape th, #two-zeros-on-the-tape td {overflow-wrap:anywhere;text-align:left;vertical-align:middle}
+    #two-zeros-on-the-tape td[data-role="cargo"] {background:color-mix(in srgb, var(--viz-series-1) 12%, transparent)}
+    #two-zeros-on-the-tape td[data-role="stop"] {background:color-mix(in srgb, var(--viz-series-2) 18%, transparent)}
+    #two-zeros-on-the-tape td[data-role="pending"] {color:var(--muted-foreground)}
+    #two-zeros-on-the-tape .register {font-family:ui-monospace,monospace;word-break:normal}
+  </style>
+  <div class="viz-controls">
+    <label class="form-label">Tape
+      <select class="form-select" data-id="tape">
+        <option value="counted">1 · 0 · 0</option>
+        <option value="letters">A · zero · B</option>
+      </select>
+    </label>
+  </div>
+  <table class="table table-sm">
+    <caption class="sr-only">Each column is a byte. The rows show what the count reader, the zero-terminated reader and the reversible byte register do with it.</caption>
+    <thead><tr><th scope="col">Receiver</th><th scope="col" data-byte="0">1</th><th scope="col" data-byte="1">0</th><th scope="col" data-byte="2">0</th></tr></thead>
+    <tbody>
+      <tr data-reader="counted"><th scope="row">Count, then cargo</th><td></td><td></td><td></td></tr>
+      <tr data-reader="terminated"><th scope="row">Stop at zero</th><td></td><td></td><td></td></tr>
+      <tr data-reader="carried"><th scope="row">Framed hex</th><td class="register"></td><td class="register"></td><td class="register"></td></tr>
+    </tbody>
+  </table>
+  <div class="viz-row">
+    <button class="btn" data-id="back" type="button">Step back</button>
+    <button class="btn btn-primary" data-id="step" type="button">Read next</button>
+    <button class="btn btn-ghost" data-id="flip" aria-pressed="false" type="button">Reverse</button>
+  </div>
+  <p aria-live="polite" data-id="status"></p>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("two-zeros-on-the-tape");
+  const field = name => root.querySelector('[data-id="' + name + '"]');
+  const sets = {counted: [1, 0, 0], letters: [65, 0, 66]};
+  const keys = ["counted", "terminated", "carried"];
+  const names = bytes => bytes.length ? "[" + bytes.join(", ") + "]" : "[]";
+  const display = n => n === 65 ? "A (65)" : n === 66 ? "B (66)" : String(n);
+  let selected = "counted", reversed = false, step = 2;
+  function restore(saved) {
+    if (!saved || !saved.privateContent) return;
+    const s = saved.privateContent;
+    if (!Object.prototype.hasOwnProperty.call(sets, s.tape)) return;
+    if (!Number.isInteger(s.step) || s.step < 0 || s.step > 3 || typeof s.reversed !== "boolean") return;
+    selected = s.tape; step = s.step; reversed = s.reversed;
+  }
+  function draw() {
+    const tape = [...sets[selected]];
+    if (reversed) tape.reverse();
+    field("tape").value = selected;
+    field("back").disabled = step === 0;
+    field("step").textContent = step === 3 ? "Read again" : "Read next";
+    field("flip").setAttribute("aria-pressed", String(reversed));
+    let remaining = 0, endCount = false, endZero = false, register = 1;
+    function cell(reader, i, label, role) {
+      const td = root.querySelector('[data-reader="' + reader + '"]').cells[i + 1];
+      td.textContent = label; td.dataset.role = role;
+    }
+    tape.forEach((n, i) => {
+      root.querySelector('[data-byte="' + i + '"]').textContent = display(n);
+      if (i >= step) {
+        keys.forEach(key => cell(key, i, "·", "pending"));
+        return;
+      }
+      if (endCount) cell("counted", i, "Unread", "pending");
+      else if (remaining > 0) {
+        --remaining; cell("counted", i, "Cargo " + n, "cargo");
+      } else if (n === 0) {
+        endCount = true; cell("counted", i, "Stop", "stop");
+      } else {
+        remaining = n; cell("counted", i, "Count " + n, "count");
+      }
+      if (endZero) cell("terminated", i, "Unread", "pending");
+      else if (n === 0) {
+        endZero = true; cell("terminated", i, "Stop", "stop");
+      } else {
+        cell("terminated", i, "Cargo " + n, "cargo");
+      }
+      register = 256 * register + n;
+      const hex = register.toString(16).toUpperCase().padStart(2 * (i + 2), "0").match(/../g);
+      cell("carried", i, hex.join(" "), "register");
+    });
+    let remainder = register;
+    const recovered = [];
+    while (remainder !== 1) {
+      recovered.unshift(remainder % 256);
+      remainder = Math.floor(remainder / 256);
+    }
+    let state = "Unpacked from hex " + names(recovered) + ".";
+    if (step === 0) state = "Empty cargo. The reversible register starts at 01.";
+    else if (remaining > 0) state += " The count reader is waiting for " + remaining + " more.";
+    field("status").textContent = state;
+  }
+  function update() {
+    draw();
+    const api = window.openai;
+    if (api && typeof api.setWidgetState === "function") {
+      api.setWidgetState({modelContent: {tape: selected, reversed, step}, privateContent: {tape: selected, reversed, step}}).catch(() => {});
+    }
+  }
+  field("back").addEventListener("click", () => {step = Math.max(0, step - 1); update();});
+  field("step").addEventListener("click", () => {step = step === 3 ? 0 : step + 1; update();});
+  field("flip").addEventListener("click", () => {reversed = !reversed; update();});
+  field("tape").addEventListener("change", e => {selected = e.target.value; reversed = false; step = 2; update();});
+  restore(window.openai && window.openai.widgetState);
+  window.addEventListener("openai:set_globals", e => {
+    if (e.detail && e.detail.globals && e.detail.globals.widgetState) {restore(e.detail.globals.widgetState); draw();}
+  });
+  draw();
+})();
+</script>
+
+</body></html>

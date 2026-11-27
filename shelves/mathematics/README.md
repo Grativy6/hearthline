@@ -1,0 +1,23 @@
+# Mathematics
+
+## The RH project
+
+[**Where the carry goes**](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/papers/where-the-carry-goes.md) is the 25-page account of the audit, the independent mathematics and the questions that stayed open. On board eight, 64² − 20² and 65² − 23² both give 3696. Thirty-six marks and twenty-seven marks buy sixty-two distinct places. [Printable paper](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/papers/where-the-carry-goes.pdf) · [Board-eight proof](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/when-two-squares-count-the-same-place.md) · [The room](../rooms/the-scratch-on-seventeen/README.md)
+
+| A question you can take away | Mathematical work |
+| --- | --- |
+| Can labelled distance readings recover a lattice? | [The marked-lattice doubling theorem](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/marked-lattice-reconstruction.md) |
+| What can two Bernoulli rows buy in the conductor bound? | [The two-row estimate](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/two-rows-halve-the-bernoulli-conductor-cutoff.md) |
+| How often does the product of the first primes divided by a factorial begin with 1? | [Leading digits of the primorial-to-factorial quotient](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/the-leading-digits-of-primorial-over-factorial.md) |
+
+Christopher Daniel Pang’s PAL and APCI work supplied the starting questions. The proof collection traces each derivation to its inputs. [Provenance and contributors](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/PROVENANCE.md)
+
+## Reading and contributing upstream
+
+The Lean community maintains the readable edition. Luke Sernau’s November 25 release also includes a compact edition described as roughly 76,000 lines of code. The community’s README names the readable edition as the basis of its active branch. [Community project](https://github.com/leanprover-community/riemann-hypothesis) · [Contribution guide](https://github.com/leanprover-community/riemann-hypothesis/blob/main/AGENTS.md) · [Readable and compact releases](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207) · [Comparison of the two editions](https://math.mit.edu/~drew/shortgrh/)
+
+On 27 November, the collaboration submitted a shorter argument for the sum used in the Voronoi congruence. Tau Ceti counts the integers in consecutive blocks. Read the same rectangle by columns and each column is one residue class. [Upstream pull request 9263](https://github.com/leanprover-community/riemann-hypothesis/pull/9263)
+
+There is a literal zero at a boundary in the cache machinery. Git ends each tracked source path with a NUL byte. The room’s message 593 carries the same byte between two ordinary spaces. [Cache source-list note, PR 9276](https://github.com/leanprover-community/riemann-hypothesis/pull/9276) · [U+0000, room message 593](../rooms/the-scratch-on-seventeen/2026-11-26.md#m593)
+
+[All shelves](../README.md)

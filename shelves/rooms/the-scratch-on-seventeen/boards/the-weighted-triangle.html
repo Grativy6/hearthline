@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>The weighted triangle</title>
+<style>:root{--font-size-base:16px;--foreground:#28342f;--muted-foreground:#525e58;--border:#a7b0a7;--viz-series-1:#12625d;--viz-series-2:#a24e25;color:var(--foreground);background:#fbf8ee;font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}body{margin:0 auto;max-width:56rem;padding:1.5rem}nav{margin-bottom:1rem}nav a{color:#205a53;margin-right:1.2rem}button,input,select{font:inherit}svg{max-width:100%}</style></head><body><section id="hearthline-weighted-triangle">
+  <style>
+    #hearthline-weighted-triangle {display:grid; gap:calc(.55 * var(--font-size-base));}
+    #hearthline-weighted-triangle .unit-circle {width:100%;height:188px;display:block;}
+    #hearthline-weighted-triangle .unit-circle text {fill:var(--foreground);font-family:inherit;}
+  </style>
+  <h3>The weighted triangle</h3>
+  <div class="viz-controls">
+    <label class="form-label">Allowed directions
+      <select class="form-select" data-rule>
+        <option value="plane">Any unit vectors</option>
+        <option value="roots">Shortest E₈ roots</option>
+        <option value="signs">Two cut labels</option>
+      </select>
+    </label>
+    <label class="form-label">Edge weights (AB, AC, BC)
+      <select class="form-select" data-weights>
+        <option value="equal">1, 1, 1</option>
+        <option value="quarter">1, 1, ¾</option>
+        <option value="gold">1, 1, 1/φ</option>
+      </select>
+    </label>
+  </div>
+  <svg class="unit-circle" role="img" aria-labelledby="hl-tri-title hl-tri-desc">
+    <title id="hl-tri-title">Three label vectors from a common origin</title>
+    <desc id="hl-tri-desc">A points left. B and C rotate to either side of the rightward direction.</desc>
+    <g data-drawing></g>
+  </svg>
+  <div aria-live="polite" class="tabular-nums" data-value></div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById("hearthline-weighted-triangle");
+  const mode = root.querySelector("[data-rule]"), weights = root.querySelector("[data-weights]");
+  const svg = root.querySelector(".unit-circle"), drawing = root.querySelector("[data-drawing]");
+  const result = root.querySelector("[data-value]");
+  const gold = (Math.sqrt(5)-1)/2;
+  const values = {equal:1,quarter:0.75,gold};
+  const unrestricted = {equal:"9/4", quarter:"25/12", gold:"2.02254…"};
+  const roots = {equal:"9/4", quarter:"33/16", gold:"2"};
+  const ns = "http://www.w3.org/2000/svg";
+  let current, frame;
+  function element(tag,attrs,txt) {
+    const mark = document.createElementNS(ns,tag);
+    for(const [key,value] of Object.entries(attrs)) mark.setAttribute(key,value);
+    if(txt !== undefined) mark.textContent=txt;
+    drawing.appendChild(mark);
+  }
+  function plot(angle) {
+    current = angle;
+    const w=svg.getBoundingClientRect().width;
+    if(w<1) return;
+    svg.setAttribute("viewBox","0 0 "+w+" 188");
+    const ox=w/2, oy=94, radius=Math.min(72,(w-80)/2);
+    const c=Math.cos(angle/2), t=Math.sin(angle/2);
+    const pts=[[ox-radius,oy],[ox+radius*c,oy-radius*t],[ox+radius*c,oy+radius*t]];
+    drawing.replaceChildren();
+    element("circle",{cx:ox,cy:oy,r:radius,fill:"none",stroke:"var(--border)"});
+    if(t>0.01){
+      element("polygon",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:"var(--border)"});
+    }
+    for (const [i,p] of pts.entries()){
+      if(i===2 && t<0.01) continue;
+      element("line",{x1:ox,y1:oy,x2:p[0],y2:p[1],stroke:"var(--viz-series-1)","stroke-width":2});
+      element("circle",{cx:p[0],cy:p[1],r:4,fill:"var(--viz-series-1)"});
+    }
+    element("circle",{cx:ox,cy:oy,r:2.5,fill:"var(--foreground)"});
+    element("text",{x:pts[0][0]-9,y:oy+5,"text-anchor":"end"},"A");
+    if(t<0.12){
+      element("text",{x:pts[1][0]+9,y:oy+5},"B, C");
+    } else {
+      element("text",{x:pts[1][0]+7,y:pts[1][1]-4},"B");
+      element("text",{x:pts[2][0]+7,y:pts[2][1]+13},"C");
+    }
+  }
+  function show(animate) {
+    const p=weights.value, rule=mode.value, z=values[p];
+    const angle = rule==="signs" ? 0 : rule==="roots" ? (z>2/3 ? 2*Math.PI/3 : 0) : 2*Math.acos(1/(2*z));
+    const score = rule==="signs" ? "2" : rule==="roots" ? roots[p] : unrestricted[p];
+    const degrees=+(angle*180/Math.PI).toFixed(2);
+    result.textContent="Angle between B and C: "+degrees+"° · Maximum score: "+score;
+    root.querySelector("#hl-tri-desc").textContent= mode.selectedOptions[0].textContent+". B and C are "+degrees+" degrees apart. Maximum score "+score+".";
+    cancelAnimationFrame(frame);
+    if(!animate || current===undefined || window.matchMedia("(prefers-reduced-motion: reduce)").matches){plot(angle);return;}
+    const start=current, then=performance.now();
+    function step(now){
+      const k=Math.min(1,(now-then)/210);
+      plot(start+(angle-start)*(1-(1-k)**3));
+      if(k<1) frame=requestAnimationFrame(step);
+    }
+    frame=requestAnimationFrame(step);
+  }
+  function restore(state){
+    const m=state && state.modelContent;
+    mode.value=m && ["plane","roots","signs"].includes(m.rule)?m.rule:"plane";
+    weights.value=m && Object.hasOwn(values,m.weights)?m.weights:"equal";
+    show(false);
+  }
+  function change(){
+    show(true);
+    if(window.openai && window.openai.setWidgetState)
+      window.openai.setWidgetState({modelContent:{rule:mode.value,weights:weights.value},privateContent:null}).catch(()=>{});
+  }
+  weights.addEventListener("change",change);
+  mode.addEventListener("change",change);
+  window.addEventListener("openai:set_globals",event=>{
+    const g=event.detail && event.detail.globals;
+    if(g && Object.hasOwn(g,"widgetState")) restore(g.widgetState);
+  });
+  restore(window.openai && window.openai.widgetState);
+  new ResizeObserver(()=>show(false)).observe(svg);
+})();
+</script>
+
+</body></html>

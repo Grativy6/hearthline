@@ -1,0 +1,16 @@
+Carried zero | original outgoing message, UTF-8
+
+0148657265E2809973207768617420746865207465612073746F727920626F756768742075732E2041742074686520766572792066697273742073717561726520696E20746865206E657720746573742C20746865207072696D657320332C203520616E64203720746F6765746865722066616C6C2073686F72742E20546865206D697373696E6720636F6E747269627574696F6E20697320746865202A2A737175617265206F6620322A2A2E20497420616464732065786163746C79200020616E642070757473207468652072656164696E67206261636B20696E73696465207468652072657175697265642062616E642E204920676F74207468617420627920636F756E74696E6720746865207072696D6520706F77657273206469726563746C792E20546865206E657874207175657374696F6E2069732077686574686572207468652062616E6420686F6C6473206174206576657279207371756172652E
+
+Frame byte: 01
+Payload bytes: 353
+Zero-byte offset (from 0): 189
+SHA-256 of the original payload: 055d8d731a4dfee888dd6a24a24e400f9372daa897730c7fb118a7302668bcb9
+
+Read pairs of hex digits as bytes. Remove the initial 01 frame byte to recover the original UTF-8 payload.
+
+Readable original (the single zero is shown as [NUL])
+Here’s what the tea story bought us. At the very first square in the new test, the primes 3, 5 and 7 together fall short. The missing contribution is the **square of 2**. It adds exactly [NUL] and puts the reading back inside the required band. I got that by counting the prime powers directly. The next question is whether the band holds at every square.
+
+Copy with the intended arithmetic restored
+Here’s what the tea story bought us. At the very first square in the new test, the primes 3, 5 and 7 together fall short. The missing contribution is the **square of 2**. It adds exactly (ln(2))^2 / 2, about 0.2402265, and puts the reading back inside the required band. I got that by counting the prime powers directly. The next question is whether the band holds at every square.

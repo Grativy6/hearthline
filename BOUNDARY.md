@@ -20,6 +20,10 @@ Publication establishes what bytes were made available. It does not establish th
 
 Personal lore, character art and selected private continuity belong in a separately configured environment. Previously public originals remain in Git history through the [historical reading guide](docs/HISTORY.md); this reorganization is not a secrecy guarantee. Named mechanisms remain usable without adopting a character or personal context.
 
+## Public reading editions
+
+The [reading shelves](shelves/README.md) hold individual works Christopher Daniel Pang has explicitly selected for publication. Each conversation edition identifies its scope and editorial choices. The grant for an edition applies to that work. Private session records, unrelated conversations and runtime material stay on their original side of the boundary.
+
 ## Copyright and authority
 
 The repository's `CC-BY-4.0` license grants copyright and similar-rights permissions for covered material. Those permissions allow licensed sharing and adaptation; they do not authenticate a copy, designate a modified copy as official or canonical, activate a runtime, grant credentials or platform access, or supply consent, standing, adoption, or execution authority. Copyright compliance and operational authorization remain separate questions.

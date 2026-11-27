@@ -16,6 +16,7 @@ paths, and the next cohort begins here.
 
 | ID | Date | Disposition | Summary | Full record |
 |---|---|---|---|---|
+| `HLP-000035` | 2026-11-27 | `PUBLIC_READING_SHELVES` | Open the public reading shelves with the authorized edition of the RH conversation, its mathematics and its boards. | [Record](docs/changelog/2026-11-27-hlp-000035-public-reading-shelves.md) |
 | `HLP-000034` | 2026-10-12 | `PUBLIC_LAB_ORGANIZATION` | Separate the public toolkit and formal work from personal portrayal; preserve originals and historical routes. | [Record](docs/changelog/2026-10-12-hlp-000034-public-lab-organization.md) |
 | `HLP-000033` | 2026-10-12 | `FORMAL_COMPANION` | Share CPX v0.6 selected formal targets, exact proof sources and scoped Lean evidence. | [Record](docs/changelog/2026-10-12-hlp-000033-cpx-formal-companion.md) |
 | `HLP-000032` | 2026-09-22 | `MCP_CONTINUITY_SUCCESSOR` | Add PAL v2.4 work recovery and resource reviews while preserving earlier profiles, current-grant checks and append-only history. | [Record](docs/changelog/2026-09-22-hlp-000032-pal24-continuity.md) |

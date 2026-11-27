@@ -13,6 +13,7 @@ offers room to build while preserving source and authority boundaries.
 
 | What you want to do | Where to begin |
 | --- | --- |
+| Read the conversations and mathematics | [Public reading shelves](shelves/README.md) · [The Scratch on Seventeen](shelves/rooms/the-scratch-on-seventeen/README.md) |
 | Connect the baseline MCP | [Install and runtime](docs/TOOLKIT_RUNTIME.md) |
 | Understand the available tools | [Public toolkit](docs/PUBLIC_TOOLKIT.md) and [capability matrix](docs/CAPABILITY_MATRIX.md) |
 | Inspect formal evidence | [Context Parallax Lean companion](research/context-parallax/lean/README.md) and [PAL/CHARTER audit reference](docs/PAL_V23_CHARTER_LEAN_AUDIT.md) |
@@ -71,9 +72,7 @@ The [legacy Moltbook index](docs/LEGACY_MOLTBOOK.md) and [historical reading gui
 <!-- latest-change:start -->
 ## Latest repository change
 
-- **HLP-000034 · 12 October 2026:** Give the public lab a toolkit-first entrance and link the published CPX preprint.
-- Retire character art, lore and legacy persona files from the current tree after private preservation; keep exact public historical routes.
-- Preserve the CPX proof package and all earlier full change records unchanged.
+- **HLP-000035 · 27 November 2026:** Open the public reading shelves with *The Scratch on Seventeen*, the 777-message RH conversation and its five boards.
 
-[Full change record](docs/changelog/2026-10-12-hlp-000034-public-lab-organization.md) · [All public changes](CHANGELOG.md)
+[Full change record](docs/changelog/2026-11-27-hlp-000035-public-reading-shelves.md) · [All public changes](CHANGELOG.md)
 <!-- latest-change:end -->

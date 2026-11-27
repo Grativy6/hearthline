@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Moving prime gaps</title>
+<style>:root{--font-size-base:16px;--foreground:#28342f;--muted-foreground:#525e58;--border:#a7b0a7;--viz-series-1:#12625d;--viz-series-2:#a24e25;color:var(--foreground);background:#fbf8ee;font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}body{margin:0 auto;max-width:56rem;padding:1.5rem}nav{margin-bottom:1rem}nav a{color:#205a53;margin-right:1.2rem}button,input,select{font:inherit}svg{max-width:100%}</style></head><body><section id="pal-moving-prime-gaps" aria-labelledby="pmg-title">
+  <style>
+    #pal-moving-prime-gaps { display: grid; gap: calc(var(--font-size-base) * .85); }
+    #pal-moving-prime-gaps .pmg-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    #pal-moving-prime-gaps .pmg-slot { min-width: 0; display: grid; justify-items: center; gap: calc(var(--font-size-base) * .22); }
+    #pal-moving-prime-gaps .pmg-track { width: 100%; display: flex; align-items: center; }
+    #pal-moving-prime-gaps .pmg-track::before, #pal-moving-prime-gaps .pmg-track::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    #pal-moving-prime-gaps .pmg-slot:first-child .pmg-track::before, #pal-moving-prime-gaps .pmg-slot:last-child .pmg-track::after { visibility: hidden; }
+    #pal-moving-prime-gaps .pmg-mark { width: 1.65em; height: 1.65em; flex: none; }
+    #pal-moving-prime-gaps .pmg-mark circle { fill: none; stroke: var(--muted-foreground); stroke-width: 1.6; }
+    #pal-moving-prime-gaps .pmg-prime circle { fill: var(--viz-series-1); stroke: var(--viz-series-1); }
+    #pal-moving-prime-gaps .pmg-legend, #pal-moving-prime-gaps .pmg-totals { display: flex; flex-wrap: wrap; gap: .35em 1.4em; }
+    #pal-moving-prime-gaps .pmg-label { display: inline-flex; align-items: center; gap: .35em; }
+    #pal-moving-prime-gaps .pmg-label .pmg-mark { width: 1em; height: 1em; }
+    #pal-moving-prime-gaps .pmg-totals output { font-weight: 500; }
+  </style>
+  <h3 id="pmg-title">Six columns of the prime count</h3>
+  <div class="viz-controls">
+    <label class="form-label" for="pmg-root">Square cutoff <output id="pmg-square" class="tabular-nums">24² = 576</output>
+      <input class="form-range" id="pmg-root" type="range" min="6" max="60" step="1" value="24">
+    </label>
+    <label class="form-label" for="pmg-end">Six columns <output id="pmg-interval" class="tabular-nums">571–576</output>
+      <input class="form-range" id="pmg-end" type="range" min="30" max="576" step="1" value="576">
+    </label>
+  </div>
+  <div class="pmg-legend text-small">
+    <span class="pmg-label"><svg class="pmg-mark pmg-prime" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle></svg>Prime</span>
+    <span class="pmg-label"><svg class="pmg-mark" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle></svg>Composite</span>
+  </div>
+  <div class="pmg-strip" role="list" aria-label="Six integer positions and their signed contributions"></div>
+  <hr>
+  <div class="pmg-totals tabular-nums">
+    <span>Six-column subtotal <output id="pmg-subtotal">−0.318</output></span>
+    <span>Whole row <output id="pmg-total">+23.002</output></span>
+  </div>
+  <div class="sr-only" id="pmg-status" role="status" aria-live="polite"></div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById("pal-moving-prime-gaps");
+  const rootInput = root.querySelector("#pmg-root");
+  const endInput = root.querySelector("#pmg-end");
+  const strip = root.querySelector(".pmg-strip");
+  const squareLabel = root.querySelector("#pmg-square");
+  const intervalLabel = root.querySelector("#pmg-interval");
+  const subLabel = root.querySelector("#pmg-subtotal");
+  const totalLabel = root.querySelector("#pmg-total");
+  const status = root.querySelector("#pmg-status");
+  const svgNS = "http://www.w3.org/2000/svg";
+  const limit = Number(rootInput.max) ** 2;
+  const factors = Array.from({length: limit + 1}, (_, i) => i);
+  for (let p = 2; p * p <= limit; p++) {
+    if (factors[p] !== p) continue;
+    for (let m = p * p; m <= limit; m += p) {
+      if (factors[m] === m) factors[m] = p;
+    }
+  }
+  const signed = n => (n < 0 ? "−" : "+") + Math.abs(n).toFixed(3);
+  const text = (tag, className) => {
+    const element = document.createElement(tag);
+    element.className = className;
+    return element;
+  };
+  const slots = Array.from({length: 6}, () => {
+    const slot = text("div", "pmg-slot");
+    slot.setAttribute("role", "listitem");
+    const number = text("span", "tabular-nums");
+    const track = text("div", "pmg-track");
+    const mark = document.createElementNS(svgNS, "svg");
+    mark.setAttribute("viewBox", "0 0 24 24");
+    mark.setAttribute("aria-hidden", "true");
+    const dot = document.createElementNS(svgNS, "circle");
+    dot.setAttribute("cx", "12");
+    dot.setAttribute("cy", "12");
+    dot.setAttribute("r", "7");
+    mark.append(dot);
+    track.append(mark);
+    const amount = text("span", "text-small tabular-nums");
+    slot.append(number, track, amount);
+    strip.append(slot);
+    return {slot, number, mark, amount};
+  });
+  let k = 24;
+  let stepsBack = 0;
+  function gap(x, m) { return 1 - (x % m) / m; }
+  function contribution(x, m) {
+    return gap(x, m) * (factors[m] === m ? 1 - Math.log(m) : 1);
+  }
+  function draw() {
+    const x = k * k;
+    stepsBack = Math.max(0, Math.min(x - k - 6, stepsBack));
+    const end = x - stepsBack;
+    rootInput.value = String(k);
+    endInput.min = String(k + 6);
+    endInput.max = String(x);
+    endInput.value = String(end);
+    squareLabel.textContent = k + "² = " + x;
+    intervalLabel.textContent = (end - 5) + "–" + end;
+    rootInput.setAttribute("aria-valuetext", k + " squared, " + x);
+    endInput.setAttribute("aria-valuetext", (end - 5) + " through " + end);
+    let subtotal = 0;
+    let total = 0;
+    for (let m = k + 1; m <= x; m++) {
+      const value = contribution(x, m);
+      total += value;
+      if (m < end - 5 || m > end) continue;
+      subtotal += value;
+      const node = slots[m - (end - 5)];
+      const prime = factors[m] === m;
+      const category = prime ? "prime" : "composite, " + factors[m] + " × " + (m / factors[m]);
+      const description = m + ", " + category + ". Gap " + gap(x, m).toFixed(4) + ". Contribution " + signed(value) + ".";
+      node.number.textContent = String(m);
+      node.amount.textContent = signed(value);
+      node.mark.setAttribute("class", "pmg-mark" + (prime ? " pmg-prime" : ""));
+      node.slot.setAttribute("aria-label", description);
+      node.slot.setAttribute("data-tooltip", description);
+    }
+    subLabel.textContent = signed(subtotal);
+    totalLabel.textContent = signed(total);
+  }
+  function restore(snapshot) {
+    const saved = snapshot?.modelContent ?? snapshot;
+    if (!saved || !Number.isInteger(saved.squareRoot) || saved.squareRoot < 6 || saved.squareRoot > 60) return;
+    k = saved.squareRoot;
+    stepsBack = Number.isInteger(saved.stepsBack) ? saved.stepsBack : 0;
+    draw();
+  }
+  function commit() {
+    status.textContent = "Columns " + intervalLabel.textContent + ". Subtotal " + subLabel.textContent + ". Whole row " + totalLabel.textContent + ".";
+    window.openai?.setWidgetState?.({modelContent: {squareRoot: k, stepsBack}, privateContent: null})?.catch(() => {});
+  }
+  rootInput.addEventListener("input", () => { k = Number(rootInput.value); draw(); });
+  endInput.addEventListener("input", () => { stepsBack = k * k - Number(endInput.value); draw(); });
+  rootInput.addEventListener("change", commit);
+  endInput.addEventListener("change", commit);
+  window.addEventListener("openai:set_globals", event => {
+    const globals = event.detail?.globals;
+    if (globals && "widgetState" in globals) restore(globals.widgetState);
+  });
+  draw();
+  restore(window.openai?.widgetState);
+})();
+</script>
+
+</body></html>

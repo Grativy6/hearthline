@@ -1,2 +1,5 @@
 # Frozen history is checked against exact Git object bytes on every platform.
 docs/changelog/*.md -text
+
+# Preserve the shared handoff report, including its two original Markdown line breaks.
+shelves/rooms/the-scratch-on-seventeen/materials/RH_PAL_Audit_Report_2026-11-23.md -text whitespace=-blank-at-eol
