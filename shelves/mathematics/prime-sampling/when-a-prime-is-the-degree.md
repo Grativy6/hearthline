@@ -66,6 +66,8 @@ $$
 $$
 For $x\ge1$ this has magnitude at most $1/4$. The increasing cumulative mass $A(x)=x+E(x)$ has density between $3/4$ and $5/4$ beyond 1, with positive initial mass $A(1)$. Its normalized integral $\int_1^x(A(t)-t)t^{-2}\,dt$ equals $r(x)$. The elementary model gives a smooth positive counting measure with exactly the readings above. Its weights are freely chosen. The Lean boundary file proves the dyadic values and the decay obstruction.
 
+Moving all the dyadic readings slightly earlier or later preserves their doubling ratio and changes which sign is visible. [The same rhythm, a different reading](what-a-small-phase-shift-changes.md)
+
 ## Where the arithmetic enters
 
 Chris Pang’s FRONT and PAL work supplied the question of which distinction survives at the same prime. His earlier “one full turn every time it doubles” supplied the boundary test. The community project credits Levent Alpöge and Claude for its underlying proof. This reduction uses that project’s prime weights, zero-density theorem and one-sided Landau argument. Tau Ceti supplies the local disk, smoothing and contour estimates, and Mathlib supplies the meromorphic normal form and the fixed RH statement. The research fork develops the single-prime iteration and the variable-degree criterion. [Community source](https://github.com/leanprover-community/riemann-hypothesis/blob/8c828edadfd659acdec2107f13ecf010284f919a/src/Main.lean) · [Mathlib normal form](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/Meromorphic/NormalForm.lean#L893)
