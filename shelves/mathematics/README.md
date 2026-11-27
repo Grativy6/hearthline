@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| How many modular remainders survive a change of ring? | [Seventeen and the missing left inverse](seventeen-and-t/README.md) · [Move the read point](../boards/moving-seventeen-remainders.html) |
 | Can labelled distance readings recover a lattice? | [The marked-lattice doubling theorem](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/marked-lattice-reconstruction.md) |
 | What can two Bernoulli rows buy in the conductor bound? | [The two-row estimate](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/two-rows-halve-the-bernoulli-conductor-cutoff.md) |
 | How often does the product of the first primes divided by a factorial begin with 1? | [Leading digits of the primorial-to-factorial quotient](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/the-leading-digits-of-primorial-over-factorial.md) |

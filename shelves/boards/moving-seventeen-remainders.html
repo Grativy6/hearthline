@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Which remainders look like 5?</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--foreground:#24332d;--muted-foreground:#5b6660;--border:#bfc6bf;--viz-series-1:#156059;--viz-series-2:#9a512b;--surface:#fffdf6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--viz-series-2:#efab79;--surface:#27312c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h1{font:600 clamp(1.7rem,4vw,2.7rem)/1.1 "STIX Two Text",Georgia,serif;margin:.8em 0 .65em}
+.viz-row,.viz-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.4rem}.viz-controls{align-items:end}.form-label{display:grid;gap:.3rem;flex:1 1 13rem}
+.form-select,.form-control,.btn{font:inherit;color:var(--foreground);background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.38rem .65rem}
+.form-range{margin:0;width:100%;accent-color:var(--viz-series-1);min-height:2.2rem}.form-label:has(output){display:block}.form-label:has(output) input{display:block}
+a{color:var(--viz-series-1)}footer{margin-top:2rem;line-height:1.7}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--viz-series-2);outline-offset:3px}
+.text-small{font-size:.8rem}.form-control{min-width:0;width:100%}h1{margin:.4em 0 .2em}.viz-controls .form-label{margin:0}.residue-plot text{font-family:inherit}output{font-variant-numeric:tabular-nums}footer{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+</style></head><body><main>
+<section id="moving-seventeen-remainders" aria-label="Remainders in the column quotient">
+  <style>
+    #moving-seventeen-remainders { display: grid; min-width: 0; gap: calc(var(--font-size-base) * .65); }
+    #moving-seventeen-remainders .residue-plot { width: 100%; display: block; overflow: visible; }
+    #moving-seventeen-remainders .residue-plot text { fill: var(--muted-foreground); }
+    #moving-seventeen-remainders .same-mark { fill: var(--viz-series-1); }
+    #moving-seventeen-remainders .other-mark { fill: none; stroke: var(--muted-foreground); stroke-width: 1; }
+    #moving-seventeen-remainders .chosen-mark { fill: var(--viz-series-2); }
+    #moving-seventeen-remainders .residue-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+    #moving-seventeen-remainders .residue-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+    #moving-seventeen-remainders .residue-legend svg { width: .85rem; height: .85rem; }
+    #moving-seventeen-remainders [hidden] { display: none; }
+  </style>
+  <h1>Which remainders look like 5?</h1>
+  <div class="viz-controls">
+    <label class="form-label">Starting modulus
+      <select class="form-select" data-modulus>
+        <option value="17">17</option><option value="289" selected>289</option>
+      </select>
+    </label>
+    <label class="form-label">Integer read point
+      <input class="form-control" type="text" inputmode="numeric" list="seventeen-read-points"
+             value="17" autocomplete="off" spellcheck="false" data-point>
+      <datalist id="seventeen-read-points">
+        <option value="0"></option><option value="1"></option><option value="17"></option>
+        <option value="34"></option><option value="289"></option><option value="-17"></option>
+      </datalist>
+    </label>
+  </div>
+  <output class="tabular-nums" aria-live="polite" data-result></output>
+  <svg class="residue-plot" role="img" aria-labelledby="residue-plot-title residue-plot-desc">
+    <title id="residue-plot-title">Original remainders grouped by their new reading</title>
+    <desc id="residue-plot-desc"></desc>
+    <g data-axes></g><g data-marks></g>
+  </svg>
+  <div class="residue-legend text-small" data-legend>
+    <span><svg viewBox="0 0 12 12" aria-hidden="true"><path class="chosen-mark" d="M6 0 12 6 6 12 0 6Z"/></svg>Original 5</span>
+    <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="same-mark" cx="6" cy="6" r="4"/></svg>Same reading as 5</span>
+    <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="other-mark" cx="6" cy="6" r="4"/></svg>Other reading</span>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('moving-seventeen-remainders');
+      const modulus = root.querySelector('[data-modulus]');
+      const point = root.querySelector('[data-point]');
+      const result = root.querySelector('[data-result]');
+      const chart = root.querySelector('.residue-plot');
+      const axes = root.querySelector('[data-axes]');
+      const marks = root.querySelector('[data-marks]');
+      const description = root.querySelector('#residue-plot-desc');
+      const legend = root.querySelector('[data-legend]');
+      const namespace = 'http://www.w3.org/2000/svg';
+
+      function mark(tag, attributes, label) {
+        const item = document.createElementNS(namespace, tag);
+        for (const [key, value] of Object.entries(attributes)) item.setAttribute(key, value);
+        if (label !== undefined) item.textContent = label;
+        return item;
+      }
+
+      function decimalRemainder(value, n) {
+        const text = String(value).trim();
+        if (!/^[+-]?[0-9]+$/.test(text)) return null;
+        let remainder = 0;
+        const start = text[0] === '-' || text[0] === '+' ? 1 : 0;
+        for (let i = start; i < text.length; i++) {
+          remainder = (10 * remainder + text.charCodeAt(i) - 48) % n;
+        }
+        return text[0] === '-' ? (n - remainder) % n : remainder;
+      }
+
+      function gcd(a, b) {
+        while (b !== 0) [a, b] = [b, a % b];
+        return a;
+      }
+
+      function render() {
+        const n = Number(modulus.value);
+        const remainder = decimalRemainder(point.value, n);
+        const valid = remainder !== null;
+        point.setAttribute('aria-invalid', String(!valid));
+        chart.toggleAttribute('hidden', !valid);
+        legend.hidden = !valid;
+        if (!valid) {
+          result.textContent = 'Enter a whole number for the read point.';
+          marks.replaceChildren();
+          axes.replaceChildren();
+          description.textContent = '';
+          return;
+        }
+
+        const groups = gcd(n, remainder);
+        const together = n / groups;
+        const status = groups + (groups === 1 ? ' target reading' : ' target readings') +
+          ' · ' + together + (together === 1 ? ' source mark' : ' source marks') +
+          ' in the group containing 5';
+        if (result.textContent !== status) result.textContent = status;
+        description.textContent = 'Rows of 17 original remainders, numbered from zero. ' + status + '.';
+
+        const width = Math.round(root.clientWidth);
+        if (width < 90) return;
+        const left = width < 400 ? 37 : 49;
+        const step = (width - left - 12) / 16;
+        const gap = Math.min(17, Math.max(12, step * .8));
+        const radius = Math.min(4.7, Math.max(2.7, step * .22));
+        const rows = n / 17;
+        const top = 33;
+        const height = Math.ceil(top + (rows - 1) * gap + 12);
+        chart.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+        chart.style.height = height + 'px';
+
+        const labels = [];
+        for (const offset of [0, 4, 8, 12, 16]) {
+          labels.push(mark('text', {x:left + offset * step, y:13, 'text-anchor':'middle', class:'text-small'}, '+' + offset));
+        }
+        for (let row = 0; row < rows; row += 4) {
+          labels.push(mark('text', {x:left - 11, y:top + row * gap + 4, 'text-anchor':'end', class:'text-small'}, 17 * row));
+        }
+        axes.replaceChildren(...labels);
+
+        const points = [];
+        for (let r = 0; r < n; r++) {
+          const x = left + r % 17 * step;
+          const y = top + Math.floor(r / 17) * gap;
+          if (r === 5) {
+            const d = radius + 1.4;
+            points.push(mark('polygon', {points:[[x,y-d],[x+d,y],[x,y+d],[x-d,y]].map(pair=>pair.join(',')).join(' '), class:'chosen-mark'}));
+          } else {
+            const same = r % groups === 5 % groups;
+            points.push(mark('circle', {cx:x, cy:y, r:radius, class:same ? 'same-mark' : 'other-mark'}));
+          }
+        }
+        marks.replaceChildren(...points);
+      }
+
+      function restore(snapshot) {
+        const saved = snapshot?.modelContent;
+        if (!saved || ![17, 289].includes(saved.modulus) ||
+            typeof saved.point !== 'string' || decimalRemainder(saved.point, saved.modulus) === null) return;
+        modulus.value = String(saved.modulus);
+        point.value = saved.point;
+      }
+
+      function save() {
+        const n = Number(modulus.value);
+        const raw = point.value.trim();
+        const remainder = decimalRemainder(raw, n);
+        if (remainder === null) return;
+        const stored = raw.length < 256 ? raw : String(decimalRemainder(raw, 289));
+        window.openai?.setWidgetState?.({modelContent:{modulus:n, point:stored}, privateContent:null}).catch(() => {});
+      }
+
+      modulus.addEventListener('change', () => { render(); save(); });
+      point.addEventListener('input', render);
+      point.addEventListener('change', save);
+      window.addEventListener('openai:set_globals', event => {
+        if (event.detail?.globals?.widgetState) { restore(event.detail.globals.widgetState); render(); }
+      });
+      restore(window.openai?.widgetState);
+      render();
+      new ResizeObserver(render).observe(root);
+    })();
+  </script>
+</section>
+
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/seventeen-and-t/README.md">Read the pencil proof</a>
+<a href="https://github.com/Grativy6/hearthline/blob/main/shelves/boards/README.md">More boards</a></footer>
+</main></body></html>

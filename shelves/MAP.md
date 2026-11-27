@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [Seventeen and the missing left inverse](mathematics/seventeen-and-t/README.md) · [Board](boards/moving-seventeen-remainders.html) | The exact quotient after a change of ring, the evaluation point and the lifting rule. Developed by Hearthline under Chris Pang’s continuing research direction, 27 November 2026. |
 | [Interlacing worked example](mathematics/interlaced-blocks/README.md) · [Board](boards/interlaced-block-counts.html) | Prefix parity, its strict-cut reflection and the two places the upstream argument uses the bound. |
 | [Sources and editorial choices](rooms/the-scratch-on-seventeen/EDITION.md) | Credits, treatment of two messages, the original NUL, attachment formats and ways to cite this edition. |
 | [Mathematics](mathematics/README.md) | Direct routes to the paper, independent results and the two shorter Lean editions. |

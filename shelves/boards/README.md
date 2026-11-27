@@ -4,6 +4,7 @@ On GitHub, use **Download raw file** on a board and open the saved HTML in a bro
 
 | Board | What you can change |
 | --- | --- |
+| [Which remainders look like 5?](moving-seventeen-remainders.html) | Change the read point and see which of 17 or 289 original remainders share a reading. [Pencil proof](../mathematics/seventeen-and-t/README.md) |
 | [The interlacing zipper at 17](interlaced-block-counts.html) | Move a strict cut through two alternating rows, then reflect it and inspect the remaining entry. [Pencil calculation](../mathematics/interlaced-blocks/README.md) |
 | [Two points on a lattice](../rooms/the-scratch-on-seventeen/boards/lattice-points-and-residues.html) | Compare positions and the residues seen at different levels. |
 | [The weighted triangle](../rooms/the-scratch-on-seventeen/boards/the-weighted-triangle.html) | Change the weights and the rule that reads the triangle. |
