@@ -92,3 +92,5 @@ The [three-prime tetrahedron](the-three-prime-tetrahedron.md) follows one list o
 [What two unsigned counts remember](what-two-unsigned-counts-remember.md) recovers the six populations, counts how many give the same readings, and realizes every row on the actual field and level.
 
 [How many histories can one reading hide?](how-many-histories-can-one-reading-hide.md) determines the largest ambiguity at every denominator and connects it to the classical three-pile count.
+
+[What a full prime scan can see](what-a-full-prime-scan-can-see.md) identifies the entire ambiguity at 72 offsets, realizes nine indistinguishable columns on one field, and separates them with a period-144 prime.

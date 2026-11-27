@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| What survives moving the measuring pair through every offset? | [Full prime scans and the next period](marked-prime-collisions/what-a-full-prime-scan-can-see.md) · [Move the measuring pair](../boards/moving-the-prime-probes.html) |
 | How many six-bin histories can produce one reading at a fixed total? | [Sharp upper bound and three-pile count](marked-prime-collisions/how-many-histories-can-one-reading-hide.md) · [Move the cut](../boards/the-three-pile-cut.html) |
 | Which two measurements distinguish all six kinds of high place? | [What two unsigned counts remember](marked-prime-collisions/what-two-unsigned-counts-remember.md) · [Two sets of sixteen](marked-prime-collisions/sixteen-histories-at-two-readings.png) |
 | Which points inside the tetrahedron occur in one arithmetic construction? | [Every rational reading, and two ways to get zero](marked-prime-collisions/all-rational-readings-and-the-two-zeros.md) · [Four-count board](../boards/rational-points-from-four-counts.html) |

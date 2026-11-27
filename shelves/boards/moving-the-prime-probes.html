@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Moving the prime probes</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--foreground:#24332d;--muted-foreground:#5b6660;--border:#bfc6bf;--viz-series-1:#156059;--viz-series-3:#674f83;--viz-series-2:#9a512b;--surface:#fffdf6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--viz-series-3:#d0b1eb;--viz-series-2:#efab79;--surface:#27312c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h1{font:600 clamp(1.7rem,4vw,2.7rem)/1.1 "STIX Two Text",Georgia,serif;margin:.8em 0 .65em}
+.viz-controls{display:flex;align-items:end;flex-wrap:wrap;gap:0.75rem 1.5rem}.form-label{flex:1 1 13rem;min-width:0}.form-range{display:block;width:100%;margin:0;min-height:2.2rem;accent-color:var(--viz-series-1)}.btn{font:inherit;color:var(--foreground);background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.38rem .65rem;min-height:2.55rem}.btn:disabled{opacity:.65}.text-small{font-size:.875rem}.text-muted{color:var(--muted-foreground)}.tabular-nums,output{font-variant-numeric:tabular-nums}.cut-title{font-family:"STIX Two Text",Georgia,serif;font-weight:500;margin:0}a{color:var(--viz-series-1)}footer{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:1.5rem}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--viz-series-2);outline-offset:3px}.form-select{width:100%;min-height:2.4rem;font:inherit;background:var(--surface);color:var(--foreground);border:1px solid var(--border);border-radius:.35rem;padding:.25rem}.form-label{display:grid;align-content:center}.probe-board caption{font-size:.9rem}.probe-board th{color:var(--muted-foreground)}#moving-prime-probes h2{margin:0;font:500 clamp(1.4rem,3.6vw,2.1rem)/1.15 "STIX Two Text",Georgia,serif}</style></head><body><main>
+<script>(()=>{if(window.openai)return;const key="hearthline.moving-prime-probes.v1";let saved=null;try{saved=JSON.parse(localStorage.getItem(key))}catch{}window.openai={widgetState:saved,async setWidgetState(s){this.widgetState=s;try{localStorage.setItem(key,JSON.stringify(s))}catch{}}};})();</script>
+<section id="moving-prime-probes">
+  <style>
+    #moving-prime-probes { display:grid; gap:var(--font-size-base); }
+    #moving-prime-probes h2 { padding-inline-end:72px; }
+    #moving-prime-probes [hidden] { display:none !important; }
+    #moving-prime-probes .probe-values { display:flex; flex-wrap:wrap; column-gap:1.15em; row-gap:.28em; }
+    #moving-prime-probes .probe-values strong { font-weight:500; }
+    #moving-prime-probes .probe-board { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:2px; }
+    #moving-prime-probes .probe-board caption { text-align:left; padding-bottom:.35em; }
+    #moving-prime-probes .probe-board th,#moving-prime-probes .probe-board td { text-align:center; font-weight:400; padding:.1em 0; }
+    #moving-prime-probes .probe-board th:first-child { width:2.6em; text-align:start; }
+    #moving-prime-probes .probe-board td { color:var(--muted-foreground); background:color-mix(in srgb,var(--muted-foreground) 7%,transparent); }
+    #moving-prime-probes .probe-board td[data-count]:not([data-count="0"]) { color:var(--foreground); font-weight:500; }
+    #moving-prime-probes .probe-board td[data-side="-1"] { background:color-mix(in srgb,var(--viz-series-1) 24%,transparent); }
+    #moving-prime-probes .probe-board td[data-side="1"] { background:color-mix(in srgb,var(--viz-series-2) 24%,transparent); }
+    #moving-prime-probes .probe-board td[data-side="pair"] { background:color-mix(in srgb,var(--viz-series-3) 24%,transparent); }
+  </style>
+  <h2>Move the measuring pair</h2>
+  <div class="viz-controls">
+    <label class="form-label">Eight marks
+      <select class="form-select" id="probe-pattern">
+        <option value="column">One whole column</option><option value="ab">A + B</option>
+        <option value="ee">Two E</option><option value="ec">E + C</option><option value="ff">Two F</option>
+      </select>
+    </label>
+    <label class="form-label" id="probe-column-label">Occupied column
+      <select class="form-select" id="probe-column">
+        <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+        <option>5</option><option>6</option><option>7</option><option>8</option>
+      </select>
+    </label>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">Measuring prime
+      <select class="form-select" id="probe-prime">
+        <option value="479">479 · period 12</option><option value="535919">535,919 · period 2</option>
+        <option value="665279" selected>665,279 · period 72</option><option value="1829519">1,829,519 · period 18</option>
+        <option value="6320159">6,320,159 · period 36</option><option value="628319">628,319 · period 4</option>
+        <option value="942479">942,479 · period 6</option><option value="3622079">3,622,079 · period 8</option>
+        <option value="776159">776,159 · period 12</option><option value="6431039">6,431,039 · period 24</option>
+        <option value="38586239">38,586,239 · period 144</option>
+      </select>
+    </label>
+    <label class="form-label" for="probe-reference"><span>Reference offset · <output id="probe-ref-out" class="tabular-nums">0</output></span>
+      <input type="range" class="form-range" min="0" max="71" value="0" step="1" id="probe-reference">
+    </label>
+  </div>
+  <div id="probe-coarse" class="probe-values tabular-nums" aria-live="polite" aria-atomic="true">
+    <span>Reference (−) <strong id="probe-minus">1</strong></span>
+    <span>Conjugate (+) <strong id="probe-plus">1</strong></span>
+    <span>Signed total <strong id="probe-signed">0</strong></span>
+  </div>
+  <div id="probe-finer" class="probe-values tabular-nums" aria-live="polite" aria-atomic="true" hidden>
+    <span>Pair holds <strong id="probe-pair-total"></strong></span>
+    <span>Possible signed totals <strong id="probe-possibilities"></strong></span>
+    <strong id="probe-unit"></strong>
+  </div>
+  <table class="probe-board tabular-nums text-small" aria-label="High places by residue, with the reference and conjugate sides indicated">
+    <caption id="probe-caption">Row + column gives the offset. A dot marks an empty slot.</caption>
+    <thead><tr><th scope="col">Row</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
+    <tbody id="probe-rows"></tbody>
+  </table>
+</section>
+<script>
+(() => {
+  const root=document.getElementById('moving-prime-probes');
+  const el=id=>root.querySelector('#probe-'+id);
+  const pattern=el('pattern'), column=el('column'), prime=el('prime'), reference=el('reference');
+  const period=new Map([[479,12],[535919,2],[665279,72],[1829519,18],[6320159,36],
+    [628319,4],[942479,6],[3622079,8],[776159,12],[6431039,24],[38586239,144]]);
+  const examples={
+    ab:[0,0,0,0,36,36,36,36], ee:[24,24,60,60,24,24,60,60],
+    ec:[24,24,60,60,6,6,42,42], ff:[10,46,28,64,10,46,28,64]
+  };
+  const slots=[];
+  const rows=el('rows');
+  for(let r=0;r<8;r++){
+    const tr=document.createElement('tr'),th=document.createElement('th');
+    th.scope='row';th.textContent=r*9+' +';tr.append(th);
+    for(let b=0;b<9;b++){const td=document.createElement('td');slots.push(td);tr.append(td);}
+    rows.append(tr);
+  }
+  function render(){
+    const name=pattern.value, b=Number(column.value), p=Number(prime.value), a=Number(reference.value);
+    el('ref-out').value=a;el('column-label').hidden=name!=='column';
+    const counts=Array(72).fill(0), length=period.get(p), finer=length===144;
+    el('coarse').hidden=finer;el('finer').hidden=!finer;
+    el('caption').textContent=finer?'The bracketed slot contains both finer lifts. A dot marks an empty slot.':'Row + column gives the offset. A dot marks an empty slot.';
+    const marks=name==='column'?Array.from({length:8},(_,j)=>b+9*j):examples[name];
+    for(const u of marks)counts[u]++;
+    let minus=0, plus=0;
+    slots.forEach((td,u)=>{
+      const d=(u-a+72)%length, side=finer?(u===a?'pair':0):(d===0?-1:d===length/2?1:0);
+      const c=counts[u],symbol=side<0?'−':side>0?'+':'';
+      td.dataset.side=side;td.dataset.count=c;td.textContent=side==='pair'?'['+c+']':symbol+(c||'·');
+      const detail='Offset '+u+', '+c+(c===1?' mark':' marks')+(side==='pair'?', both finer lifts':side<0?', reference':side>0?', conjugate':', outside the pair');
+      td.setAttribute('aria-label',detail);td.setAttribute('data-tooltip',detail);
+      if(side<0)minus+=c;else if(side>0)plus+=c;
+    });
+    el('minus').textContent=minus;el('plus').textContent=plus;
+    el('signed').textContent=String(plus-minus).replace('-','−');
+    if(finer){
+      const total=counts[a],values=Array.from({length:total+1},(_,j)=>String(2*j-total).replace('-','−'));
+      el('pair-total').textContent=total;el('possibilities').textContent=values.join(', ');
+      el('unit').textContent=total===0?'Norm equals one':total%2?'Norm differs from one':'Norm depends on the lift counts';
+    }
+  }
+  function save(){
+    render();
+    if(window.openai && window.openai.setWidgetState){
+      Promise.resolve(window.openai.setWidgetState({modelContent:{pattern:pattern.value,column:Number(column.value),
+        prime:Number(prime.value),reference:Number(reference.value)},privateContent:null})).catch(()=>{});
+    }
+  }
+  function restore(state){
+    const v=state && state.modelContent || {};
+    pattern.value=['column','ab','ee','ec','ff'].includes(v.pattern)?v.pattern:'column';
+    column.value=Number.isInteger(v.column)&&v.column>=0&&v.column<9?v.column:0;
+    prime.value=period.has(v.prime)?v.prime:665279;
+    reference.value=Number.isInteger(v.reference)&&v.reference>=0&&v.reference<72?v.reference:0;
+    render();
+  }
+  for(const control of [pattern,column,prime])control.addEventListener('change',save);
+  reference.addEventListener('input',save);
+  window.addEventListener('openai:set_globals',event=>{
+    const globals=event.detail && event.detail.globals;
+    if(globals && 'widgetState' in globals)restore(globals.widgetState);
+  });
+  restore(window.openai && window.openai.widgetState);
+})();
+</script>
+
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/marked-prime-collisions/what-a-full-prime-scan-can-see.md">Read the pencil proof</a><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/marked-prime-collisions/what-two-unsigned-counts-remember.md">Meet the six types</a></footer>
+</main></body></html>
