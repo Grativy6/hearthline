@@ -4,6 +4,7 @@ On GitHub, use **Download raw file** on a board and open the saved HTML in a bro
 
 | Board | What you can change |
 | --- | --- |
+| [One scan and two questions](one-scan-and-two-questions.html) | Move a fixed collection of eight marks through 288 positions. Read the signed scan and the two answers that identify the shift. [Pencil proof](../mathematics/marked-prime-collisions/one-scan-and-two-questions.md). |
 | [Move the measuring pair](moving-the-prime-probes.html) | Rotate the reference, change the prime, and compare the two unsigned counts. The period-144 view shows which finer totals the visible population permits. [Pencil proof](../mathematics/marked-prime-collisions/what-a-full-prime-scan-can-see.md). |
 | [The three-pile cut](the-three-pile-cut.html) | Move the cut and count every permitted history at word lengths 1 through 60. [Pencil proof](../mathematics/marked-prime-collisions/how-many-histories-can-one-reading-hide.md). |
 | [Four populations, one reading](rational-points-from-four-counts.html) | Assign integer counts to the four corners, read exact fractions, and inspect the two unsigned counts at 665279. [Pencil proof](../mathematics/marked-prime-collisions/all-rational-readings-and-the-two-zeros.md) |

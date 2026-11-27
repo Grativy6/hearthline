@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| Which prime first sees a shift, and how much of a second scan is needed? | [The 96-position scan and two binary tests](marked-prime-collisions/one-scan-and-two-questions.md) · [Decoder](../boards/one-scan-and-two-questions.html) |
 | What survives moving the measuring pair through every offset? | [Full prime scans and the next period](marked-prime-collisions/what-a-full-prime-scan-can-see.md) · [Move the measuring pair](../boards/moving-the-prime-probes.html) |
 | How many six-bin histories can produce one reading at a fixed total? | [Sharp upper bound and three-pile count](marked-prime-collisions/how-many-histories-can-one-reading-hide.md) · [Move the cut](../boards/the-three-pile-cut.html) |
 | Which two measurements distinguish all six kinds of high place? | [What two unsigned counts remember](marked-prime-collisions/what-two-unsigned-counts-remember.md) · [Two sets of sixteen](marked-prime-collisions/sixteen-histories-at-two-readings.png) |

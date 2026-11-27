@@ -94,3 +94,5 @@ The [three-prime tetrahedron](the-three-prime-tetrahedron.md) follows one list o
 [How many histories can one reading hide?](how-many-histories-can-one-reading-hide.md) determines the largest ambiguity at every denominator and connects it to the classical three-pile count.
 
 [What a full prime scan can see](what-a-full-prime-scan-can-see.md) identifies the entire ambiguity at 72 offsets, realizes nine indistinguishable columns on one field, and separates them with a period-144 prime.
+
+[One scan and two questions](one-scan-and-two-questions.md) proves the least exceptional exit prime, distinguishes every shift modulo 96 and 144 on one field, and finds the exact minimum cost of an unrestricted integer refinement.

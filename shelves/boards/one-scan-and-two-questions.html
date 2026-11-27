@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One scan and two questions</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--foreground:#24332d;--muted-foreground:#5b6660;--border:#bfc6bf;--viz-series-1:#156059;--viz-series-3:#674f83;--viz-series-2:#9a512b;--surface:#fffdf6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--viz-series-3:#d0b1eb;--viz-series-2:#efab79;--surface:#27312c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h1{font:600 clamp(1.7rem,4vw,2.7rem)/1.1 "STIX Two Text",Georgia,serif;margin:.8em 0 .65em}
+.viz-controls{display:flex;align-items:end;flex-wrap:wrap;gap:0.75rem 1.5rem}.form-label{flex:1 1 13rem;min-width:0}.form-range{display:block;width:100%;margin:0;min-height:2.2rem;accent-color:var(--viz-series-1)}.btn{font:inherit;color:var(--foreground);background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.38rem .65rem;min-height:2.55rem}.btn:disabled{opacity:.65}.text-small{font-size:.875rem}.text-muted{color:var(--muted-foreground)}.tabular-nums,output{font-variant-numeric:tabular-nums}.cut-title{font-family:"STIX Two Text",Georgia,serif;font-weight:500;margin:0}a{color:var(--viz-series-1)}footer{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:1.5rem}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--viz-series-2);outline-offset:3px}.form-select{width:100%;min-height:2.4rem;font:inherit;background:var(--surface);color:var(--foreground);border:1px solid var(--border);border-radius:.35rem;padding:.25rem}.form-label{display:grid;align-content:center}.scan-grid caption{font-size:.9rem}.scan-grid th{color:var(--muted-foreground)}#one-scan-two-questions h2{margin:0;font:500 clamp(1.4rem,3.6vw,2.1rem)/1.15 "STIX Two Text",Georgia,serif}</style></head><body><main>
+<script>(()=>{if(window.openai)return;const key="hearthline.crossing-prime-periods.v1";let saved=null;try{saved=JSON.parse(localStorage.getItem(key))}catch{}window.openai={widgetState:saved,async setWidgetState(s){this.widgetState=s;try{localStorage.setItem(key,JSON.stringify(s))}catch{}}};})();</script>
+<section id="one-scan-two-questions">
+  <style>
+    #one-scan-two-questions { display:grid; gap:var(--font-size-base); }
+    #one-scan-two-questions h2 { padding-inline-end:72px; }
+    #one-scan-two-questions .scan-grid { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:2px; }
+    #one-scan-two-questions caption { text-align:left; padding-bottom:.35em; }
+    #one-scan-two-questions th,#one-scan-two-questions td { padding:.08em 0; font-weight:400; text-align:center; }
+    #one-scan-two-questions th:first-child { width:2.6em; text-align:start; }
+    #one-scan-two-questions .scan-grid td { background:color-mix(in srgb,var(--muted-foreground) 7%,transparent); color:var(--muted-foreground); }
+    #one-scan-two-questions td[data-value="1"] { background:color-mix(in srgb,var(--viz-series-1) 23%,transparent); color:var(--foreground); }
+    #one-scan-two-questions td[data-value="-1"] { background:color-mix(in srgb,var(--viz-series-2) 23%,transparent); color:var(--foreground); }
+    #one-scan-two-questions .scan-result { display:grid; gap:.32em; }
+    #one-scan-two-questions .scan-result strong { font-weight:500; }
+  </style>
+  <h2>One scan and two questions</h2>
+  <div class="viz-controls">
+    <label class="form-label" for="cross-shift"><span>Shift the eight marks · <output class="tabular-nums" id="cross-given">96</output></span>
+      <input type="range" class="form-range" min="0" max="287" step="1" value="96" id="cross-shift">
+    </label>
+  </div>
+  <table class="scan-grid text-small tabular-nums" aria-label="Signed counts at the 96 reference offsets of prime 72959">
+    <caption>72,959 · signed counts. Row + column gives the offset.</caption>
+    <thead><tr id="cross-columns"><th scope="col">Row</th></tr></thead>
+    <tbody id="cross-cells"></tbody>
+  </table>
+  <div class="scan-result tabular-nums" aria-live="polite" aria-atomic="true">
+    <div>Shifts with this scan · <strong id="cross-choices"></strong></div>
+    <div>97,919 at reference <span id="cross-first"></span> · <strong id="cross-q1"></strong></div>
+    <div>97,919 at reference <span id="cross-second"></span> · <strong id="cross-q2"></strong></div>
+    <div>Recovered shift modulo 288 · <strong id="cross-result"></strong></div>
+  </div>
+</section>
+<script>
+(() => {
+  const root=document.getElementById('one-scan-two-questions');
+  const el=id=>root.querySelector('#cross-'+id), slider=el('shift');
+  const marks=[[1774079,2661119],[720719,2494799],[554399,2328479],[1718639,831599],
+    [1552319,665279],[498959,498959],[776159,1663199],[1496879,1496879]];
+  const mod=(x,n)=>(x%n+n)%n, base=18480n;
+  function power(x,e,n){
+    let y=1n; x=mod(x,n);
+    while(e){if(e%2n)y=y*x%n;x=x*x%n;e/=2n;}
+    return y;
+  }
+  function sensor(prime,period,component){
+    const modulus=base*BigInt(period),factor=power(-BigInt(prime),15n,modulus);
+    const pairs=Array.from({length:period},(_,a)=>{
+      const first=mod(-(1n+base*BigInt(a)),modulus);
+      return [first,first*factor%modulus];
+    });
+    return (shift)=>{
+      const moved=marks.map(row=>BigInt(row[component])*(1n+base*BigInt(shift))%modulus);
+      return pairs.map(([first,other])=>moved.reduce((s,z)=>s+(z===other?1:0)-(z===first?1:0),0));
+    };
+  }
+  const small=sensor(72959,96,0),big=sensor(97919,144,1),calibration=new Map();
+  for(let t=0;t<96;t++)calibration.set(small(t).join(','),t);
+  const header=el('columns'),tbody=el('cells'),cells=[];
+  for(let j=0;j<12;j++){const h=document.createElement('th');h.scope='col';h.textContent=j;header.append(h);}
+  for(let r=0;r<8;r++){
+    const tr=document.createElement('tr'),th=document.createElement('th');
+    th.scope='row';th.textContent=(12*r)+' +';tr.append(th);
+    for(let j=0;j<12;j++){const td=document.createElement('td');cells.push(td);tr.append(td);}
+    tbody.append(tr);
+  }
+  function display(shift){
+    slider.value=shift;el('given').value=shift;
+    const scan=small(shift),test=big(shift),phase=calibration.get(scan.join(','));
+    const candidates=[phase,phase+96,phase+192],r=phase%3,first=test[r]===0,second=test[r+3]===0;
+    const column=!first?r:!second?r+3:r+6;
+    const result=candidates.find(x=>x%9===column);
+    cells.forEach((cell,a)=>{
+      const v=scan[a],text=v<0?'−1':v>0?'+1':'0';
+      cell.dataset.value=v;cell.textContent=text;
+      const label='Reference '+a+', signed count '+text;
+      cell.setAttribute('aria-label',label);cell.setAttribute('data-tooltip',label);
+    });
+    el('choices').textContent=candidates.join(', ');
+    el('first').textContent=r;el('second').textContent=r+3;
+    el('q1').textContent=first?'Unit':'Nonunit';el('q2').textContent=second?'Unit':'Nonunit';
+    el('result').textContent=result;
+  }
+  function restore(s){
+    const t=s&&s.modelContent&&s.modelContent.shift;
+    display(Number.isInteger(t)&&t>=0&&t<288?t:96);
+  }
+  slider.addEventListener('input',()=>{
+    const shift=Number(slider.value);display(shift);
+    if(window.openai&&window.openai.setWidgetState){
+      Promise.resolve(window.openai.setWidgetState({modelContent:{shift},privateContent:null})).catch(()=>{});
+    }
+  });
+  window.addEventListener('openai:set_globals',e=>{
+    const g=e.detail&&e.detail.globals;if(g&&'widgetState' in g)restore(g.widgetState);
+  });
+  restore(window.openai&&window.openai.widgetState);
+})();
+</script>
+
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/marked-prime-collisions/one-scan-and-two-questions.md">Read the pencil proof</a><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/marked-prime-collisions/what-a-full-prime-scan-can-see.md">The 72-slot comparison</a></footer>
+</main></body></html>
