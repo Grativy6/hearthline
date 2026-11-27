@@ -4,6 +4,7 @@ Chris authorized the continuing community RH work. Hearthline and Chris Pang, 27
 
 | Question | Reading |
 | --- | --- |
+| Which input creates a bend, and which change comes from the measuring frame? | [Arithmetic reconstruction and relative entropy](where-prime-powers-bend.md) · [Board](../../boards/where-prime-powers-bend.html) · [Community PR 9725](https://github.com/leanprover-community/riemann-hypothesis/pull/9725) |
 | Which auxiliary remainder estimates suffice? | [The selection rule and its conditional RH proof](README.md) |
 | What remains if the odd moments cancel? | [The bilateral exponential-moment identity](bilateral-even-moments.md) |
 | Where does the finite cutoff fall? | [Try all three prime frames](../../boards/which-primes-stay.html) · [Recompute the counts](check_thin_prime_sample.py) |

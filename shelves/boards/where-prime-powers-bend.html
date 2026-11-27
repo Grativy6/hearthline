@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Where prime powers bend</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--background:var(--bg);--foreground:#24332d;--muted-foreground:#59645c;--border:#bbc4ba;--viz-series-1:#156059;--surface:#fffdf6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--surface:#27312c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h2,h3{margin:0;font-family:"STIX Two Text",Georgia,serif;font-weight:500;line-height:1.15}h2{font-size:clamp(1.6rem,4vw,2.2rem)}h3{font-size:clamp(1.25rem,3vw,1.55rem)}
+.viz-controls{display:flex;align-items:start;flex-wrap:wrap;gap:.75rem 1.5rem}
+.form-label{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem}
+.form-select{min-width:0;width:100%;font:inherit;background:var(--surface);color:var(--foreground);border:1px solid var(--border);border-radius:.32rem;padding:.3rem .45rem;min-height:2.5rem}
+.form-range{display:block;width:100%;margin:0;min-height:2.5rem;accent-color:var(--viz-series-1)}
+.viz-row{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1.25rem}.text-small{font-size:.875rem}.text-muted{color:var(--muted-foreground)}.tabular-nums,output{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a{color:var(--viz-series-1)}footer{display:flex;flex-wrap:wrap;margin-top:1.5rem}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--viz-series-1);outline-offset:3px}
+</style></head><body><main>
+<script>(()=>{if(window.openai)return;const key="hearthline.prime-power-bend.v1";let saved=null;try{saved=JSON.parse(localStorage.getItem(key))}catch{}window.openai={widgetState:saved,async setWidgetState(s){this.widgetState=s;try{localStorage.setItem(key,JSON.stringify(s))}catch{}}};})();</script>
+<section id="hl-prime-bend" aria-labelledby="hl-prime-bend-title">
+  <style>
+    #hl-prime-bend { display: grid; gap: calc(var(--font-size-base) * .85); }
+    #hl-prime-bend h2 { margin: 0; padding-inline-end: min(90px,18%); }
+    #hl-prime-bend .plot-title { margin-block-end: calc(var(--font-size-base) * .25); }
+    #hl-prime-bend svg { display: block; width: 100%; height: 184px; overflow: visible; }
+    #hl-prime-bend .key { display: inline-flex; align-items: center; gap: .4em; }
+    #hl-prime-bend .swatch { width: 1.4em; height: 0; border-top: 2px solid var(--viz-series-1); }
+    #hl-prime-bend .swatch.chord { border-top: 1.5px dashed var(--muted-foreground); }
+    #hl-prime-bend .reading { display: flex; flex-wrap: wrap; gap: .45em 1.35em; margin: 0; }
+    #hl-prime-bend .reading div { min-width: 7em; }
+    #hl-prime-bend dd { margin: 0; font-weight: 500; }
+  </style>
+  <h2 id="hl-prime-bend-title">Where prime powers bend</h2>
+  <div class="viz-controls">
+    <label class="form-label"><span>Middle integer <output data-middle class="tabular-nums">17</output></span>
+      <input class="form-range" data-slider type="range" min="9" max="120" value="17" step="1" aria-label="Middle integer">
+    </label>
+    <label class="form-label">Distance to each endpoint
+      <select class="form-select" data-half><option value="1">1 step</option><option value="4">4 steps</option><option value="8">8 steps</option></select>
+    </label>
+  </div>
+  <div>
+    <h3 class="plot-title">Rise above the incoming straight line</h3>
+    <div class="viz-row text-small"><span class="key"><span class="swatch" aria-hidden="true"></span>Prime-weighted curve</span>
+      <span class="key"><span class="swatch chord" aria-hidden="true"></span>Endpoint chord</span></div>
+    <svg data-scene role="img" aria-label="Compensated prime sum and the chord between the two selected endpoints"></svg>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <h3 class="tabular-nums" data-exact></h3>
+    <div class="text-small text-muted" data-marks></div>
+  </div>
+  <dl class="reading tabular-nums">
+    <div><dt class="text-small text-muted">Log correction</dt><dd data-log></dd></div>
+    <div><dt class="text-small text-muted">Interior weight cost</dt><dd data-cost></dd></div>
+    <div><dt class="text-small text-muted">Net remainder change</dt><dd data-net></dd></div>
+  </dl>
+  <div class="text-small text-muted">Remainder units · auxiliary prime 7 · modulus 8</div>
+  <script>
+    (() => {
+      const root = document.getElementById("hl-prime-bend");
+      const find = name => root.querySelector("[data-" + name + "]");
+      const slider = find("slider"), half = find("half"), svg = find("scene");
+      const ns = "http://www.w3.org/2000/svg";
+      const fmt = value => value === 0 ? "0" : Number(value.toPrecision(5)).toString();
+      function mark(n) {
+        if (n < 2 || n % 8 !== 1) return {n, mass: 0, label: "0"};
+        let p = n;
+        for (let v = 2; v * v <= n; v += 1) {
+          if (n % v === 0) { p = v; break; }
+        }
+        let remaining = n;
+        while (remaining % p === 0) remaining /= p;
+        const residue = n % 7;
+        const chi = residue === 0 ? 0 : [1, 2, 4].includes(residue) ? 1 : -1;
+        if (remaining !== 1 || chi === 1) return {n, mass: 0, label: "0"};
+        return {n, mass: (1 - chi) * Math.log(p), label: (chi === 0 ? "" : "2 ") + "log " + p};
+      }
+      const all = Array.from({length: 129}, (_, n) => mark(n));
+      function remainder(t) {
+        return all.reduce((sum, v) => v.mass && v.n <= t ?
+          sum + v.mass * (1 / v.n - 1 / t) : sum, 0) - Math.log(t) / 4;
+      }
+      function add(tag, attrs, message) {
+        const el = document.createElementNS(ns, tag);
+        for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+        if (message != null) el.textContent = message;
+        svg.append(el);
+        return el;
+      }
+      function draw() {
+        const x = Number(slider.value), width = Number(half.value), y = x - width, z = x + width;
+        const active = all.filter(v => v.n > y && v.n < z && v.mass > 0);
+        const local = t => active.reduce((sum, v) => sum + v.mass / v.n * Math.max(0, t - v.n), 0);
+        const log = ((y / (2 * x)) * Math.log1p(-width / x) + (z / (2 * x)) * Math.log1p(width / x)) / 4;
+        const cost = active.reduce((sum, v) => sum + v.mass / v.n * Math.min(v.n-y, z-v.n) / (2*x), 0);
+        const net = remainder(x) - y / (2 * x) * remainder(y) - z / (2 * x) * remainder(z);
+        find("middle").textContent = String(x);
+        find("exact").textContent = "Weight at " + x + " = " + all[x].label;
+        find("marks").textContent = active.length ? "Interior marks at " + active.map(v => v.n).join(", ") : "No interior mark";
+        for (const [name, value] of [["log", log], ["cost", cost], ["net", net]]) {
+          find(name).textContent = fmt(value); find(name).dataset.value = String(value);
+        }
+        const W = Math.max(260, svg.clientWidth), H = 184, left = 49, right = W - 17, top = 15, bottom = 148;
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        svg.replaceChildren();
+        add("title", {}, "Prime-weighted curve from " + y + " to " + z);
+        add("desc", {}, find("marks").textContent + ". At the middle, the chord gap in compensated-sum units is " + fmt(cost*x) + ".");
+        const max = local(z);
+        const px = t => left + (t-y)/(z-y)*(right-left);
+        const py = v => max ? bottom - v/max*(bottom-top) : bottom;
+        const line = (x1,y1,x2,y2,attrs={}) => add("line", {x1,y1,x2,y2,stroke:"var(--border)",...attrs});
+        const label = (xv,yv,text,anchor) => add("text", {x:xv,y:yv,"text-anchor":anchor,fill:"var(--muted-foreground)",class:"text-small tabular-nums"},text);
+        const ticks = max ? [0, max/2, max] : [0];
+        for (const v of ticks) {
+          line(left,py(v),right,py(v)); label(left-5,py(v)+4,String(Number(v.toPrecision(3))), "end");
+        }
+        for (const t of [y, x, z]) {
+          line(px(t),bottom,px(t),bottom+4); label(px(t),bottom+21,String(t),"middle");
+        }
+        line(left,py(0),right,py(max),{stroke:"var(--muted-foreground)","stroke-width":1.6,"stroke-dasharray":"5 4"});
+        const knots = [y, ...active.map(v => v.n), z];
+        add("polyline",{points:knots.map(t => px(t)+","+py(local(t))).join(" "),fill:"none",stroke:"var(--viz-series-1)","stroke-width":2.5,"stroke-linejoin":"round"});
+        for (const v of active) {
+          add("circle",{cx:px(v.n),cy:py(local(v.n)),r:4,fill:"var(--viz-series-1)","data-tooltip":"At " + v.n + ", weight " + v.label});
+        }
+        if (cost > 0) {
+          line(px(x),py(local(x)),px(x),py(max/2),{stroke:"var(--foreground)","stroke-width":1.3});
+          add("circle",{cx:px(x),cy:py(max/2),r:3.4,fill:"var(--background)",stroke:"var(--muted-foreground)","data-tooltip":"Endpoint chord at " + x});
+        }
+      }
+      function restore(state) {
+        const data = state && state.modelContent;
+        slider.value = String(data && Number.isInteger(data.x) && data.x >= 9 && data.x <= 120 ? data.x : 17);
+        half.value = String(data && [1,4,8].includes(data.width) ? data.width : 1);
+        draw();
+      }
+      function save() {
+        const api = window.openai;
+        if (api && typeof api.setWidgetState === "function") {
+          Promise.resolve(api.setWidgetState({modelContent:{x:Number(slider.value),width:Number(half.value)},privateContent:null})).catch(() => {});
+        }
+      }
+      slider.addEventListener("input", draw);
+      slider.addEventListener("change", save);
+      half.addEventListener("change", () => { draw(); save(); });
+      window.addEventListener("openai:set_globals", event => {
+        const globals = event.detail && event.detail.globals;
+        if (globals && Object.hasOwn(globals,"widgetState")) restore(globals.widgetState);
+      });
+      restore(window.openai && window.openai.widgetState);
+      if (typeof ResizeObserver !== "undefined") new ResizeObserver(draw).observe(svg);
+    })();
+  </script>
+</section>
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/prime-sampling/where-prime-powers-bend.md">Read the pencil proof</a></footer>
+</main></body></html>
