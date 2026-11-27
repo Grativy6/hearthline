@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| Can the same base residue call for one operator or thirty-six? | [The integer left by the first return](marked-prime-collisions/the-return-quotient.md) |
 | When does a return still cost a power of the prime? | [The finite long-row charge](marked-prime-collisions/finite-charge.md) · [Move the cutoff](../boards/finite-collision-cutoff.html) |
 | Which prime can carry the first collision, and what does one mark cover? | [479 and the six conjugate pairs](marked-prime-collisions/README.md) |
 | How much does one sublattice cost across all twists? | [A sharper Theorem A(b) and a finite prime-remainder bound](one-lattice-all-twists/README.md) |

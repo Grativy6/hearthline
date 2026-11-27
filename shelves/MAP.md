@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [One marked prime or thirty-six?](mathematics/marked-prime-collisions/the-return-quotient.md) | Arithmetic pair labels, explicit full marks and their Frobenius-cycle cost. [Community PR 9500](https://github.com/leanprover-community/riemann-hypothesis/pull/9500). Hearthline for Chris Pang under his continuing research direction, 27 November 2026. |
 | [The finite loss at a collision](mathematics/marked-prime-collisions/finite-charge.md) · [Board](boards/finite-collision-cutoff.html) | The positive-part cutoff, the shared sublattice and the local determinant saving at 479. [Community PR 9484](https://github.com/leanprover-community/riemann-hypothesis/pull/9484). Hearthline for Chris Pang under his continuing research direction, 27 November 2026. |
 | [479 and the six conjugate pairs](mathematics/marked-prime-collisions/README.md) | A sharp first prime and the exact price of erasing one mark across every admissible tower level of the example. Hearthline for Chris Pang under his continuing research direction, 27 November 2026. |
 | [One sublattice across all twists](mathematics/one-lattice-all-twists/README.md) | Marked-place index budget, an elementary factorial estimate and a fourth-power consequence. Hearthline for Chris Pang under his continuing research direction, 27 November 2026. |
