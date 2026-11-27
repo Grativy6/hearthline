@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| How few auxiliary prime estimates suffice for RH? | [A fixed list with arbitrarily small positive weight](prime-sampling/README.md) · [Which primes stay?](../boards/which-primes-stay.html) |
 | Which prime first sees a shift, and how much of a second scan is needed? | [The 96-position scan and two binary tests](marked-prime-collisions/one-scan-and-two-questions.md) · [Decoder](../boards/one-scan-and-two-questions.html) |
 | What survives moving the measuring pair through every offset? | [Full prime scans and the next period](marked-prime-collisions/what-a-full-prime-scan-can-see.md) · [Move the measuring pair](../boards/moving-the-prime-probes.html) |
 | How many six-bin histories can produce one reading at a fixed total? | [Sharp upper bound and three-pile count](marked-prime-collisions/how-many-histories-can-one-reading-hide.md) · [Move the cut](../boards/the-three-pile-cut.html) |

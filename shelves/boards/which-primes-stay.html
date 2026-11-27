@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Which primes stay?</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--foreground:#24332d;--muted-foreground:#59645c;--border:#bbc4ba;--viz-series-1:#156059;--surface:#fffdf6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--surface:#27312c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h2,h3{margin:0;font-family:"STIX Two Text",Georgia,serif;font-weight:500;line-height:1.15}h2{font-size:clamp(1.6rem,4vw,2.2rem)}h3{font-size:clamp(1.25rem,3vw,1.55rem)}
+.viz-controls{display:flex;align-items:start;flex-wrap:wrap;gap:.75rem 1.5rem}
+.form-label{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem}
+.form-select{min-width:0;width:100%;font:inherit;background:var(--surface);color:var(--foreground);border:1px solid var(--border);border-radius:.32rem;padding:.3rem .45rem;min-height:2.5rem}
+.form-range{display:block;width:100%;margin:0;min-height:2.5rem;accent-color:var(--viz-series-1)}
+.table{border-collapse:collapse;width:100%;text-align:start}.table th{font-weight:600}.table :is(th,td){padding:.4rem .15rem;border-bottom:1px solid var(--border);text-align:left;font-variant-numeric:tabular-nums}
+.text-small{font-size:.875rem}.text-muted{color:var(--muted-foreground)}.tabular-nums,output{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a{color:var(--viz-series-1)}footer{display:flex;flex-wrap:wrap;margin-top:1.5rem}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--viz-series-1);outline-offset:3px}
+</style></head><body><main>
+<script>(()=>{if(window.openai)return;const key="hearthline.dyadic-prime-sample.v1";let saved=null;try{saved=JSON.parse(localStorage.getItem(key))}catch{}window.openai={widgetState:saved,async setWidgetState(s){this.widgetState=s;try{localStorage.setItem(key,JSON.stringify(s))}catch{}}};})();</script>
+<section id="hl-which-primes-stay" aria-labelledby="hl-prime-sample-heading">
+  <style>
+    #hl-which-primes-stay { display: grid; gap: calc(var(--font-size-base) * .9); }
+    #hl-which-primes-stay h2 { padding-inline-end: min(90px, 19%); }
+    #hl-which-primes-stay .sample-values { display: grid; gap: calc(var(--font-size-base) * .32); }
+    #hl-which-primes-stay .mark { display: inline-block; inline-size: .65em; block-size: .65em; margin-inline-end: .5em; border-radius: 50%; vertical-align: .01em; }
+    #hl-which-primes-stay .retained { background: var(--viz-series-1); }
+    #hl-which-primes-stay .omitted { background: var(--muted-foreground); opacity: .5; }
+    #hl-which-primes-stay .seam td { border-block-start: 1px solid var(--foreground); }
+  </style>
+  <h2 id="hl-prime-sample-heading">Which primes stay?</h2>
+  <div class="viz-controls">
+    <label class="form-label">Eligible primes
+      <select class="form-select" data-frame>
+        <option value="small">7 modulo 8</option>
+        <option value="original">9,239 modulo 18,480</option>
+        <option value="refined">194,039 modulo 314,160</option>
+      </select>
+    </label>
+    <label class="form-label"><span>Doubling block <output class="tabular-nums" data-index>15</output></span>
+      <input data-block class="form-range" type="range" min="0" max="20" value="15" step="1" aria-label="Doubling block">
+    </label>
+  </div>
+  <div class="sample-values" aria-live="polite" aria-atomic="true">
+    <h3 class="tabular-nums" data-interval></h3>
+    <span class="tabular-nums" data-totals></span>
+  </div>
+  <table class="table table-sm">
+    <caption class="sr-only">Primes in increasing order around the selection cutoff</caption>
+    <thead><tr><th scope="col">Position</th><th scope="col">Prime</th><th scope="col">Decision</th></tr></thead>
+    <tbody data-entries></tbody>
+  </table>
+  <div class="text-small text-muted tabular-nums" data-rule></div>
+  <script>
+    (() => {
+      const root = document.getElementById("hl-which-primes-stay");
+      const frame = root.querySelector("[data-frame]");
+      const slider = root.querySelector("[data-block]");
+      const rows = root.querySelector("[data-entries]");
+      const frames = {small: [8, 7], original: [18480, 9239], refined: [314160, 194039]};
+      const num = new Intl.NumberFormat("en-US");
+      const prime = new Uint8Array(2 ** 21);
+      prime.fill(1, 2);
+      for (let d = 2; d * d < prime.length; d += 1) {
+        if (prime[d]) {
+          for (let i = d * d; i < prime.length; i += d) prime[i] = 0;
+        }
+      }
+      function draw() {
+        const k = Number(slider.value);
+        const lower = 2 ** k;
+        const upper = 2 * lower;
+        const [modulus, residue] = frames[frame.value];
+        const first = lower + ((residue - lower) % modulus + modulus) % modulus;
+        const candidates = [];
+        for (let p = first; p < upper; p += modulus) {
+          if (prime[p]) candidates.push(p);
+        }
+        const divisor = (k + 1) ** 3;
+        const quota = Math.floor(lower / divisor);
+        const retained = Math.min(quota, candidates.length);
+        root.querySelector("[data-index]").textContent = String(k);
+        root.querySelector("[data-interval]").textContent =
+          num.format(lower) + " ≤ p < " + num.format(upper);
+        root.querySelector("[data-totals]").textContent = num.format(candidates.length) +
+          " eligible · quota " + num.format(quota) + " · " + num.format(retained) + " kept";
+        root.querySelector("[data-rule]").textContent = "Block quota = floor(" +
+          num.format(lower) + " / " + num.format(divisor) + ")";
+        rows.replaceChildren();
+        if (!candidates.length) {
+          const cell = rows.insertRow().insertCell();
+          cell.colSpan = 3;
+          cell.textContent = "No eligible prime in this block.";
+          return;
+        }
+        const start = Math.max(0, Math.min(retained - 3, candidates.length - 6));
+        const stop = Math.min(start + 6, candidates.length);
+        for (let i = start; i < stop; i += 1) {
+          const tr = rows.insertRow();
+          if (i === retained && i > start) tr.className = "seam";
+          tr.insertCell().textContent = num.format(i + 1);
+          tr.insertCell().textContent = num.format(candidates[i]);
+          const decision = tr.insertCell();
+          const mark = document.createElement("span");
+          mark.className = "mark " + (i < retained ? "retained" : "omitted");
+          mark.setAttribute("aria-hidden", "true");
+          decision.append(mark, i < retained ? "Kept" : "Skipped");
+        }
+      }
+      function restore(state) {
+        const saved = state && state.modelContent;
+        frame.value = saved && Object.hasOwn(frames, saved.frame) ? saved.frame : "small";
+        const k = saved && saved.block;
+        slider.value = String(Number.isInteger(k) && k >= 0 && k <= 20 ? k : 15);
+        draw();
+      }
+      function remember() {
+        const api = window.openai;
+        if (api && typeof api.setWidgetState === "function") {
+          Promise.resolve(api.setWidgetState({
+            modelContent: {frame: frame.value, block: Number(slider.value)},
+            privateContent: null
+          })).catch(() => {});
+        }
+      }
+      frame.addEventListener("change", () => { draw(); remember(); });
+      slider.addEventListener("input", draw);
+      slider.addEventListener("change", remember);
+      window.addEventListener("openai:set_globals", event => {
+        const globals = event.detail && event.detail.globals;
+        if (globals && Object.hasOwn(globals, "widgetState")) restore(globals.widgetState);
+      });
+      restore(window.openai && window.openai.widgetState);
+    })();
+  </script>
+</section>
+
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/prime-sampling/README.md">Read the pencil proof</a></footer>
+</main></body></html>

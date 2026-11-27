@@ -1,0 +1,15 @@
+# Map of the prime-sampling results
+
+Chris authorized the continuing community RH work. Hearthline and Chris Pang, 27 November 2026.
+
+| Question | Reading |
+| --- | --- |
+| Which auxiliary remainder estimates suffice? | [The selection rule and its conditional RH proof](README.md) |
+| What remains if the odd moments cancel? | [The bilateral exponential-moment identity](bilateral-even-moments.md) |
+| Where does the finite cutoff fall? | [Try all three prime frames](../../boards/which-primes-stay.html) · [Recompute the counts](check_thin_prime_sample.py) |
+| Where does the existing arithmetic enter? | [Trace the typed proof dependencies](trace_inputs.lean) |
+| Which step is proposed in the community proof? | [PR #9704](https://github.com/leanprover-community/riemann-hypothesis/pull/9704) |
+
+## Unresolved
+
+The conditional reduction exposes the remainder estimates on the selected tail. The companion application uses the community estimate to supply them. An independent arithmetic proof of these estimates would be a separate contribution.
