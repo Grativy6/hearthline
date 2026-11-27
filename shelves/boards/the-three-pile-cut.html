@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The three-pile cut</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--foreground:#24332d;--muted-foreground:#5b6660;--border:#bfc6bf;--viz-series-1:#156059;--viz-series-2:#9a512b;--surface:#fffdf6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--viz-series-2:#efab79;--surface:#27312c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h1{font:600 clamp(1.7rem,4vw,2.7rem)/1.1 "STIX Two Text",Georgia,serif;margin:.8em 0 .65em}
+.viz-controls{display:flex;align-items:end;flex-wrap:wrap;gap:0.75rem 1.5rem}.form-label{flex:1 1 13rem;min-width:0}.form-range{display:block;width:100%;margin:0;min-height:2.2rem;accent-color:var(--viz-series-1)}.btn{font:inherit;color:var(--foreground);background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.38rem .65rem;min-height:2.55rem}.btn:disabled{opacity:.65}.text-small{font-size:.875rem}.text-muted{color:var(--muted-foreground)}.tabular-nums,output{font-variant-numeric:tabular-nums}.cut-title{font-family:"STIX Two Text",Georgia,serif;font-weight:500;margin:0}a{color:var(--viz-series-1)}footer{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:1.5rem}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--viz-series-2);outline-offset:3px}</style></head><body><main>
+<script>(()=>{if(window.openai)return;const key="hearthline.three-pile-cut.v1";let saved=null;try{saved=JSON.parse(localStorage.getItem(key))}catch{}window.openai={widgetState:saved,async setWidgetState(s){this.widgetState=s;try{localStorage.setItem(key,JSON.stringify(s))}catch{}}};})();</script>
+<section id="three-pile-cut">
+  <style>
+    #three-pile-cut { display: grid; gap: var(--font-size-base); }
+    #three-pile-cut .cut-title { padding-inline-end: 72px; }
+    #three-pile-cut strong { font-weight: 500; }
+    #three-pile-cut .cut-readout { display: flex; gap: .35em 1.25em; flex-wrap: wrap; }
+    #three-pile-cut .cut-table { display: grid; gap: .22em; }
+    #three-pile-cut .cut-row { display: grid; grid-template-columns: 5.4em minmax(0,1fr) 3.4em; column-gap: .5em; align-items: center; }
+    #three-pile-cut .cut-row > :last-child { text-align: right; }
+    #three-pile-cut .cut-marks { display: grid; grid-template-columns: repeat(var(--cut-cols),minmax(0,1fr)); align-items: center; gap: 1px; }
+    #three-pile-cut .cut-mark { display: block; width: min(100%, var(--font-size-base)); aspect-ratio: 1; border-radius: 50%; background: var(--viz-series-1); }
+  </style>
+  <h2 class="cut-title">How many histories fit this cut?</h2>
+  <div class="viz-controls">
+    <label class="form-label" for="three-pile-size">Places in a word · <output id="three-pile-n" class="tabular-nums">17</output>
+      <input class="form-range" type="range" id="three-pile-size" min="1" max="60" value="17" step="1">
+    </label>
+    <label class="form-label" for="three-pile-slider">Cut · <output id="three-pile-m" class="tabular-nums">11</output>
+      <input class="form-range" type="range" id="three-pile-slider" min="0" max="17" value="11" step="1">
+    </label>
+  </div>
+  <div class="cut-readout tabular-nums" aria-live="polite" aria-atomic="true">
+    <span><strong id="three-pile-count">33</strong> histories here</span>
+    <span>Maximum <strong id="three-pile-max">33</strong></span>
+  </div>
+  <div class="cut-table" role="table" aria-label="Possible histories by number of E and C pairs compressed">
+    <div role="row" class="cut-row text-small text-muted">
+      <span role="columnheader">E+C pairs</span><span role="columnheader">One dot per history</span><span role="columnheader">Count</span>
+    </div>
+    <div role="rowgroup" id="three-pile-rows" class="cut-table"></div>
+  </div>
+  <div class="viz-row"><button type="button" class="btn" id="three-pile-choose">Use maximizing cut 11</button></div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('three-pile-cut');
+  const at = (id) => root.querySelector('#three-pile-' + id);
+  const size = at('size'), cut = at('slider'), rows = at('rows'), choose = at('choose');
+  const peak = (n) => Math.floor((2*n+1)/3);
+  function render(n, m) {
+    const best = peak(n), last = Math.min(m, n-m);
+    const columnCount = Math.floor(m/2)+1;
+    size.value = n; cut.max = n; cut.value = m;
+    at('n').value = n; at('m').value = m;
+    const children = document.createDocumentFragment();
+    rows.style.setProperty('--cut-cols', columnCount);
+    let total = 0;
+    for (let y=0; y<=last; y++) {
+      const count = Math.floor((m-y)/2)+1;
+      total += count;
+      const row = document.createElement('div');
+      row.className = 'cut-row tabular-nums'; row.setAttribute('role','row');
+      const left = document.createElement('span');
+      left.setAttribute('role','rowheader'); left.textContent = y;
+      const marks = document.createElement('span');
+      marks.className = 'cut-marks'; marks.setAttribute('role','cell');
+      marks.setAttribute('aria-label', count + (count === 1 ? ' possible history' : ' possible histories'));
+      for (let x=0; x<count; x++) {
+        const mark = document.createElement('i');
+        mark.className = 'cut-mark'; mark.setAttribute('aria-hidden','true'); marks.append(mark);
+      }
+      const right = document.createElement('span');
+      right.setAttribute('role','cell'); right.textContent = count;
+      row.append(left,marks,right); children.append(row);
+    }
+    rows.replaceChildren(children);
+    at('count').textContent = total;
+    at('max').textContent = 1+Math.floor(n*(n+6)/12);
+    choose.textContent = 'Use maximizing cut ' + best;
+    choose.disabled = m === best;
+  }
+  function commit(n,m) {
+    render(n,m);
+    const host = window.openai;
+    if (host && host.setWidgetState) {
+      Promise.resolve(host.setWidgetState({modelContent:{total:n,cut:m},privateContent:null})).catch(() => {});
+    }
+  }
+  function restore(state) {
+    const value = state && state.modelContent;
+    const n = value && Number.isInteger(value.total) && value.total>=1 && value.total<=60 ? value.total : 17;
+    const m = value && Number.isInteger(value.cut) && value.cut>=0 && value.cut<=n ? value.cut : peak(n);
+    render(n,m);
+  }
+  size.addEventListener('input', () => { const n=Number(size.value); commit(n,peak(n)); });
+  cut.addEventListener('input', () => commit(Number(size.value),Number(cut.value)));
+  choose.addEventListener('click', () => { const n=Number(size.value); commit(n,peak(n)); });
+  window.addEventListener('openai:set_globals', (event) => {
+    const globals = event.detail && event.detail.globals;
+    if (globals && 'widgetState' in globals) restore(globals.widgetState);
+  });
+  restore(window.openai && window.openai.widgetState);
+})();
+</script>
+
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/marked-prime-collisions/how-many-histories-can-one-reading-hide.md">Read the three-pile proof</a><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/marked-prime-collisions/what-two-unsigned-counts-remember.md">Meet the six types</a></footer>
+</main></body></html>

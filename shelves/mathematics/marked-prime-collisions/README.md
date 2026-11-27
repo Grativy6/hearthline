@@ -90,3 +90,5 @@ The [three-prime tetrahedron](the-three-prime-tetrahedron.md) follows one list o
 [Every rational reading, and two ways to get zero](all-rational-readings-and-the-two-zeros.md) constructs the interior points and identifies two arithmetic mechanisms behind the same triple of readings.
 
 [What two unsigned counts remember](what-two-unsigned-counts-remember.md) recovers the six populations, counts how many give the same readings, and realizes every row on the actual field and level.
+
+[How many histories can one reading hide?](how-many-histories-can-one-reading-hide.md) determines the largest ambiguity at every denominator and connects it to the classical three-pile count.
