@@ -4,6 +4,8 @@ Chris authorized the continuing community RH work. Hearthline and Chris Pang, 27
 
 | Question | Reading |
 | --- | --- |
+| Can a finite pattern survive the zero-free selection, and at what precision? | [Two cutoff readings](two-cutoffs-remember.md) · [Arithmetic frame](../../boards/two-cutoffs-five-primes.html) |
+| What extra input licenses fifth-power sampling? | [A local count test and its bounded-weight countermodel](what-a-fifth-power-gap-needs.md) |
 | Which input creates a bend, and which change comes from the measuring frame? | [Arithmetic reconstruction and relative entropy](where-prime-powers-bend.md) · [Board](../../boards/where-prime-powers-bend.html) · [Community PR 9725](https://github.com/leanprover-community/riemann-hypothesis/pull/9725) |
 | Which auxiliary remainder estimates suffice? | [The selection rule and its conditional RH proof](README.md) |
 | What remains if the odd moments cancel? | [The bilateral exponential-moment identity](bilateral-even-moments.md) |

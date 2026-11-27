@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>What two cutoffs remember</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--background:var(--bg);--foreground:#24332d;--muted-foreground:#59645c;--border:#bbc4ba;--viz-series-1:#156059;--surface:#fffdf6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--surface:#27312c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h2,h3{margin:0;font-family:"STIX Two Text",Georgia,serif;font-weight:500;line-height:1.15}h2{font-size:clamp(1.6rem,4vw,2.2rem)}h3{font-size:clamp(1.25rem,3vw,1.55rem)}
+.viz-controls{display:flex;align-items:start;flex-wrap:wrap;gap:.75rem 1.5rem}
+.form-label{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem}
+.form-select{min-width:0;width:100%;font:inherit;background:var(--surface);color:var(--foreground);border:1px solid var(--border);border-radius:.32rem;padding:.3rem .45rem;min-height:2.5rem}
+.form-range{display:block;width:100%;margin:0;min-height:2.5rem;accent-color:var(--viz-series-1)}
+.viz-row{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1.25rem}.text-small{font-size:.875rem}.text-muted{color:var(--muted-foreground)}.tabular-nums,output{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a{color:var(--viz-series-1)}footer{display:flex;flex-wrap:wrap;margin-top:1.5rem}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--viz-series-1);outline-offset:3px}
+.form-check{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem}.form-check-input{inline-size:1.05rem;block-size:1.05rem;margin:0;accent-color:var(--viz-series-1)}hr{border:0;border-top:1px solid var(--border);width:100%;margin:0}h3.integer{font-family:"Courier Prime",ui-monospace,monospace;font-size:clamp(1.05rem,3vw,1.45rem)} </style></head><body><main>
+<script>(()=>{if(window.openai)return;const key="hearthline.two-cutoff-five-primes.v1";let saved=null;try{saved=JSON.parse(localStorage.getItem(key))}catch{}window.openai={widgetState:saved,async setWidgetState(s){this.widgetState=s;try{localStorage.setItem(key,JSON.stringify(s))}catch{}}};})();</script>
+<section id="hl-two-cutoffs" aria-labelledby="hl-five-title">
+  <style>
+    #hl-two-cutoffs { display:grid; gap:calc(var(--font-size-base)*.85); }
+    #hl-two-cutoffs h2 { padding-inline-end:min(90px,18%); }
+    #hl-two-cutoffs fieldset { margin:0; padding:0; border:0; min-width:0; }
+    #hl-two-cutoffs legend { margin:0 0 .35em; padding:0; }
+    #hl-two-cutoffs .marks { display:flex; align-items:center; flex-wrap:wrap; gap:.25em 1.1em; }
+    #hl-two-cutoffs .integer { display:block; overflow-wrap:anywhere; }
+    #hl-two-cutoffs .results { display:grid; gap:.35em; }
+    #hl-two-cutoffs .possibles { display:flex; flex-wrap:wrap; gap:.15em .8em; }
+    #hl-two-cutoffs .word { display:inline-flex; align-items:center; gap:3px; height:1.25em; }
+    #hl-two-cutoffs .bit { width:.45em; height:.45em; border-radius:50%; background:var(--muted-foreground); opacity:.25; }
+    #hl-two-cutoffs .bit.set { background:var(--viz-series-1); opacity:1; }
+  </style>
+  <h2 id="hl-five-title">What two cutoffs remember</h2>
+  <div class="viz-controls">
+    <label class="form-label">Arithmetic frame
+      <select class="form-select" data-frame>
+        <option value="small">99 → 100 · modulus 8</option>
+        <option value="proof">129,361 → 129,362 · modulus 18,480</option>
+      </select>
+    </label>
+    <label class="form-label">Decimal places in the reading
+      <select class="form-select" data-places>
+        <option>3</option><option>6</option><option>9</option><option>12</option><option>15</option>
+      </select>
+    </label>
+  </div>
+  <fieldset><legend>Prime marks to retain</legend><div data-marks class="marks"></div></fieldset>
+  <div aria-live="polite" aria-atomic="true" class="results">
+    <div class="text-small text-muted">Exact integer</div><h3 class="integer tabular-nums" data-code></h3>
+    <div class="tabular-nums" data-factors></div>
+    <div class="text-small text-muted tabular-nums" data-witness></div>
+  </div>
+  <hr>
+  <div class="results">
+    <div class="text-small text-muted">Corrected increment, rounded</div>
+    <h3 data-reading class="tabular-nums"></h3>
+    <div data-count aria-live="polite"></div>
+    <div role="list" aria-label="Indistinguishable prime patterns, in the order shown above" class="possibles" data-words></div>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById("hl-two-cutoffs");
+      const get = name => root.querySelector("[data-"+name+"]");
+      const frames = {small: {q:8,n:99,step:8,r:7,last:4751}, proof:{q:18480,n:129361,step:314160,r:194039,last:105751799}};
+      const digits = [3,6,9,12,15];
+      const format = new Intl.NumberFormat("en-US");
+      function isPrime(n) {
+        if (n < 2 || n % 2 === 0) return n === 2;
+        for (let p=3; p*p<=n; p+=2) if (n%p===0) return false;
+        return true;
+      }
+      function primePower(n) {
+        if (n<2) return null;
+        let p=n;
+        for (let j=2; j*j<=n; j++) if (n%j===0) { p=j; break; }
+        let m=n,e=0;
+        while (m%p===0) { m/=p; e++; }
+        return m===1 ? [p,e] : null;
+      }
+      function legendre(n,d) {
+        const q=BigInt(d);
+        let base=BigInt(n)%q, exp=(q-1n)/2n, result=1n;
+        while (exp) {
+          if (exp&1n) result=result*base%q;
+          exp>>=1n; base=base*base%q;
+        }
+        return result===q-1n ? -1 : Number(result);
+      }
+      function build(frame) {
+        const sites=[];
+        for(let n=1;n<=frame.n;n+=frame.q) {
+          const pp=primePower(n);
+          if(pp) sites.push({n,p:pp[0],e:pp[1]});
+        }
+        const primes=[...new Set(sites.filter(s=>s.e%2===1).map(s=>s.p))];
+        const records=new Map();
+        for(let d=frame.r;d<=frame.last && records.size<32;d+=frame.step) {
+          if(d<=frame.n || !isPrime(d)) continue;
+          let mask=0, code=1n, logMass=0;
+          for(const s of sites) {
+            const w=1-legendre(s.n,d);
+            if(!w) continue;
+            code*=BigInt(s.p)**BigInt(w);
+            logMass+=w*Math.log(s.p);
+            mask|=1<<primes.indexOf(s.p);
+          }
+          if(!records.has(mask)) records.set(mask,{d,mask,code,reading:logMass/(frame.n*(frame.n+1))});
+        }
+        if (records.size!==32) throw new Error("Incomplete arithmetic frame");
+        return {primes,records};
+      }
+      const boards={small:build(frames.small),proof:build(frames.proof)};
+      let state={frame:"small",mask:3,places:3};
+      const boxes=Array.from({length:5},(_,i)=>{
+        const label=document.createElement("label");label.className="form-check";
+        const input=document.createElement("input");input.className="form-check-input";input.type="checkbox";
+        const span=document.createElement("span");span.className="form-check-label tabular-nums";
+        label.append(input,span);get("marks").append(label);
+        input.addEventListener("change",()=>{state.mask=input.checked ? state.mask|(1<<i) : state.mask&~(1<<i);draw();save();});
+        return {input,span};
+      });
+      function draw() {
+        const {primes,records}=boards[state.frame], record=records.get(state.mask);
+        get("frame").value=state.frame;get("places").value=String(state.places);
+        boxes.forEach(({input,span},i)=>{input.checked=Boolean(state.mask&(1<<i));span.textContent=format.format(primes[i]);});
+        const decoded=[];
+        let residue=record.code;
+        for(const p of primes) {
+          let e=0;
+          while(residue%BigInt(p)===0n) { residue/=BigInt(p);e++; }
+          if(e) decoded.push(format.format(p)+(e===2?"²":"^"+e));
+        }
+        get("code").textContent=record.code.toString();
+        get("factors").textContent=decoded.length ? decoded.join(" × ")+" · prime factors" : "No prime factors";
+        get("witness").textContent="Auxiliary prime "+format.format(record.d);
+        const rounded=record.reading.toFixed(state.places);
+        get("reading").textContent=rounded;
+        const alternatives=[...records.values()].filter(row=>row.reading.toFixed(state.places)===rounded).sort((a,b)=>a.mask-b.mask);
+        get("count").textContent=alternatives.length+" of 32 patterns give this reading";
+        const words=get("words");words.replaceChildren();
+        for(const alt of alternatives) {
+          const word=document.createElement("span");word.className="word";word.setAttribute("role","listitem");
+          word.dataset.mask=String(alt.mask);
+          const on=primes.filter((_,i)=>alt.mask&(1<<i)).map(p=>format.format(p)).join(", ")||"none";
+          word.setAttribute("aria-label","Marked primes "+on);word.setAttribute("data-tooltip","Marked primes "+on);
+          for(let i=0;i<5;i++) {
+            const bit=document.createElement("span");bit.className="bit"+(alt.mask&(1<<i)?" set":"");bit.setAttribute("aria-hidden","true");word.append(bit);
+          }
+          words.append(word);
+        }
+      }
+      function restore(s) {
+        const v=s&&s.modelContent;
+        state={frame:v&&Object.hasOwn(boards,v.frame)?v.frame:"small",
+          mask:v&&Number.isInteger(v.mask)&&v.mask>=0&&v.mask<32?v.mask:3,
+          places:v&&digits.includes(v.places)?v.places:3};
+        draw();
+      }
+      function save() {
+        const api=window.openai;
+        if(api&&typeof api.setWidgetState==="function") Promise.resolve(api.setWidgetState({modelContent:{...state},privateContent:null})).catch(()=>{});
+      }
+      get("frame").addEventListener("change",ev=>{state.frame=ev.target.value;draw();save();});
+      get("places").addEventListener("change",ev=>{state.places=Number(ev.target.value);draw();save();});
+      window.addEventListener("openai:set_globals",ev=>{const g=ev.detail&&ev.detail.globals;if(g&&Object.hasOwn(g,"widgetState"))restore(g.widgetState);});
+      restore(window.openai&&window.openai.widgetState);
+    })();
+  </script>
+</section>
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/prime-sampling/two-cutoffs-remember.md">Read the pencil proof</a></footer>
+</main></body></html>

@@ -4,6 +4,7 @@ On GitHub, use **Download raw file** on a board and open the saved HTML in a bro
 
 | Board | What you can change |
 | --- | --- |
+| [What two cutoffs remember](two-cutoffs-five-primes.html) | Choose five prime marks in either arithmetic frame and compare exact integer decoding with a rounded reading. [Pencil proof](../mathematics/prime-sampling/two-cutoffs-remember.md). |
 | [Where prime powers bend](where-prime-powers-bend.html) | Move an integer midpoint or widen its window. Read the prime-weight change and the exact role of the two endpoint laws. [Paper](../mathematics/prime-sampling/where-prime-powers-bend.md). |
 | [Which primes stay?](which-primes-stay.html) | Choose a residue class and a doubling block. Inspect the actual primes on each side of the quota. [Pencil proof](../mathematics/prime-sampling/README.md). |
 | [One scan and two questions](one-scan-and-two-questions.html) | Move a fixed collection of eight marks through 288 positions. Read the signed scan and the two answers that identify the shift. [Pencil proof](../mathematics/marked-prime-collisions/one-scan-and-two-questions.md). |
