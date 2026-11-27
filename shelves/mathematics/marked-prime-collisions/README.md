@@ -86,3 +86,5 @@ The [two-scale calculation](which-prime-and-when.md) identifies the individual p
 The [fixed-prime reversal](where-479-keeps-the-excess.md) moves the high places and gives the exact norm at every finite prime over 479.
 
 The [three-prime tetrahedron](the-three-prime-tetrahedron.md) follows one list of high-place offsets into three simultaneous local character norms.
+
+[Every rational reading, and two ways to get zero](all-rational-readings-and-the-two-zeros.md) constructs the interior points and identifies two arithmetic mechanisms behind the same triple of readings.

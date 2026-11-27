@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Four populations, one reading</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--foreground:#24332d;--muted-foreground:#5b6660;--border:#bfc6bf;--viz-series-1:#156059;--viz-series-2:#9a512b;--surface:#fffdf6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--viz-series-2:#efab79;--surface:#27312c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h1{font:600 clamp(1.7rem,4vw,2.7rem)/1.1 "STIX Two Text",Georgia,serif;margin:.8em 0 .65em}
+.viz-row,.viz-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.4rem}.viz-controls{align-items:end}.form-label{display:grid;gap:.3rem;flex:1 1 13rem}
+.form-select,.form-control,.btn{font:inherit;color:var(--foreground);background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.38rem .65rem}
+.form-range{margin:0;width:100%;accent-color:var(--viz-series-1);min-height:2.2rem}.form-label:has(output){display:block}.form-label:has(output) input{display:block}
+a{color:var(--viz-series-1)}footer{margin-top:2rem;line-height:1.7}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--viz-series-2);outline-offset:3px}
+.text-small{font-size:.8rem}.form-control{min-width:0;width:100%}h1{margin:.4em 0 .2em}.viz-controls .form-label{margin:0}.residue-plot text{font-family:inherit}output{font-variant-numeric:tabular-nums}footer{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+
+:root{--background:var(--bg);--card:var(--surface);--card-foreground:var(--foreground)}.form-range{width:100%;accent-color:var(--viz-series-1)}.text-small{font-size:.88em}.text-muted{color:var(--muted-foreground)}.tabular-nums{font-variant-numeric:tabular-nums}#three-prime-offset-value{margin-inline-start:.45em}footer{margin-top:1.5rem}
+#rational-count-title{font-family:"STIX Two Text",Georgia,serif;font-weight:500;margin:0}</style></head><body><main>
+
+<section id="rational-four-counts" aria-labelledby="rational-count-title">
+  <style>
+    #rational-four-counts { display:grid; gap:calc(var(--font-size-base) * .7); color:var(--foreground); }
+    #rational-four-counts .heading { display:grid; gap:calc(var(--font-size-base) * .25); }
+    #rational-four-counts .plot { display:block; width:100%; height:auto; }
+    #rational-four-counts .face { pointer-events:none; stroke:none; }
+    #rational-four-counts .side { fill:color-mix(in srgb,var(--foreground) 4%,transparent); }
+    #rational-four-counts .bottom { fill:color-mix(in srgb,var(--viz-series-1) 10%,transparent); }
+    #rational-four-counts .edge { stroke:color-mix(in srgb,var(--foreground) 47%,var(--background)); stroke-width:1.1; pointer-events:none; }
+    #rational-four-counts .far { stroke-dasharray:3 4; }
+    #rational-four-counts .corner-mark { stroke:var(--foreground); stroke-width:1.1; fill:var(--background); }
+    #rational-four-counts .position { transition:transform .18s ease-out; pointer-events:none; }
+    #rational-four-counts .position circle:first-child { fill:var(--background); stroke:var(--viz-series-1); stroke-width:2; }
+    #rational-four-counts .position circle:last-child { fill:var(--viz-series-1); }
+    #rational-four-counts .plot text { font-family:inherit; fill:var(--foreground); }
+    #rational-four-counts .readings { display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base)*.5) calc(var(--font-size-base)*1.4); }
+    #rational-four-counts .readings span { min-width:0; overflow-wrap:anywhere; }
+    #rational-four-counts output { font-weight:500; }
+    #rational-four-counts .status { min-width:0; overflow-wrap:anywhere; }
+    #rational-four-counts .form-label { min-width:0; }
+    @media (prefers-reduced-motion:reduce) { #rational-four-counts .position { transition:none; } }
+  </style>
+  <div class="heading">
+    <h2 id="rational-count-title">Four populations, one reading</h2>
+    <span class="text-muted text-small">Normalized exponents at the three fixed primes</span>
+  </div>
+  <svg class="plot" role="img" aria-labelledby="rational-plot-title rational-plot-desc">
+    <title id="rational-plot-title">Position determined by the four corner counts</title>
+    <desc id="rational-plot-desc">The point is the weighted average of corners A, B, C and D. Larger corner circles carry more observations.</desc>
+    <g class="faces" aria-hidden="true"></g>
+    <g class="edges" aria-hidden="true"></g>
+    <g class="corners"></g>
+    <g class="position"><circle r="7"></circle><circle r="3"></circle></g>
+  </svg>
+  <div class="readings tabular-nums" aria-live="polite" aria-label="Exact normalized exponents">
+    <span>479 <output data-reading="0">−1/30</output></span>
+    <span>535919 <output data-reading="1">−2/15</output></span>
+    <span>665279 <output data-reading="2">+1/10</output></span>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">A · offset 0<input class="form-control tabular-nums" data-count="0" type="text" inputmode="numeric" pattern="[0-9]+" value="3" aria-label="Count at corner A, offset 0"></label>
+    <label class="form-label">B · offset 36<input class="form-control tabular-nums" data-count="1" type="text" inputmode="numeric" pattern="[0-9]+" value="6" aria-label="Count at corner B, offset 36"></label>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">C · offset 6<input class="form-control tabular-nums" data-count="2" type="text" inputmode="numeric" pattern="[0-9]+" value="8" aria-label="Count at corner C, offset 6"></label>
+    <label class="form-label">D · offset 1<input class="form-control tabular-nums" data-count="3" type="text" inputmode="numeric" pattern="[0-9]+" value="13" aria-label="Count at corner D, offset 1"></label>
+  </div>
+  <div class="status text-small" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const root = document.getElementById("rational-four-counts");
+      const plot = root.querySelector(".plot");
+      const inputs = [...root.querySelectorAll("[data-count]")];
+      const outputs = [...root.querySelectorAll("[data-reading]")];
+      const marker = root.querySelector(".position");
+      const status = root.querySelector(".status");
+      const labels = ["A","B","C","D"];
+      const offsets = [0,36,6,1];
+      const vectors = [[-1,-1,-1],[-1,-1,1],[1,-1,0],[0,1,0]];
+      const coords = [[.14,.80],[.405,.49],[.865,.82],[.55,.17]];
+      const deltas = [[0,21],[0,0],[0,21],[0,-12]];
+      const ns = "http://www.w3.org/2000/svg";
+      const element = (area, name, css) => {
+        const node = document.createElementNS(ns,name);
+        node.setAttribute("class",css);
+        plot.querySelector(area).appendChild(node);
+        return node;
+      };
+      const faces = [
+        [element(".faces","polygon","face side"),[0,3,2]],
+        [element(".faces","polygon","face bottom"),[0,1,2]]
+      ];
+      const edges = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].map(([i,j]) =>
+        [element(".edges","line",i===1 && j===3 ? "edge far" : "edge"),i,j]);
+      const bGuide=element(".edges","line","edge");
+      const corners = labels.map((label,i) => {
+        const dot=element(".corners","circle","corner-mark");
+        const text=element(".corners","text","text-small");
+        dot.setAttribute("r","4");
+        text.textContent=label+" · "+offsets[i];
+        text.setAttribute("text-anchor",i===1 ? "end" : "middle");
+        return [dot,text];
+      });
+      let points=[];
+      function gcd(a,b) {
+        while(b!==0n) {const r=a%b; a=b; b=r;}
+        return a;
+      }
+      function fraction(x,n) {
+        if(x===0n) return "0";
+        const v=x<0n ? -x : x;
+        const c=gcd(v,n), numerator=v/c, denominator=n/c;
+        return (x<0n ? "−" : "+")+numerator.toString()+(denominator===1n ? "" : "/"+denominator.toString());
+      }
+      function render() {
+        const values=inputs.map(input=>input.value.trim());
+        const valid=values.map(v=>/^[0-9]+$/.test(v));
+        inputs.forEach((input,i)=>input.setAttribute("aria-invalid",String(!valid[i])));
+        const counts=valid.every(Boolean) ? values.map(v=>BigInt(v)) : null;
+        const total=counts && counts.reduce((sum,n)=>sum+n,0n);
+        if(!counts || total===0n) {
+          marker.setAttribute("visibility","hidden");
+          outputs.forEach(out=>out.textContent="—");
+          corners.forEach(([dot])=>{dot.setAttribute("r","4"); dot.removeAttribute("data-tooltip");});
+          status.textContent=counts ? "Enter at least one high place." : "Enter a nonnegative whole number in each count.";
+          return false;
+        }
+        marker.removeAttribute("visibility");
+        const [a,b,c,d]=counts;
+        const numerators=[-a-b+c,-a-b-c+d,-a+b];
+        outputs.forEach((out,i)=>out.textContent=fraction(numerators[i],total));
+        // Keep all reported numbers exact. Each coordinate used for the drawing is rounded
+        // only at a scale finer than a screen pixel, even for counts beyond double precision.
+        const scale=1000000000n;
+        const shares=counts.map(n=>Number(n*scale/total)/1e9);
+        if(points.length) {
+          const xy=[0,1].map(j=>shares.reduce((s,w,i)=>s+w*points[i][j],0));
+          marker.style.transform="translate("+xy[0]+"px,"+xy[1]+"px)";
+        }
+        corners.forEach(([dot],i)=>{
+          dot.setAttribute("r",String(3+4*Math.sqrt(shares[i])));
+          dot.setAttribute("data-tooltip",labels[i]+": "+counts[i].toString()+" observations at ("+vectors[i].join(", ")+")");
+        });
+        status.textContent="Per group of "+total.toString()+" high places, 665279 sees "+a.toString()+
+          " at the measured prime and "+b.toString()+" at its conjugate.";
+        return true;
+      }
+      function layout() {
+        const width=Math.max(248,root.clientWidth);
+        const height=Math.max(195,Math.min(255,width*.43));
+        plot.setAttribute("viewBox","0 0 "+width+" "+height);
+        points=coords.map(([x,y])=>[x*width,y*height]);
+        faces.forEach(([el,vs])=>el.setAttribute("points",vs.map(i=>points[i].join(",")).join(" ")));
+        edges.forEach(([el,i,j])=>["x1","y1","x2","y2"].forEach((key,k)=>
+          el.setAttribute(key,String([...points[i],...points[j]][k]))));
+        ["x1","y1","x2","y2"].forEach((key,k)=>
+          bGuide.setAttribute(key,String([points[1][0],points[1][1],.27*width+4,.38*height][k])));
+        corners.forEach(([dot,text],i)=>{
+          const [x,y]=points[i];
+          dot.setAttribute("cx",String(x));dot.setAttribute("cy",String(y));
+          text.setAttribute("x",String(i===1 ? .27*width : x+deltas[i][0]));
+          text.setAttribute("y",String(i===1 ? .38*height+3 : y+deltas[i][1]));
+        });
+        render();
+      }
+      function restore(state) {
+        const next=state && state.modelContent && state.modelContent.counts;
+        if(Array.isArray(next) && next.length===4 &&
+           next.every(x=>typeof x==="string" && /^[0-9]+$/.test(x)) && next.some(x=>/[1-9]/.test(x))) {
+          inputs.forEach((input,i)=>input.value=next[i]);
+        }
+      }
+      restore(window.openai && window.openai.widgetState);
+      layout();
+      new ResizeObserver(layout).observe(root);
+      inputs.forEach(input=>{
+        input.addEventListener("input",render);
+        input.addEventListener("change",()=>{
+          if(!render() || !window.openai || !window.openai.setWidgetState) return;
+          const counts=inputs.map(el=>el.value.trim());
+          if(counts.join("").length<3000)
+            window.openai.setWidgetState({modelContent:{counts},privateContent:null}).catch(()=>{});
+        });
+      });
+      window.addEventListener("openai:set_globals",ev=>{
+        const state=ev.detail && ev.detail.globals && ev.detail.globals.widgetState;
+        if(state) {restore(state);render();}
+      });
+    })();
+  </script>
+</section>
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/marked-prime-collisions/all-rational-readings-and-the-two-zeros.md">Read the pencil proof</a><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/boards/README.md">More boards</a></footer>
+</main></body></html>
