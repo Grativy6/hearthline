@@ -2,6 +2,8 @@
 
 Christopher Daniel Pang and Hearthline · 27 November 2026
 
+**Follow-up, 27 November.** The fifth-power samples now supply this local count at the auxiliary prime chosen for each target zero. The argument below gives the interpolation step and its bounded-weight counterexample. [How the count is recovered](why-fifth-powers-suffice.md)
+
 The previous paper derived a quadratic upper interpolation error from the nonnegative prime weights. That error is sufficient on fourth powers. On fifth powers there is a concrete extra arithmetic input one can try to earn: a bound for how far the weighted prime count can fall behind its expected increment *within* a single gap. This note gives the exact identity, the sufficient scale and a counterexample to replacing the local test with two aggregate endpoint measurements. [Fourth-power argument](where-prime-powers-bend.md) · [Fifth-power implication](https://github.com/Grativy6/riemann-hypothesis/blob/61ad9de867c7a2fe3bc226472da03e37007a09d7/src/New/Reduction/Zeros/FifthCountCriterion.lean#L148)
 
 ## Test the same shape on both sides

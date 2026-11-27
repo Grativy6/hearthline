@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| How much of the prime remainder needs to be sampled? | [Fifth powers suffice on a fixed light tail](prime-sampling/why-fifth-powers-suffice.md) |
 | What survives in just two exact readings? | [Decoding the full prefix](prime-sampling/two-cutoffs-remember.md) · [The count test inside a fifth-power gap](prime-sampling/what-a-fifth-power-gap-needs.md) |
 | Can three readings recover the contribution at a prime power? | [Exact bends and the fourth-power threshold](prime-sampling/where-prime-powers-bend.md) · [Move the midpoint](../boards/where-prime-powers-bend.html) |
 | How few auxiliary prime estimates suffice for RH? | [A fixed list with arbitrarily small positive weight](prime-sampling/README.md) · [Which primes stay?](../boards/which-primes-stay.html) |
