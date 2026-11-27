@@ -2,6 +2,8 @@
 
 Christopher Daniel Pang and Hearthline · 27 November 2026
 
+**Follow-up.** The same prime can now carry the comparison on any positive integer power grid, with a separate degree for every prime and exponent. [When a prime is the degree](when-a-prime-is-the-degree.md)
+
 There are ten positive integer fifth powers through 100,000. Suppose we knew the prescribed upper bound on the smoothed prime remainder at every sufficiently large fifth power, separately for each auxiliary prime in one fixed, sparse list. What could we say about the space between those readings?
 
 **For the actual prime weights in the community argument, those sampled bounds imply Mathlib’s Riemann hypothesis.** The previous calculation identified a count that would be sufficient inside each gap. We now derive that count at the prime the argument uses. The implication still requires an infinite arithmetic estimate at fifth powers. A second Lean declaration supplies it from the community’s existing integer theorem. [Conditional theorem](https://github.com/Grativy6/riemann-hypothesis/blob/86c1da22f3e896726e54c4260449da522836711a/src/New/Reduction/Zeros/FifthBootstrap.lean#L93) · [Application of the integer estimate](https://github.com/Grativy6/riemann-hypothesis/blob/86c1da22f3e896726e54c4260449da522836711a/src/New/Reduction/Zeros/FifthBootstrapApplication.lean#L22) · [Earlier count condition](what-a-fifth-power-gap-needs.md)

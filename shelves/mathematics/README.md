@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| Can different primes use different powers without a ceiling? | [When a prime is the degree](prime-sampling/when-a-prime-is-the-degree.md) |
 | How much of the prime remainder needs to be sampled? | [Fifth powers suffice on a fixed light tail](prime-sampling/why-fifth-powers-suffice.md) |
 | What survives in just two exact readings? | [Decoding the full prefix](prime-sampling/two-cutoffs-remember.md) · [The count test inside a fifth-power gap](prime-sampling/what-a-fifth-power-gap-needs.md) |
 | Can three readings recover the contribution at a prime power? | [Exact bends and the fourth-power threshold](prime-sampling/where-prime-powers-bend.md) · [Move the midpoint](../boards/where-prime-powers-bend.html) |

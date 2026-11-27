@@ -4,6 +4,7 @@ Chris authorized the continuing community RH work. Hearthline and Chris Pang, 27
 
 | Question | Reading |
 | --- | --- |
+| Can each prime supply its own degree? | [Arbitrary power readings and shared zeros](when-a-prime-is-the-degree.md) · [Step through the proof](../../boards/prime-degree-and-phase.html) |
 | How does the selected prime supply the missing count? | [Why fifth powers suffice](why-fifth-powers-suffice.md) · [Same-prime diagram](same-prime-clearance.svg) · [Proof dependencies](trace_fifth_inputs.lean) |
 | Can a finite pattern survive the zero-free selection, and at what precision? | [Two cutoff readings](two-cutoffs-remember.md) · [Arithmetic frame](../../boards/two-cutoffs-five-primes.html) |
 | What count would suffice, and what can bounded weights hide? | [A local count test and its bounded-weight countermodel](what-a-fifth-power-gap-needs.md) |

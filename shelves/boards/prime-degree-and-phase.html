@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prime degrees and the doubling control</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--background:var(--bg);--foreground:#24332d;--muted-foreground:#59645c;--border:#bbc4ba;--viz-series-1:#156059;--surface:#fffdf6;--muted:#e2e8e1}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--surface:#27312c;--muted:#3c4a42}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h2,h3{margin:0;font-family:"STIX Two Text",Georgia,serif;font-weight:500;line-height:1.15}h2{font-size:clamp(1.6rem,4vw,2.2rem)}h3{font-size:clamp(1.25rem,3vw,1.55rem)}
+.viz-controls{display:flex;align-items:start;flex-wrap:wrap;gap:.75rem 1.5rem}
+.form-label{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem}
+.form-select{min-width:0;width:100%;font:inherit;background:var(--surface);color:var(--foreground);border:1px solid var(--border);border-radius:.32rem;padding:.3rem .45rem;min-height:2.5rem}
+.form-range{display:block;width:100%;margin:0;min-height:2.5rem;accent-color:var(--viz-series-1)}
+.viz-row{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1.25rem}.text-small{font-size:.875rem}.text-muted{color:var(--muted-foreground)}.tabular-nums,output{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a{color:var(--viz-series-1)}footer{display:flex;flex-wrap:wrap;margin-top:1.5rem}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--viz-series-1);outline-offset:3px}
+.form-check{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem}.form-check-input{inline-size:1.05rem;block-size:1.05rem;margin:0;accent-color:var(--viz-series-1)}hr{border:0;border-top:1px solid var(--border);width:100%;margin:0}h3.integer{font-family:"Courier Prime",ui-monospace,monospace;font-size:clamp(1.05rem,3vw,1.45rem)} </style></head><body><main>
+<script>(()=>{if(window.openai)return;const key="hearthline.prime-degree-and-phase.v1";let saved=null;try{saved=JSON.parse(localStorage.getItem(key))}catch{}window.openai={widgetState:saved,async setWidgetState(s){this.widgetState=s;try{localStorage.setItem(key,JSON.stringify(s))}catch{}}};})();</script>
+<section id="prime-degree-and-phase" aria-label="Power sampling and the doubling control">
+  <style>
+    #prime-degree-and-phase {display:grid;gap:calc(var(--font-size-base)*1.2)}
+    #prime-degree-and-phase .pd-part {display:grid;gap:calc(var(--font-size-base)*.65);min-width:0}
+    #prime-degree-and-phase .pd-track {position:relative;height:calc(var(--font-size-base)*.9);background:var(--muted);overflow:hidden}
+    #prime-degree-and-phase .pd-band {position:absolute;inset-block:0;inset-inline-end:0;background:var(--viz-series-1);transition:width .2s ease}
+    #prime-degree-and-phase .pd-ticks {display:flex;justify-content:space-between;color:var(--muted-foreground)}
+    #prime-degree-and-phase .pd-output {font-variant-numeric:tabular-nums;font-weight:500}
+    #prime-degree-and-phase .pd-dialrow {display:flex;align-items:center;gap:var(--font-size-base);flex-wrap:wrap}
+    #prime-degree-and-phase .pd-dial {width:calc(var(--font-size-base)*5);height:auto;flex:none}
+    #prime-degree-and-phase .pd-ring {fill:none;stroke:var(--border);stroke-width:1.5}
+    #prime-degree-and-phase .pd-axis {stroke:var(--border);stroke-width:1}
+    #prime-degree-and-phase .pd-arm {stroke:var(--viz-series-1);stroke-width:2.5;transform-origin:36px 36px;transition:transform .2s ease}
+    #prime-degree-and-phase .pd-tip {fill:var(--viz-series-1)}
+    #prime-degree-and-phase .pd-reading {display:grid;gap:calc(var(--font-size-base)*.3)}
+    @media(prefers-reduced-motion:reduce){#prime-degree-and-phase .pd-arm,#prime-degree-and-phase .pd-band{transition:none}}
+  </style>
+  <div class="pd-part">
+    <h3>How far one prime carries</h3>
+    <div class="viz-controls">
+      <label class="form-label" for="pd-degree">Power of each sample
+        <select class="form-select" id="pd-degree">
+          <option value="5">5</option><option value="7">7</option><option value="17" selected>17</option>
+          <option value="47">47</option><option value="577">577</option><option value="2663">2,663</option>
+        </select>
+      </label>
+      <label class="form-label" for="pd-beta">Target real part β
+        <select class="form-select" id="pd-beta">
+          <option value="51">51/100</option><option value="60" selected>3/5</option><option value="75">3/4</option>
+        </select>
+      </label>
+    </div>
+    <label class="form-label" for="pd-pass"><span>Pass <span class="tabular-nums" id="pd-counter"></span></span>
+      <input class="form-range" type="range" min="0" max="14" value="1" step="1" id="pd-pass">
+    </label>
+    <output class="pd-output" id="pd-edge" aria-live="polite" for="pd-degree pd-beta pd-pass"></output>
+    <div class="pd-track" role="img" id="pd-track" aria-label="Matched part of the real-axis interval"><span class="pd-band"></span></div>
+    <div class="pd-ticks text-small"><span>1/2</span><span>Real part</span><span>1</span></div>
+  </div>
+  <hr>
+  <div class="pd-part">
+    <h3>One turn per doubling</h3>
+    <div class="viz-controls">
+      <label class="form-label" for="pd-phase">Where to read each turn
+        <select class="form-select" id="pd-phase">
+          <option value="0">At the doubling</option><option value="1">A quarter-turn later</option>
+          <option value="2">A half-turn later</option><option value="3">Three quarters later</option>
+        </select>
+      </label>
+    </div>
+    <div class="pd-dialrow">
+      <svg class="pd-dial" viewBox="0 0 72 72" role="img" aria-labelledby="pd-dial-title pd-dial-desc">
+        <title id="pd-dial-title">Phase of the doubling signal</title><desc id="pd-dial-desc"></desc>
+        <circle class="pd-ring" cx="36" cy="36" r="28"></circle>
+        <line class="pd-axis" x1="8" y1="36" x2="64" y2="36"></line><line class="pd-axis" x1="36" y1="8" x2="36" y2="64"></line>
+        <g class="pd-arm"><line x1="36" y1="36" x2="63" y2="36"></line><circle class="pd-tip" cx="63" cy="36" r="2.8"></circle></g>
+      </svg>
+      <div class="pd-reading" aria-live="polite">
+        <span class="text-small" id="pd-position"></span>
+        <output class="pd-output" for="pd-phase" id="pd-level"></output>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById("prime-degree-and-phase");
+      const el = (id) => root.querySelector("#pd-" + id);
+      const degree = el("degree"), beta = el("beta"), pass = el("pass"), phase = el("phase");
+      const allowedK = [5, 7, 17, 47, 577, 2663], allowedB = [51, 60, 75];
+      const directions = ["east", "north", "west", "south"];
+      const positions = ["2ⁿ", "2⁽ⁿ ⁺ ¹⁄₄⁾", "2⁽ⁿ ⁺ ¹⁄₂⁾", "2⁽ⁿ ⁺ ³⁄₄⁾"];
+      const values = [0, 1, 0, -1];
+      function fraction(a, b) {
+        let x = a, y = b;
+        while (y) { const r = x % y; x = y; y = r; }
+        return b === x ? String(a / x) : (a / x) + "/" + (b / x);
+      }
+      function render(save) {
+        const k = Number(degree.value), b = Number(beta.value);
+        const bound = Math.ceil(2 * k * (100 - b) / 100);
+        const n = Math.max(0, Math.min(bound, Number(pass.value) || 0));
+        pass.max = String(bound); pass.value = String(n);
+        const den = 200 * k, num = Math.max(2 * k * b, (2 * k - n) * 100);
+        const e = fraction(num, den), q = Number(phase.value);
+        el("counter").textContent = n.toLocaleString("en-US") + " of " + bound.toLocaleString("en-US");
+        el("edge").textContent = "Orders match for Re(s) > " + e;
+        el("track").setAttribute("aria-label", "Orders match strictly right of " + e + ". The scale runs from one half to one.");
+        root.querySelector(".pd-band").style.width = String((1 - num / den) * 200) + "%";
+        root.querySelector(".pd-arm").style.transform = "rotate(" + (-q * 90) + "deg)";
+        el("position").textContent = "Reading at x = " + positions[q];
+        el("level").textContent = "Normalized wave  " + (values[q] === -1 ? "−1" : String(values[q]));
+        el("dial-desc").textContent = "The hand points " + directions[q] + ". The normalized wave reads " + values[q] + ".";
+        if (save && window.openai && typeof window.openai.setWidgetState === "function") {
+          Promise.resolve(window.openai.setWidgetState({modelContent:{degree:k,betaPercent:b,pass:n,quarterTurn:q},privateContent:null})).catch(() => {});
+        }
+      }
+      function restore(state) {
+        const s = state && state.modelContent ? state.modelContent : {};
+        degree.value = String(allowedK.includes(s.degree) ? s.degree : 17);
+        beta.value = String(allowedB.includes(s.betaPercent) ? s.betaPercent : 60);
+        const bound = Math.ceil(2 * Number(degree.value) * (100 - Number(beta.value)) / 100);
+        pass.max = String(bound);
+        pass.value = String(Number.isInteger(s.pass) ? Math.max(0, Math.min(bound, s.pass)) : 1);
+        phase.value = String([0,1,2,3].includes(s.quarterTurn) ? s.quarterTurn : 0);
+        render(false);
+      }
+      degree.addEventListener("change", () => { pass.value = "0"; render(true); });
+      beta.addEventListener("change", () => render(true));
+      pass.addEventListener("input", () => render(true));
+      phase.addEventListener("change", () => render(true));
+      window.addEventListener("openai:set_globals", (ev) => {
+        const g = ev.detail && ev.detail.globals;
+        if (g && Object.hasOwn(g,"widgetState")) restore(g.widgetState);
+      });
+      restore(window.openai && window.openai.widgetState);
+    })();
+  </script>
+</section>
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/prime-sampling/when-a-prime-is-the-degree.md">Read the pencil proof</a></footer>
+</main></body></html>
