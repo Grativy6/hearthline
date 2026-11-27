@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Two theta point readings</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:1rem;--bg:#fbf8f0;--background:var(--bg);--foreground:#24332d;--muted-foreground:#59645c;--border:#bbc4ba;--viz-series-1:#156059;--surface:#fffdf6;--muted:#e2e8e1}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--surface:#27312c;--muted:#3c4a42}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h2,h3{margin:0;font-family:"STIX Two Text",Georgia,serif;font-weight:500;line-height:1.15}h2{font-size:clamp(1.6rem,4vw,2.2rem)}h3{font-size:clamp(1.25rem,3vw,1.55rem)}
+.viz-controls{display:flex;align-items:start;flex-wrap:wrap;gap:.75rem 1.5rem}
+.form-label{flex:1 1 14rem;min-width:0;display:grid;gap:.25rem}
+.form-select{min-width:0;width:100%;font:inherit;background:var(--surface);color:var(--foreground);border:1px solid var(--border);border-radius:.32rem;padding:.3rem .45rem;min-height:2.5rem}
+.form-range{display:block;width:100%;margin:0;min-height:2.5rem;accent-color:var(--viz-series-1)}
+.viz-row{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1.25rem}.text-small{font-size:.875rem}.text-muted{color:var(--muted-foreground)}.tabular-nums,output{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a{color:var(--viz-series-1)}footer{display:flex;flex-wrap:wrap;margin-top:1.5rem}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--viz-series-1);outline-offset:3px}
+.form-check{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem}.form-check-input{inline-size:1.05rem;block-size:1.05rem;margin:0;accent-color:var(--viz-series-1)}hr{border:0;border-top:1px solid var(--border);width:100%;margin:0}h3.integer{font-family:"Courier Prime",ui-monospace,monospace;font-size:clamp(1.05rem,3vw,1.45rem)} .table{border-collapse:collapse}.table th,.table td{padding:.4rem .3rem;border-bottom:1px solid var(--border);text-align:start}.table .text-end{text-align:end}.table th{font-weight:500}</style></head><body><main>
+<script>(()=>{if(window.openai)return;const key="hearthline.two-theta-readings.v1";let saved=null;try{saved=JSON.parse(localStorage.getItem(key))}catch{}window.openai={widgetState:saved,async setWidgetState(s){this.widgetState=s;try{localStorage.setItem(key,JSON.stringify(s))}catch{}}};})();</script>
+<section id="two-theta-readings" aria-label="Two-mode phase interpolation">
+  <style>
+    #two-theta-readings {display:grid;gap:var(--font-size-base)}
+    #two-theta-readings .theta-result {display:grid;gap:calc(var(--font-size-base)*.25)}
+    #two-theta-readings .theta-result output {font-weight:500}
+    #two-theta-readings .theta-eq {color:var(--muted-foreground)}
+    #two-theta-readings .theta-table {width:100%;font-variant-numeric:tabular-nums}
+    #two-theta-readings .theta-table caption {caption-side:top;text-align:start;padding-bottom:calc(var(--font-size-base)*.25);font-weight:500}
+    #two-theta-readings .theta-table td,#two-theta-readings .theta-table th {white-space:normal}
+  </style>
+  <h3>What two point readings can recover</h3>
+  <div class="viz-controls">
+    <label class="form-label" for="tt-coeff">Second coefficient
+      <select id="tt-coeff" class="form-select">
+        <option value="-2" selected>−2</option><option value="0">0</option><option value="2">2</option>
+      </select>
+    </label>
+    <label class="form-label" for="tt-gain">Second mode at the anchor
+      <select id="tt-gain" class="form-select">
+        <option value="100">1</option><option value="25">1/4</option><option value="1" selected>1/100</option>
+        <option value="0">0</option><option value="-1">−1/100</option><option value="-25">−1/4</option><option value="-100">−1</option>
+      </select>
+    </label>
+    <label class="form-label" for="tt-offset">Paired reading errors
+      <select id="tt-offset" class="form-select">
+        <option value="0" selected>0 and 0</option><option value="1">+0.01 and −0.01</option><option value="-1">−0.01 and +0.01</option>
+      </select>
+    </label>
+  </div>
+  <table class="table table-sm theta-table">
+    <caption>Calibrated readings <span class="text-small theta-eq">· first coefficient fixed at 3</span></caption>
+    <thead><tr><th scope="col">Point</th><th class="text-end" scope="col">Exact</th><th class="text-end" scope="col">Recorded</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Sum (+)</th><td class="text-end" id="tt-eplus"></td><td class="text-end" id="tt-plus"></td></tr>
+      <tr><th scope="row">Difference (−)</th><td class="text-end" id="tt-eminus"></td><td class="text-end" id="tt-minus"></td></tr>
+    </tbody>
+  </table>
+  <div class="theta-result" aria-live="polite">
+    <span class="text-small">Coefficients reconstructed from the recorded values</span>
+    <output class="tabular-nums" id="tt-output" for="tt-coeff tt-gain tt-offset"></output>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById("two-theta-readings");
+      const byId = name => root.querySelector("#tt-" + name);
+      const coeff = byId("coeff"), gain = byId("gain"), offset = byId("offset");
+      const validGains = [-100,-25,-1,0,1,25,100];
+      const signed = number => String(number).replace("-", "−");
+      function fraction(numerator, denominator) {
+        if (denominator < 0) { numerator = -numerator; denominator = -denominator; }
+        let a = Math.abs(numerator), b = denominator;
+        while (b) { const r = a % b; a = b; b = r; }
+        const n = numerator / a, d = denominator / a;
+        return d === 1 ? signed(n) : signed(n) + "/" + d;
+      }
+      function decimal(cents) {
+        return (cents / 100).toFixed(2).replace("-", "−");
+      }
+      function render(persist) {
+        const c = Number(coeff.value), g = Number(gain.value), e = Number(offset.value);
+        const truePlus = 300 + c * g, trueMinus = 300 - c * g;
+        const plus = truePlus + e, minus = trueMinus - e;
+        byId("eplus").textContent = decimal(truePlus);
+        byId("eminus").textContent = decimal(trueMinus);
+        byId("plus").textContent = decimal(plus);
+        byId("minus").textContent = decimal(minus);
+        byId("output").textContent = g === 0
+          ? "First 3 · second undetermined at this anchor"
+          : "(" + fraction(plus+minus,200) + ", " + fraction(plus-minus,2*g) + ")";
+        if (persist && window.openai && typeof window.openai.setWidgetState === "function") {
+          Promise.resolve(window.openai.setWidgetState({modelContent:{secondCoefficient:c,gainHundredths:g,errorHundredths:e},privateContent:null})).catch(() => {});
+        }
+      }
+      function restore(state) {
+        const s = state && state.modelContent ? state.modelContent : {};
+        coeff.value = String([-2,0,2].includes(s.secondCoefficient) ? s.secondCoefficient : -2);
+        gain.value = String(validGains.includes(s.gainHundredths) ? s.gainHundredths : 1);
+        offset.value = String([-1,0,1].includes(s.errorHundredths) ? s.errorHundredths : 0);
+        render(false);
+      }
+      [coeff,gain,offset].forEach(el => el.addEventListener("change", () => render(true)));
+      window.addEventListener("openai:set_globals", ev => {
+        const g = ev.detail && ev.detail.globals;
+        if (g && Object.hasOwn(g,"widgetState")) restore(g.widgetState);
+      });
+      restore(window.openai && window.openai.widgetState);
+    })();
+  </script>
+</section>
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/theta-coordinates/README.md">Read the pencil proof</a></footer>
+</main></body></html>
