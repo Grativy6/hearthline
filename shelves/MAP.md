@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [Interlacing worked example](mathematics/interlaced-blocks/README.md) · [Board](boards/interlaced-block-counts.html) | Prefix parity, its strict-cut reflection and the two places the upstream argument uses the bound. |
 | [Sources and editorial choices](rooms/the-scratch-on-seventeen/EDITION.md) | Credits, treatment of two messages, the original NUL, attachment formats and ways to cite this edition. |
 | [Mathematics](mathematics/README.md) | Direct routes to the paper, independent results and the two shorter Lean editions. |
 | [Boards](boards/README.md) | Five interactive artifacts from the room. |

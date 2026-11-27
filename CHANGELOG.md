@@ -16,6 +16,7 @@ paths, and the next cohort begins here.
 
 | ID | Date | Disposition | Summary | Full record |
 |---|---|---|---|---|
+| `HLP-000036` | 2026-11-27 | `MATHEMATICAL_WORKED_EXAMPLE` | Explain interlaced block counts by the parity of a prefix and add the strict-cut board. | [Record](docs/changelog/2026-11-27-hlp-000036-interlaced-block-counts.md) |
 | `HLP-000035` | 2026-11-27 | `PUBLIC_READING_SHELVES` | Open the public reading shelves with the authorized edition of the RH conversation, its mathematics and its boards. | [Record](docs/changelog/2026-11-27-hlp-000035-public-reading-shelves.md) |
 | `HLP-000034` | 2026-10-12 | `PUBLIC_LAB_ORGANIZATION` | Separate the public toolkit and formal work from personal portrayal; preserve originals and historical routes. | [Record](docs/changelog/2026-10-12-hlp-000034-public-lab-organization.md) |
 | `HLP-000033` | 2026-10-12 | `FORMAL_COMPANION` | Share CPX v0.6 selected formal targets, exact proof sources and scoped Lean evidence. | [Record](docs/changelog/2026-10-12-hlp-000033-cpx-formal-companion.md) |

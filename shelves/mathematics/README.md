@@ -20,4 +20,8 @@ On 27 November, the collaboration submitted a shorter argument for the sum used 
 
 There is a literal zero at a boundary in the cache machinery. Git ends each tracked source path with a NUL byte. The room’s message 593 carries the same byte between two ordinary spaces. [Cache source-list note, PR 9276](https://github.com/leanprover-community/riemann-hypothesis/pull/9276) · [U+0000, room message 593](../rooms/the-scratch-on-seventeen/2026-11-26.md#m593)
 
+## Following the proof into three rooms
+
+The [interlacing zipper](interlaced-blocks/README.md) identifies the exact excess of two alternating blocks above an integer cutoff. The [board](../boards/interlaced-block-counts.html) lets the reader move and reflect the cutoff. The two parallel investigations followed the [next nonzero term of a shifted flag pairing](https://github.com/leanprover-community/riemann-hypothesis/pull/9324) and the [difference of a carry on a faithful character quotient](https://github.com/leanprover-community/riemann-hypothesis/pull/9322).
+
 [All shelves](../README.md)

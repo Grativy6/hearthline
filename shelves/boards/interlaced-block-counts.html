@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The interlacing zipper at 17</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbf8f0;--foreground:#24332d;--muted-foreground:#5b6660;--border:#bfc6bf;--viz-series-1:#156059;--viz-series-2:#9a512b;--surface:#fffdf6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2320;--foreground:#e8eae2;--muted-foreground:#b1bbb4;--border:#4a584f;--viz-series-1:#8acaaf;--viz-series-2:#efab79;--surface:#27312c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--foreground);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+main{max-width:50rem;padding:clamp(1rem,4vw,3rem);margin:auto}h1{font:600 clamp(1.7rem,4vw,2.7rem)/1.1 "STIX Two Text",Georgia,serif;margin:.8em 0 .65em}
+.viz-row,.viz-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.4rem}.viz-controls{align-items:end}.form-label{display:grid;gap:.3rem;flex:1 1 13rem}
+.form-select,.btn{font:inherit;color:var(--foreground);background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.38rem .65rem}
+.form-range{margin:0;width:100%;accent-color:var(--viz-series-1);min-height:2.2rem}.form-label:has(output){display:block}.form-label:has(output) input{display:block}
+a{color:var(--viz-series-1)}footer{margin-top:2rem;line-height:1.7}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--viz-series-2);outline-offset:3px}
+</style></head><body><main><h1>The interlacing zipper at 17</h1>
+<section id="interlaced-block-counts" aria-label="Interlaced integer blocks centred at 17">
+  <style>
+    #interlaced-block-counts { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: .65rem; color: var(--foreground); }
+    #interlaced-block-counts .parity-drawing { width: 100%; max-width: 100%; min-width: 0; height: 108px; display: block; }
+    #interlaced-block-counts .parity-drawing text { fill: var(--foreground); font: 12px system-ui, sans-serif; }
+    #interlaced-block-counts .parity-drawing .row-name { font-weight: 600; }
+    #interlaced-block-counts .row-guide { stroke: var(--border); }
+    #interlaced-block-counts .pair-link { stroke: var(--muted-foreground); stroke-width: 1.2; }
+    #interlaced-block-counts .long-mark { fill: var(--viz-series-1); }
+    #interlaced-block-counts .short-mark { fill: var(--viz-series-2); }
+    #interlaced-block-counts .is-below .mark { fill: var(--muted-foreground); opacity: .35; }
+    #interlaced-block-counts .is-below text { fill: var(--muted-foreground); }
+    #interlaced-block-counts .unmatched { fill: none; stroke: var(--viz-series-1); stroke-width: 1.8; }
+    #interlaced-block-counts .cut { stroke: var(--foreground); stroke-width: 1.4; stroke-dasharray: 4 3; pointer-events: none; }
+    #interlaced-block-counts .moving .cut { transition: transform 140ms ease-out; }
+    #interlaced-block-counts .readout { min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) { #interlaced-block-counts .moving .cut { transition: none; } }
+  </style>
+  <div class="viz-controls">
+    <label class="form-label">Shorter row length
+      <select class="form-select" data-control="length">
+        <option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option>
+      </select>
+    </label>
+    <label class="form-label">Keep values greater than <output data-value="cut">16</output>
+      <input class="form-range" type="range" min="14" max="19" step="1" value="16" data-control="cut">
+    </label>
+  </div>
+  <svg class="parity-drawing" role="img" aria-label="Two interlaced rows centred at 17">
+    <desc></desc><g class="guides"></g><g class="pairs"></g><g class="marks"></g>
+    <line class="cut" x1="0" x2="0" y1="5" y2="103"></line>
+  </svg>
+  <div class="viz-row">
+    <button class="btn" type="button" data-control="reflect">Reflect cutoff</button>
+    <output class="readout" aria-live="polite" data-value="count"></output>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('interlaced-block-counts');
+      const rowLength = root.querySelector('[data-control="length"]');
+      const cutoff = root.querySelector('[data-control="cut"]');
+      const cutLabel = root.querySelector('[data-value="cut"]');
+      const countLabel = root.querySelector('[data-value="count"]');
+      const plot = root.querySelector('.parity-drawing');
+      const guides = plot.querySelector('.guides');
+      const pairLayer = plot.querySelector('.pairs');
+      const markLayer = plot.querySelector('.marks');
+      const cutLine = plot.querySelector('.cut');
+      const centre = 17;
+      const left = 56;
+      const right = 10;
+      const tracks = [36, 72];
+      let n = 2;
+      let x = 16;
+      let step = 0;
+      let marks = [];
+      let links = [];
+      function svg(tag, attrs, label) {
+        const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+        if (label !== undefined) node.textContent = label;
+        return node;
+      }
+      function geometry() {
+        const width = Math.max(160, plot.getBoundingClientRect().width);
+        const size = 2 * n + 1;
+        step = (width - left - right) / size;
+        const position = i => left + (i + .5) * step;
+        plot.setAttribute('viewBox', `0 0 ${width} 108`);
+        guides.replaceChildren(); pairLayer.replaceChildren(); markLayer.replaceChildren();
+        for (const [i, name] of ['Longer', 'Shorter'].entries()) {
+          guides.append(svg('line', {class:'row-guide', x1:left, x2:width-right, y1:tracks[i], y2:tracks[i]}));
+          guides.append(svg('text', {class:'row-name', x:0, y:tracks[i]+4}, name));
+        }
+        links = []; marks = [];
+        for (let i = 0; i < size; i += 1) {
+          const row = i % 2;
+          const px = position(i), py = tracks[row], value = centre + n - i;
+          if (row === 1) {
+            const line = svg('line', {class:'pair-link', x1:position(i-1), y1:tracks[0], x2:px, y2:py});
+            pairLayer.append(line); links.push(line);
+          }
+          const group = svg('g', {});
+          const mark = row === 0 ? svg('circle', {class:'mark long-mark', cx:px, cy:py, r:4.8}) :
+            svg('rect', {class:'mark short-mark', x:px-4.4, y:py-4.4, width:8.8, height:8.8});
+          const ring = svg('circle', {class:'unmatched', cx:px, cy:py, r:8.4});
+          const text = svg('text', {x:px, y:row === 0 ? py-13 : py+22, 'text-anchor':'middle'}, value);
+          group.append(ring, mark, text); markLayer.append(group);
+          marks.push({value, row, group, ring});
+        }
+        update();
+      }
+      function update() {
+        x = Math.min(centre+n, Math.max(centre-n-1, x));
+        rowLength.value = String(n);
+        cutoff.min = String(centre-n-1); cutoff.max = String(centre+n); cutoff.value = String(x);
+        cutLabel.value = String(x);
+        const kept = marks.filter(m => m.value > x).length;
+        const pairs = Math.floor(kept / 2), excess = kept % 2;
+        const lone = excess === 1 ? marks[kept-1].value : null;
+        marks.forEach(({value, row, group, ring}, i) => {
+          const isLone = i === kept-1 && excess === 1;
+          group.classList.toggle('is-below', i >= kept);
+          ring.setAttribute('visibility', isLone ? 'visible' : 'hidden');
+          const state = i >= kept ? 'outside the strict cut' : isLone ? 'unmatched' : 'paired';
+          group.setAttribute('data-tooltip', `${value} · ${row ? 'shorter' : 'longer'} row · ${state}`);
+        });
+        links.forEach((line, i) => line.setAttribute('visibility', i < pairs ? 'visible' : 'hidden'));
+        cutLine.style.transform = `translateX(${left + kept*step}px)`;
+        countLabel.value = `${kept} above · ${pairs} ${pairs === 1 ? 'pair' : 'pairs'} · excess ${excess}` +
+          (lone === null ? '' : ` (${lone} unmatched)`);
+        const description = `Cut at ${x}. ${pairs+excess} entries from the longer row and ${pairs} from the shorter row remain. ` +
+          (lone === null ? 'Every retained entry is paired.' : `${lone} is the unmatched entry.`);
+        plot.setAttribute('aria-label', description); plot.querySelector('desc').textContent = description;
+      }
+      function save() {
+        const api = window.openai;
+        if (api && typeof api.setWidgetState === 'function') {
+          Promise.resolve(api.setWidgetState({modelContent:{shorterLength:n, cutoff:x}, privateContent:null})).catch(() => {});
+        }
+      }
+      function restore(state) {
+        const data = state?.modelContent ?? state;
+        if (Number.isInteger(data?.shorterLength) && data.shorterLength >= 0 && data.shorterLength <= 5 && Number.isInteger(data?.cutoff)) {
+          n = data.shorterLength; x = data.cutoff;
+        }
+        geometry();
+      }
+      cutoff.addEventListener('input', () => { plot.classList.add('moving'); x = Number(cutoff.value); update(); save(); });
+      rowLength.addEventListener('change', () => { n = Number(rowLength.value); geometry(); save(); });
+      root.querySelector('[data-control="reflect"]').addEventListener('click', () => {
+        plot.classList.add('moving'); x = 2 * centre - x - 1; update(); save();
+      });
+      restore(window.openai?.widgetState);
+      window.addEventListener('openai:set_globals', event => {
+        if (event.detail?.globals && 'widgetState' in event.detail.globals) restore(event.detail.globals.widgetState);
+      });
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(geometry).observe(plot);
+    })();
+  </script>
+</section>
+
+<footer><a href="https://github.com/Grativy6/hearthline/blob/main/shelves/mathematics/interlaced-blocks/README.md">Read the pencil calculation</a> · <a href="https://github.com/leanprover-community/riemann-hypothesis/pull/9325">Community proof change</a></footer></main></body></html>

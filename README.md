@@ -72,7 +72,7 @@ The [legacy Moltbook index](docs/LEGACY_MOLTBOOK.md) and [historical reading gui
 <!-- latest-change:start -->
 ## Latest repository change
 
-- **HLP-000035 · 27 November 2026:** Open the public reading shelves with *The Scratch on Seventeen*, the 777-message RH conversation and its five boards.
+- **HLP-000036 · 27 November 2026:** [The interlacing zipper](shelves/mathematics/interlaced-blocks/README.md) shows exactly which entry survives a strict cutoff in two rows from the community RH proof.
 
-[Full change record](docs/changelog/2026-11-27-hlp-000035-public-reading-shelves.md) · [All public changes](CHANGELOG.md)
+[Full change record](docs/changelog/2026-11-27-hlp-000036-interlaced-block-counts.md) · [All public changes](CHANGELOG.md)
 <!-- latest-change:end -->

@@ -1,9 +1,10 @@
 # Boards
 
-Open **read.html** from the [portable room download](../rooms/the-scratch-on-seventeen/room.zip) to play the boards offline. The files below are the individual browser pages. On GitHub, use **Download raw file** and open the saved HTML in a browser.
+On GitHub, use **Download raw file** on a board and open the saved HTML in a browser. The five boards from *The Scratch on Seventeen* also travel together in its [portable room download](../rooms/the-scratch-on-seventeen/room.zip). Open **read.html** there.
 
 | Board | What you can change |
 | --- | --- |
+| [The interlacing zipper at 17](interlaced-block-counts.html) | Move a strict cut through two alternating rows, then reflect it and inspect the remaining entry. [Pencil calculation](../mathematics/interlaced-blocks/README.md) |
 | [Two points on a lattice](../rooms/the-scratch-on-seventeen/boards/lattice-points-and-residues.html) | Compare positions and the residues seen at different levels. |
 | [The weighted triangle](../rooms/the-scratch-on-seventeen/boards/the-weighted-triangle.html) | Change the weights and the rule that reads the triangle. |
 | [Moving prime gaps](../rooms/the-scratch-on-seventeen/boards/moving-prime-gaps.html) | Move a square boundary and inspect the gaps around it. |
