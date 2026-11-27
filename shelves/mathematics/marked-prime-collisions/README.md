@@ -88,3 +88,5 @@ The [fixed-prime reversal](where-479-keeps-the-excess.md) moves the high places 
 The [three-prime tetrahedron](the-three-prime-tetrahedron.md) follows one list of high-place offsets into three simultaneous local character norms.
 
 [Every rational reading, and two ways to get zero](all-rational-readings-and-the-two-zeros.md) constructs the interior points and identifies two arithmetic mechanisms behind the same triple of readings.
+
+[What two unsigned counts remember](what-two-unsigned-counts-remember.md) recovers the six populations, counts how many give the same readings, and realizes every row on the actual field and level.

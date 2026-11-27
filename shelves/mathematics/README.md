@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| Which two measurements distinguish all six kinds of high place? | [What two unsigned counts remember](marked-prime-collisions/what-two-unsigned-counts-remember.md) · [Two sets of sixteen](marked-prime-collisions/sixteen-histories-at-two-readings.png) |
 | Which points inside the tetrahedron occur in one arithmetic construction? | [Every rational reading, and two ways to get zero](marked-prime-collisions/all-rational-readings-and-the-two-zeros.md) · [Four-count board](../boards/rational-points-from-four-counts.html) |
 | Which readings can three primes support together? | [The three-prime tetrahedron](marked-prime-collisions/the-three-prime-tetrahedron.md) · [72-step board](../boards/three-prime-tetrahedron.html) |
 | Can the same finite prime read opposite extremes with the same level and ranks? | [Move the weights and read the same prime again](marked-prime-collisions/where-479-keeps-the-excess.md) |

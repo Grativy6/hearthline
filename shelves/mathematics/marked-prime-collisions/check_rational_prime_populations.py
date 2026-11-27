@@ -31,7 +31,7 @@ def primeside(value, index):
     return -1 if value%modulus==selected else 1 if value%modulus==conjugate else 0
 
 
-def lane_data():
+def lane_data(offsets=OFFSETS, odd_lanes=ODD_LANES, expected_rows=CORNERS):
     level=200
     l0,power=81,1
     while 3*power<=level:
@@ -53,19 +53,19 @@ def lane_data():
     g=1+BASE*odd
     candidates=[]
     for i,e in enumerate(macro):
-        for c,t in enumerate(OFFSETS):
+        for c,t in enumerate(offsets):
             digit=odd*t%8
             exponent=block*e+digit
             assert exponent//block==e and exponent<two
             # Work in the original tower. This is the same CRT solution as specifying
             # the two residues directly, up to the full tower modulus.
-            odd_correction=two*(ODD_LANES[c]*pow(two,-1,odd)%odd)
+            odd_correction=two*(odd_lanes[c]*pow(two,-1,odd)%odd)
             z=-pow(g,exponent,full)*(1+BASE*odd_correction)%full
             even_part=16*two
             assert z%even_part== -pow(g,exponent,even_part)%even_part
-            assert z%(BASE*odd)==-(1+BASE*ODD_LANES[c])%(BASE*odd)
+            assert z%(BASE*odd)==-(1+BASE*odd_lanes[c])%(BASE*odd)
             assert gcd(z,full)==1 and z%(72*BASE)==-(1+BASE*t)%(72*BASE)
-            assert tuple(primeside(z,j) for j in range(3))==CORNERS[c]
+            assert tuple(primeside(z,j) for j in range(3))==expected_rows[c]
             candidates.append((i,c,z))
     assert len({z for _,_,z in candidates})==len(candidates)
     return level,l0,full,block,macro,candidates
