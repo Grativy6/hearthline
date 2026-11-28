@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [The eighteenth point](mathematics/seventeen-and-t/the-eighteenth-point.md) · [Board](boards/eighteen-points.html) | Any seventeen prescribed 17-adic twist points share a sharp polynomial. Eighteen can obstruct one. At a primitive 289th root the normalized length is 1/272. Chris Pang and Hearthline, 28 November 2026. [PR #9940](https://github.com/leanprover-community/riemann-hypothesis/pull/9940). |
 | [What can two squares tell you?](mathematics/seventeen-and-t/two-squares-one-lost-reading.md) | A mixed row sees exactly one residue modulo 17. When a finite set of rows suffices for every later evaluation. Chris Pang and Hearthline, 28 November 2026. [PR #9938](https://github.com/leanprover-community/riemann-hypothesis/pull/9938). |
 | [What has to stay fixed?](mathematics/seventeen-and-t/one-fixed-reading.md) · [Three-mark board](boards/three-marks-one-swap.html) | One inverse-step reading suffices for the Selmer conjugation formula. Chris Pang and Hearthline, 28 November 2026. [PR #9929](https://github.com/leanprover-community/riemann-hypothesis/pull/9929). |
 | [Which solutions lift?](mathematics/seventeen-and-t/which-solutions-lift.md) | Saturation, the 17-adic ruler and a local equation space in the Tate-duality proof. Chris Pang and Hearthline, 28 November 2026. [Community PR #9913](https://github.com/leanprover-community/riemann-hypothesis/pull/9913). |

@@ -4,6 +4,7 @@ On GitHub, use **Download raw file** on a board and open the saved HTML in a bro
 
 | Board | What you can change |
 | --- | --- |
+| [The eighteenth point](eighteen-points.html) | Change the constant and slope residues or choose which point misses. All 289 possibilities are available. [Pencil proof](../mathematics/seventeen-and-t/the-eighteenth-point.md). |
 | [Three marks, one swap](three-marks-one-swap.html) | Change the stretch, modulus and output scale. Compare the visible marks with the exact number of ambient matrices. [Pencil proof](../mathematics/seventeen-and-t/one-fixed-reading.md). |
 | [Two theta point readings](two-theta-readings.html) | Vary the second mode at the anchor and perturb the paired readings to see what can be reconstructed. [Pencil proof](../mathematics/theta-coordinates/README.md) |
 | [Prime degrees and the doubling control](prime-degree-and-phase.html) | Change the degree, follow the half-plane boundary through its passes, and turn the phase of the dyadic signal. [Pencil proof](../mathematics/prime-sampling/when-a-prime-is-the-degree.md) |
