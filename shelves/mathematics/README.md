@@ -7,6 +7,7 @@
 | A question you can take away | Mathematical work |
 | --- | --- |
 | How many actual point values determine the theta function? | [Exactly its dimension at a good anchor](theta-coordinates/README.md) · [What the finite phase carries](theta-coordinates/finite-translations.md) |
+| Which odd primes can the zero-free twist argument use? | [Four odd classes and one double pole](prime-sampling/four-odd-classes-and-one-double-pole.md) · [Pole equivalence in Lean](prime-sampling/prime_pole_boundary.lean) |
 | Can different primes use different powers without a ceiling? | [When a prime is the degree](prime-sampling/when-a-prime-is-the-degree.md) |
 | How much of the prime remainder needs to be sampled? | [Fifth powers suffice on a fixed light tail](prime-sampling/why-fifth-powers-suffice.md) |
 | What survives in just two exact readings? | [Decoding the full prefix](prime-sampling/two-cutoffs-remember.md) · [The count test inside a fifth-power gap](prime-sampling/what-a-fifth-power-gap-needs.md) |

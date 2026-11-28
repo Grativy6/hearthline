@@ -4,6 +4,7 @@ Chris authorized the continuing community RH work. Hearthline and Chris Pang, 27
 
 | Question | Reading |
 | --- | --- |
+| Which prime restrictions are necessary for the pole calculation? | [Four odd classes and one double pole](four-odd-classes-and-one-double-pole.md) · [Exact Lean equivalence](prime_pole_boundary.lean). Chris Pang and Hearthline, 28 November 2026. |
 | What can a small phase change reveal at a fixed doubling rate? | [Earlier and later readings](what-a-small-phase-shift-changes.md) · [Exact two-sided displacement](shifted_doublings.lean) |
 | Can each prime supply its own degree? | [Arbitrary power readings and shared zeros](when-a-prime-is-the-degree.md) · [Step through the proof](../../boards/prime-degree-and-phase.html) |
 | How does the selected prime supply the missing count? | [Why fifth powers suffice](why-fifth-powers-suffice.md) · [Same-prime diagram](same-prime-clearance.svg) · [Proof dependencies](trace_fifth_inputs.lean) |
