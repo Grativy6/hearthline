@@ -4,6 +4,7 @@ On GitHub, use **Download raw file** on a board and open the saved HTML in a bro
 
 | Board | What you can change |
 | --- | --- |
+| [Two primes and two units](cubic-unit-readings.html) | Match four dials against two actual unit readings modulo 17. [Calculation](../mathematics/seventeen-and-t/the-cubic-selmer-reading.md). |
 | [Two primes, one test](two-primes-one-system.html) | Change the first root, then inspect any of the first seventeen powers. [The calculation](../mathematics/seventeen-and-t/two-primes-one-test.md). |
 | [Sixteen residue classes](primitive-root-sampling.html) | Place zeros among the 272 primitive roots of order 289. Compare fifteen, sixteen and thirty-two balanced marks with a crowded class. [Pencil proof](../mathematics/seventeen-and-t/what-the-first-miss-buys.md). |
 | [The eighteenth point](eighteen-points.html) | Change the constant and slope residues or choose which point misses. All 289 possibilities are available. [Pencil proof](../mathematics/seventeen-and-t/the-eighteenth-point.md). |
