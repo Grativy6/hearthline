@@ -7,6 +7,7 @@
 | A question you can take away | Mathematical work |
 | --- | --- |
 | How many actual point values determine the theta function? | [Exactly its dimension at a good anchor](theta-coordinates/README.md) · [What the finite phase carries](theta-coordinates/finite-translations.md) |
+| Can a ramified character have zero measured cost? | [A sign at 53](seventeen-and-t/a-sign-at-53.md). The power calculation and an explicit quadratic example. |
 | What does a failed sample buy for the next one? | [Fixed families and exact sampling](seventeen-and-t/what-the-first-miss-buys.md) · [Sixteen residue classes](../boards/primitive-root-sampling.html) |
 | How many points can share one sharp polynomial? | [The eighteenth point](seventeen-and-t/the-eighteenth-point.md) · [Move the missed point](../boards/eighteen-points.html) |
 | Can every valuation agree and a coefficient still be lost? | [Two squares and one mixed reading](seventeen-and-t/two-squares-one-lost-reading.md) |
