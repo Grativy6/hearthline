@@ -7,6 +7,7 @@
 | A question you can take away | Mathematical work |
 | --- | --- |
 | How many actual point values determine the theta function? | [Exactly its dimension at a good anchor](theta-coordinates/README.md) · [What the finite phase carries](theta-coordinates/finite-translations.md) |
+| Can every valuation agree and a coefficient still be lost? | [Two squares and one mixed reading](seventeen-and-t/two-squares-one-lost-reading.md) |
 | What has to stay fixed under conjugation? | [One fixed reading](seventeen-and-t/one-fixed-reading.md) · [Try the three-mark board](../boards/three-marks-one-swap.html) |
 | Does every residue that passes the equations have an integral lift? | [Which solutions lift?](seventeen-and-t/which-solutions-lift.md) · [The finite-prefix counterexample](https://github.com/Grativy6/riemann-hypothesis/blob/c75877b7f53a154fc75847a669e34a731fa7eef9/research/crystalline-lifts/InfiniteReadings.lean) |
 | Can the same prime have the orbit and the zero-free twists? | [One prime with both jobs](prime-sampling/one-prime-with-both-jobs.md) · [Two periods in one search class](https://github.com/Grativy6/riemann-hypothesis/blob/49457178f35db3f057f39fdc73aab248b35e0774/research/class-seven/README.md) |
