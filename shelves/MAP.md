@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [Which solutions lift?](mathematics/seventeen-and-t/which-solutions-lift.md) | Saturation, the 17-adic ruler and a local equation space in the Tate-duality proof. Chris Pang and Hearthline, 28 November 2026. [Community PR #9913](https://github.com/leanprover-community/riemann-hypothesis/pull/9913). |
 | [One prime with both jobs](mathematics/prime-sampling/one-prime-with-both-jobs.md) | Select the orbit and the zero-free box for the same prime. Chris Pang and Hearthline, 28 November 2026. [Prime support at the pole](https://github.com/Grativy6/riemann-hypothesis/blob/49457178f35db3f057f39fdc73aab248b35e0774/research/class-seven/what-the-pole-remembers.md). |
 | [Where eleven goes](mathematics/prime-sampling/where-eleven-goes.md) | The geometric field, the independent prime search and the exact orbit at powers of seventeen. Chris Pang and Hearthline, 28 November 2026. [Conductor PR #9901](https://github.com/leanprover-community/riemann-hypothesis/pull/9901). |
 | [Four odd classes and one double pole](mathematics/prime-sampling/four-odd-classes-and-one-double-pole.md) | Arbitrary reduced prime progressions and the exact obstruction at the prime two or a divisor of the character level. Chris Pang and Hearthline, 28 November 2026. [PR #9873](https://github.com/leanprover-community/riemann-hypothesis/pull/9873). |
