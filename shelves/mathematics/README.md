@@ -7,6 +7,7 @@
 | A question you can take away | Mathematical work |
 | --- | --- |
 | How many actual point values determine the theta function? | [Exactly its dimension at a good anchor](theta-coordinates/README.md) · [What the finite phase carries](theta-coordinates/finite-translations.md) |
+| Why did the geometric modulus carry 11? | [Where eleven goes](prime-sampling/where-eleven-goes.md) · [Exact minimum for the prime search](https://github.com/Grativy6/riemann-hypothesis/blob/dc5148b5878c285508bef23b534263a8084c3ce4/research/geometric-levels/SharpLevels.lean) |
 | Which odd primes can the zero-free twist argument use? | [Four odd classes and one double pole](prime-sampling/four-odd-classes-and-one-double-pole.md) · [Pole equivalence in Lean](prime-sampling/prime_pole_boundary.lean) |
 | Can different primes use different powers without a ceiling? | [When a prime is the degree](prime-sampling/when-a-prime-is-the-degree.md) |
 | How much of the prime remainder needs to be sampled? | [Fifth powers suffice on a fixed light tail](prime-sampling/why-fifth-powers-suffice.md) |
