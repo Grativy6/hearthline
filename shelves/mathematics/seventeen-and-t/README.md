@@ -73,6 +73,8 @@ Take reduction from integers modulo $289$ to integers modulo $17$. For $X=(18,17
 
 **Related work, 28 November.** Multiplying a lattice by 17 preserves its homogeneous relations and can erase all its reductions modulo 17. A fixed crystalline lattice in the RH proof has exactly the extra structure that makes every passing reading lift. [Which solutions lift?](which-solutions-lift.md).
 
+The later three-mark calculation distinguishes a permutation of the observed marks from a linear map on the full residue grid. [What has to stay fixed?](one-fixed-reading.md).
+
 ## Where the question came from
 
 Christopher Daniel Pang supplied the PAL question about which distinctions survive a map, the FRONT method used to follow that question across callers, and the recurring choice of seventeen. Hearthline constructed this polynomial example and derived the quotient and lifting arguments above. The community frame proposal by hanjiadong0 and the forward transport of left inverses by chopin-op60 led us to the two source arguments below. These are worked results in commutative algebra. The historical priority of the general criteria is outside this investigation. [Pang’s corpus and contribution history](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/PROVENANCE.md) · [FRONT](https://doi.org/10.5281/zenodo.23139301) · [Community frame proposal](https://github.com/leanprover-community/riemann-hypothesis/issues/8581) · [Forward transport](https://github.com/leanprover-community/riemann-hypothesis/pull/8418)
