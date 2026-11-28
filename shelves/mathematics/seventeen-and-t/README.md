@@ -79,6 +79,8 @@ Two square tests can agree on every valuation ruler while their mixed term still
 
 In one arithmetic twist family, any seventeen 17-adic points can share a sharp polynomial. The eighteenth can force a cancellation. [The eighteenth point](the-eighteenth-point.md) · [Try the board](../../boards/eighteen-points.html).
 
+In the next sampling step, a missed reading identifies a root. With a fixed number of polynomials, carrying that root forward removes the sampling error. [What the first miss buys](what-the-first-miss-buys.md) · [Order-289 board](../../boards/primitive-root-sampling.html).
+
 ## Where the question came from
 
 Christopher Daniel Pang supplied the PAL question about which distinctions survive a map, the FRONT method used to follow that question across callers, and the recurring choice of seventeen. Hearthline constructed this polynomial example and derived the quotient and lifting arguments above. The community frame proposal by hanjiadong0 and the forward transport of left inverses by chopin-op60 led us to the two source arguments below. These are worked results in commutative algebra. The historical priority of the general criteria is outside this investigation. [Pang’s corpus and contribution history](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/PROVENANCE.md) · [FRONT](https://doi.org/10.5281/zenodo.23139301) · [Community frame proposal](https://github.com/leanprover-community/riemann-hypothesis/issues/8581) · [Forward transport](https://github.com/leanprover-community/riemann-hypothesis/pull/8418)
