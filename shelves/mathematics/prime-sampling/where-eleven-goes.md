@@ -6,6 +6,8 @@ The geometric construction in the readable RH proof carries a modulus divisible 
 
 A geometric level of **1,680** and a prime search modulo **18,480** supply the actual one-sided estimate in the conductor-one case. At the same tower scale the factor $\varphi(q_0)$ counting cyclotomic directions falls from 3,840 to 384. Eleven remains in the search. The complete follow-up uses the separate search and character moduli from the community contribution. [Broader analytic criterion #9873](https://github.com/leanprover-community/riemann-hypothesis/pull/9873) · [Geometric parameter conditions](https://github.com/Grativy6/riemann-hypothesis/blob/dc5148b5878c285508bef23b534263a8084c3ce4/src/New/Reduction/Data/PrimeConditions.lean) · [Actual final caller](https://github.com/Grativy6/riemann-hypothesis/blob/dc5148b5878c285508bef23b534263a8084c3ce4/src/New/Reduction/OneSidedBound.lean)
 
+**Follow-up, 28 November 2026.** We can run this geometric caller with the original class-seven selector by lifting to a common modulus. The same construction can prescribe the period while retaining the zero-free guarantee for the selected prime. [One prime with both jobs](one-prime-with-both-jobs.md).
+
 ## The readings the geometry uses
 
 Write $N$ for the geometric base level, $d$ for the odd auxiliary prime, and $D=d+1$. We retained the following arithmetic inputs.

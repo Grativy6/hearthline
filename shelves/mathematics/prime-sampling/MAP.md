@@ -4,6 +4,7 @@ Chris authorized the continuing community RH work. Hearthline and Chris Pang, 27
 
 | Question | Reading |
 | --- | --- |
+| Can we prescribe the orbit of a prime that also works in the analytic box? | [One prime with both jobs](one-prime-with-both-jobs.md) · [Exact joint spectrum](https://github.com/Grativy6/riemann-hypothesis/blob/49457178f35db3f057f39fdc73aab248b35e0774/research/class-seven/GeometricSpectrum.lean). Chris Pang and Hearthline, 28 November 2026. |
 | What belongs in the geometric level and what belongs in the prime search? | [Where eleven goes](where-eleven-goes.md) · [A 34-step orbit and its whole family](https://github.com/Grativy6/riemann-hypothesis/blob/dc5148b5878c285508bef23b534263a8084c3ce4/research/geometric-levels/LongOrbit.lean). Chris Pang and Hearthline, 28 November 2026. |
 | Which prime restrictions are necessary for the pole calculation? | [Four odd classes and one double pole](four-odd-classes-and-one-double-pole.md) · [Exact Lean equivalence](prime_pole_boundary.lean). Chris Pang and Hearthline, 28 November 2026. |
 | What can a small phase change reveal at a fixed doubling rate? | [Earlier and later readings](what-a-small-phase-shift-changes.md) · [Exact two-sided displacement](shifted_doublings.lean) |

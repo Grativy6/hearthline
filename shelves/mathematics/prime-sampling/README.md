@@ -4,6 +4,8 @@ Christopher Daniel Pang and Hearthline · 27 November 2026
 
 For every positive budget there is a fixed list of primes with smaller, strictly positive total weight $\sum_p \log(p)/p$ on which the community proof's remainder bound already suffices for Mathlib's Riemann hypothesis. It is enough to test those remainders at perfect-square cutoffs. Membership in the prime list is ordinary integer arithmetic. For each proposed zero, the argument selects a prime from the same list. [Definition of the base list](https://github.com/Grativy6/riemann-hypothesis/blob/33d4f2eab9435a4bbcaa9cfd12f12fa37f7a5494/src/New/Reduction/Zeros/ThinPrimeCriterion.lean#L19) · [Arbitrarily light RH criterion](https://github.com/Grativy6/riemann-hypothesis/blob/33d4f2eab9435a4bbcaa9cfd12f12fa37f7a5494/src/New/Reduction/Zeros/SmallPrimeBudget.lean#L109)
 
+At conductor 289, the geometric search can choose either period 2 or 34 while keeping the analytic guarantee on the same prime. [One prime with both jobs](one-prime-with-both-jobs.md).
+
 The geometric follow-up locates the factor 11 in the prime selection and gives a character level and search modulus that divide neither way. [Where eleven goes](where-eleven-goes.md).
 
 On 28 November we followed the choice of progression back to the coefficient of each prime. Two signs allow all four odd classes, and the actual remainder has a double pole at every excluded prime. [Four odd classes and one double pole](four-odd-classes-and-one-double-pole.md).
