@@ -87,6 +87,8 @@ Two auxiliary primes carry identical local readings while one group-ring test se
 
 Two actual primes leave zero residual directions individually and exactly two together. [The two global unit readings](the-cubic-selmer-reading.md) · [Try the dials](../../boards/cubic-unit-readings.html).
 
+One quadratic reads all 83,521 root settings on the original prime pair. [The next layer stops at seventeen](what-survived-the-next-layer.md) · [Try the length board](../../boards/selmer-length-at-seventeen.html).
+
 ## Where the question came from
 
 Christopher Daniel Pang supplied the PAL question about which distinctions survive a map, the FRONT method used to follow that question across callers, and the recurring choice of seventeen. Hearthline constructed this polynomial example and derived the quotient and lifting arguments above. The community frame proposal by hanjiadong0 and the forward transport of left inverses by chopin-op60 led us to the two source arguments below. These are worked results in commutative algebra. The historical priority of the general criteria is outside this investigation. [Pang’s corpus and contribution history](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/PROVENANCE.md) · [FRONT](https://doi.org/10.5281/zenodo.23139301) · [Community frame proposal](https://github.com/leanprover-community/riemann-hypothesis/issues/8581) · [Forward transport](https://github.com/leanprover-community/riemann-hypothesis/pull/8418)

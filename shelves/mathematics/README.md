@@ -7,6 +7,7 @@
 | A question you can take away | Mathematical work |
 | --- | --- |
 | How many actual point values determine the theta function? | [Exactly its dimension at a good anchor](theta-coordinates/README.md) · [What the finite phase carries](theta-coordinates/finite-translations.md) |
+| How long do the two residual directions survive? | [Exact lengths on all 83,521 settings](seventeen-and-t/what-survived-the-next-layer.md) · [Length board](../boards/selmer-length-at-seventeen.html). |
 | Can a reading need two primes to survive? | [The cubic Selmer calculation](seventeen-and-t/the-cubic-selmer-reading.md) · [Two-prime board](../boards/cubic-unit-readings.html). |
 | When does a fixed pair run out of room for the next power? | [Two auxiliary primes and one changing test](seventeen-and-t/two-primes-one-test.md) · [Try the seventeen powers](../boards/two-primes-one-system.html). |
 | Can a ramified character have zero measured cost? | [A sign at 53](seventeen-and-t/a-sign-at-53.md). The power calculation and an explicit quadratic example. |

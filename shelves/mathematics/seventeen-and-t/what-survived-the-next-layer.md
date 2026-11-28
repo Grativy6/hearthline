@@ -1,0 +1,17 @@
+# The next layer stops at seventeen
+
+Christopher Daniel Pang and Hearthline · 28 November 2026
+
+We left the last board with two primes carrying a reading together. The next question was whether that reading could grow large enough to break the allowance of **1/6**. For the original mixed twist the answer fits on a scrap of paper. Each of the two directions survives to depth $1/272$. The total is **$1/136$**. [Turn the two dials](../../boards/selmer-length-at-seventeen.html) · [The preceding experiment](the-cubic-selmer-reading.md)
+
+Here’s what stopped them. At the first prime a pair of numbers $(Z,W)$ can be measured a second way, giving $(15Z+6W,2Z+W)$. To keep a nonzero reading for one more layer, a certain ordinary number would have to square to **6 modulo 17**. Try the squares of 0 through 8. They give 0, 1, 4, 9, 16, 8, 2, 15 and 13. The remaining eight inputs repeat the same squares. That finishes the test for every genuine root setting on this pair. [Where 15, 6, 2 and 1 came from](https://github.com/Grativy6/riemann-hypothesis/blob/e0438e3503da10e3158e77c1af3cbf0bc407bc65/research/selmer-length-at-seventeen/frobenius-rows.md)
+
+The calculation gives one polynomial for all **83,521 settings**:
+$$17^4+8X^2+11XY+9Y^2.$$
+Here $X$ and $Y$ are the two roots minus one. Read its value using the 17-adic valuation. The three possible lengths are $1/136$ at order 289, $1/8$ at order 17, and 4 when both dials are at one. The constant term happens to be 83,521 itself. Its job is to give valuation 4 at the origin. [Polynomial and full table](https://github.com/Grativy6/riemann-hypothesis/blob/e0438e3503da10e3158e77c1af3cbf0bc407bc65/research/selmer-length-at-seventeen/README.md)
+
+Flip which prime holds the higher-order root. The mixed choice $(a^2,b)$ hits the measuring system's marked root at the ninth power. Its reverse $(b,a^2)$ passes every power from one through sixteen. Its Selmer length stays $1/136$ throughout. Power seventeen puts the local tame total over budget for every choice of the two roots. [Pencil proof](https://github.com/Grativy6/riemann-hypothesis/blob/e0438e3503da10e3158e77c1af3cbf0bc407bc65/research/selmer-length-at-seventeen/next-layer.md)
+
+There was also a genuinely different test to meet. The community code's universal bound allows arbitrary coefficient points in discrete valuation rings. In the field with 289 elements, two directions get through the first prime's inspection. The other prime catches both. A two-line determinant identity carries that argument into every residue extension of characteristic 17. This gives the polynomial its universal finite bound at the example's precision of $17^2$. [Why both primes are needed](https://github.com/Grativy6/riemann-hypothesis/blob/e0438e3503da10e3158e77c1af3cbf0bc407bc65/research/selmer-length-at-seventeen/arbitrary-points.md)
+
+Chris’s PAL question supplied the direction of the experiment. PECAN and PEA helped keep a surviving residue, a lift, and the numerical allowance as three separate claims. APCI kept the two project predicates fixed while we tested them. The global number-field identification is on paper. Lean checks the finite arithmetic and the algebra of the transfer. The small square test is the part we wanted somebody else to be able to teach. [Research, sources and replay](https://github.com/Grativy6/riemann-hypothesis/blob/e0438e3503da10e3158e77c1af3cbf0bc407bc65/research/selmer-length-at-seventeen/README.md)

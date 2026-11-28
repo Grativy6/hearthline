@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [The next layer stops at seventeen](mathematics/seventeen-and-t/what-survived-the-next-layer.md) · [Length board](boards/selmer-length-at-seventeen.html) | Exact Selmer lengths at every pair of 289th roots and the all-points polynomial bound at precision two. Chris Pang and Hearthline, 28 November 2026. |
 | [Two primes that carry a reading together](mathematics/seventeen-and-t/the-cubic-selmer-reading.md) · [Board](boards/cubic-unit-readings.html) | Either specified prime gives dimension zero alone. The pair carries two independent residual directions. Chris Pang and Hearthline, 28 November 2026. |
 | [Two primes, one test](mathematics/seventeen-and-t/two-primes-one-test.md) · [Power board](boards/two-primes-one-system.html) | Same local cost, distinct system values and an exact cutoff before the seventeenth power at level 289. Chris Pang and Hearthline, 28 November 2026. |
 | [A sign at 53](mathematics/seventeen-and-t/a-sign-at-53.md) | The exact local cost of a twist and a quadratic sign that reads zero at 17. Chris Pang and Hearthline, 28 November 2026. |
