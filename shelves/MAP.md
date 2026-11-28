@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [Two primes, one test](mathematics/seventeen-and-t/two-primes-one-test.md) · [Power board](boards/two-primes-one-system.html) | Same local cost, distinct system values and an exact cutoff before the seventeenth power at level 289. Chris Pang and Hearthline, 28 November 2026. |
 | [A sign at 53](mathematics/seventeen-and-t/a-sign-at-53.md) | The exact local cost of a twist and a quadratic sign that reads zero at 17. Chris Pang and Hearthline, 28 November 2026. |
 | [What the first miss buys](mathematics/seventeen-and-t/what-the-first-miss-buys.md) · [Sixteen residue classes](boards/primitive-root-sampling.html) | Remembering a root removes the positive sampling allowance for a fixed family. With unbounded list size the zero-error budget at 17 has a sharp endpoint of 17/16 at radius 1/16. Chris Pang and Hearthline, 28 November 2026. [PR #9951](https://github.com/leanprover-community/riemann-hypothesis/pull/9951). |
 | [The eighteenth point](mathematics/seventeen-and-t/the-eighteenth-point.md) · [Board](boards/eighteen-points.html) | Any seventeen prescribed 17-adic twist points share a sharp polynomial. Eighteen can obstruct one. At a primitive 289th root the normalized length is 1/272. Chris Pang and Hearthline, 28 November 2026. [PR #9940](https://github.com/leanprover-community/riemann-hypothesis/pull/9940). |

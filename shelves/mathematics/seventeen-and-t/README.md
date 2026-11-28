@@ -83,6 +83,8 @@ In the next sampling step, a missed reading identifies a root. With a fixed numb
 
 A quadratic character changes sign at two places over 53 while both 17-adic readings are zero. [A sign at 53](a-sign-at-53.md)
 
+Two auxiliary primes carry identical local readings while one group-ring test sees the difference. [Two primes, one test](two-primes-one-test.md) · [Try powers one through seventeen](../../boards/two-primes-one-system.html).
+
 ## Where the question came from
 
 Christopher Daniel Pang supplied the PAL question about which distinctions survive a map, the FRONT method used to follow that question across callers, and the recurring choice of seventeen. Hearthline constructed this polynomial example and derived the quotient and lifting arguments above. The community frame proposal by hanjiadong0 and the forward transport of left inverses by chopin-op60 led us to the two source arguments below. These are worked results in commutative algebra. The historical priority of the general criteria is outside this investigation. [Pang’s corpus and contribution history](https://github.com/Grativy6/rh_proof_redteam/blob/6f69701a7a35511ec73201147cdd4dc02e517d61/proofs/PROVENANCE.md) · [FRONT](https://doi.org/10.5281/zenodo.23139301) · [Community frame proposal](https://github.com/leanprover-community/riemann-hypothesis/issues/8581) · [Forward transport](https://github.com/leanprover-community/riemann-hypothesis/pull/8418)

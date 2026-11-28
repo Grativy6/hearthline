@@ -4,6 +4,7 @@ On GitHub, use **Download raw file** on a board and open the saved HTML in a bro
 
 | Board | What you can change |
 | --- | --- |
+| [Two primes, one test](two-primes-one-system.html) | Change the first root, then inspect any of the first seventeen powers. [The calculation](../mathematics/seventeen-and-t/two-primes-one-test.md). |
 | [Sixteen residue classes](primitive-root-sampling.html) | Place zeros among the 272 primitive roots of order 289. Compare fifteen, sixteen and thirty-two balanced marks with a crowded class. [Pencil proof](../mathematics/seventeen-and-t/what-the-first-miss-buys.md). |
 | [The eighteenth point](eighteen-points.html) | Change the constant and slope residues or choose which point misses. All 289 possibilities are available. [Pencil proof](../mathematics/seventeen-and-t/the-eighteenth-point.md). |
 | [Three marks, one swap](three-marks-one-swap.html) | Change the stretch, modulus and output scale. Compare the visible marks with the exact number of ambient matrices. [Pencil proof](../mathematics/seventeen-and-t/one-fixed-reading.md). |
