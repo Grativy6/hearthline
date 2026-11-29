@@ -7,6 +7,7 @@
 | A question you can take away | Mathematical work |
 | --- | --- |
 | How many actual point values determine the theta function? | [Exactly its dimension at a good anchor](theta-coordinates/README.md) · [What the finite phase carries](theta-coordinates/finite-translations.md) |
+| Can every pair sum stay fixed while the individual readings change? | [The quadratic three-place measurement](seventeen-and-t/the-offset-between-two-orbits.md) · [Orbit board](../boards/the-orbit-offset.html). |
 | Which root digit survives division by the prime? | [Six global prime-pair readings](seventeen-and-t/the-digit-after-division.md) · [Second-digit board](../boards/the-digit-after-division.html). |
 | How do the two original primes rotate their readings? | [Two local orbits and one global character](seventeen-and-t/two-primes-that-turn-together.md) · [Orbit board](../boards/two-prime-orbits.html). |
 | When do two sets of local readings fit together? | [Three norms and five unit tests](seventeen-and-t/the-sextic-and-its-ray-readings.md) · [Three-step dial](../boards/three-steps-on-a-dial.html). |

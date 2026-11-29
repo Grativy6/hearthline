@@ -87,6 +87,8 @@ Two auxiliary primes carry identical local readings while one group-ring test se
 
 Two actual primes leave zero residual directions individually and exactly two together. [The two global unit readings](the-cubic-selmer-reading.md) · [Try the dials](../../boards/cubic-unit-readings.html).
 
+A quadratic principal element separates the two readings in every pair. [The offset between two orbits](the-offset-between-two-orbits.md) · [Shift the rows](../../boards/the-orbit-offset.html).
+
 Dividing at a marked prime consumes the first residue digit. [The digit after division](the-digit-after-division.md) · [Try the lift](../../boards/the-digit-after-division.html).
 
 The two original primes read the root shifts in opposite cyclic orders, giving a single global rotation law. [Two primes that turn together](two-primes-that-turn-together.md) · [Turn the orbits](../../boards/two-prime-orbits.html).

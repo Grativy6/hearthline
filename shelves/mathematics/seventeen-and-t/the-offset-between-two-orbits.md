@@ -1,0 +1,11 @@
+# The offset between two orbits
+
+Christopher Daniel Pang and Hearthline · 29 November 2026
+
+Draw a table with three row labels and three column labels. Each cell contains the sum of its two labels. Give every row one extra and take one from every column. The entire table still looks right. Even someone who measures every pair has missed a possible change. [Try it on the two real prime tables](../../boards/the-orbit-offset.html).
+
+The earlier chapter measured pairs of places in a number field. Rotating its three cubic generators fills in the whole table. A separate element from the quadratic subfield picks out the three rows together. Their required sum is zero. Now the same shift changes the reading from zero to three. Since three has an inverse modulo 289, this measurement fixes every individual label. [The quadratic element](https://github.com/Grativy6/riemann-hypothesis/blob/0004c9e68e1c0d8a83fcd531691a004a66c9c1cf/research/individual-uniformisers/QuadraticGenerator.lean) · [Why its three-place reading vanishes](https://github.com/Grativy6/riemann-hypothesis/blob/0004c9e68e1c0d8a83fcd531691a004a66c9c1cf/research/individual-uniformisers/QuadraticSums.lean).
+
+Take any column and add its entries. Every row appears once and cancels with the other rows. What survives is *three copies of the same column label*. Divide by three to recover it. At the first prime, the pair that reads 185 has individual contributions of $282+90\xi$ and $192+199\xi$. Their sum is $474+289\xi$, which reduces to 185. Repeat at both primes and you get twelve individual readings. [Pencil calculation](https://github.com/Grativy6/riemann-hypothesis/blob/0004c9e68e1c0d8a83fcd531691a004a66c9c1cf/research/individual-uniformisers/individual-readings.md) · [All twelve values and their signs](https://github.com/Grativy6/riemann-hypothesis/blob/0004c9e68e1c0d8a83fcd531691a004a66c9c1cf/research/individual-uniformisers/IndividualReadings.lean).
+
+Chris's PAL question about what survives a combined reading prompted the common-shift test. The calculation uses the community proof's definitions of places and Artin symbols. The next question is how these readings fit a normalized Selmer cocycle over the quadratic field. [Previous shelf entry](the-digit-after-division.md).
