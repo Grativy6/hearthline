@@ -87,6 +87,8 @@ Two auxiliary primes carry identical local readings while one group-ring test se
 
 Two actual primes leave zero residual directions individually and exactly two together. [The two global unit readings](the-cubic-selmer-reading.md) · [Try the dials](../../boards/cubic-unit-readings.html).
 
+Adjacent levels share one exceptional list, and the two marked primes have no common direction. [Which slopes can we keep?](which-slopes-can-we-keep.md) · [Board](../../boards/paired-precision.html).
+
 Changing the slope at an occupied position can exchange the classes that pass. [What survives a change of slope?](when-a-slope-changes.md) · [Try the two readings](../../boards/when-a-slope-changes.html).
 
 An auxiliary character fixes which Frobenius changes preserve the tied readings. [What fixes the Frobenius lift?](what-fixes-the-frobenius-lift.md) · [Try a change](../../boards/the-tame-selector.html).

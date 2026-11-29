@@ -7,6 +7,7 @@
 | A question you can take away | Mathematical work |
 | --- | --- |
 | How many actual point values determine the theta function? | [Exactly its dimension at a good anchor](theta-coordinates/README.md) · [What the finite phase carries](theta-coordinates/finite-translations.md) |
+| How many exceptional slopes can neighbouring levels share? | [Count them and compare both primes](seventeen-and-t/which-slopes-can-we-keep.md) · [Explore](../boards/paired-precision.html). |
 | Which classes survive a slope change? | [Replacement, intersection and one surviving digit](seventeen-and-t/when-a-slope-changes.md) · [Try the board](../boards/when-a-slope-changes.html). |
 | Can a different Frobenius lift change the answer? | [What the selector sees](seventeen-and-t/what-fixes-the-frobenius-lift.md) · [Try it](../boards/the-tame-selector.html). |
 | Can one prime recover a hidden 17? | [Two readings at one place](seventeen-and-t/the-prime-that-reads-seventeen.md) · [Try the lift offset](../boards/one-place-two-readings.html). |

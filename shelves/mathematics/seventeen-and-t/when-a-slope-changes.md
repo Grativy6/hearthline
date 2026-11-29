@@ -10,6 +10,10 @@ The paper also identifies what two slope tests can retain in any module. After f
 
 Christopher Daniel Pang and Hearthline · 29 November 2026. [Earlier study of the tame selector](what-fixes-the-frobenius-lift.md)
 
+## Follow-up on the full module
+
+The paired readings now identify every class in this named untied module. The paired tame kernel consists of the zero class. [Whole-module calculation](which-slopes-can-we-keep.md).
+
 ## Unresolved
 
-Which choices occur together in a full auxiliary tuple for the concrete primes, and how large is the common invisible part beyond the named ray family?
+Which numerical choices occur together in a complete auxiliary tuple, including its cross-prime character and neighbourhood conditions?
