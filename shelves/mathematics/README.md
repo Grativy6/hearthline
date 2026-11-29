@@ -7,6 +7,7 @@
 | A question you can take away | Mathematical work |
 | --- | --- |
 | How many actual point values determine the theta function? | [Exactly its dimension at a good anchor](theta-coordinates/README.md) · [What the finite phase carries](theta-coordinates/finite-translations.md) |
+| Can a different Frobenius lift change the answer? | [What the selector sees](seventeen-and-t/what-fixes-the-frobenius-lift.md) · [Try it](../boards/the-tame-selector.html). |
 | Can one prime recover a hidden 17? | [Two readings at one place](seventeen-and-t/the-prime-that-reads-seventeen.md) · [Try the lift offset](../boards/one-place-two-readings.html). |
 | Can every pair sum stay fixed while the individual readings change? | [The quadratic three-place measurement](seventeen-and-t/the-offset-between-two-orbits.md) · [Orbit board](../boards/the-orbit-offset.html). |
 | Which root digit survives division by the prime? | [Six global prime-pair readings](seventeen-and-t/the-digit-after-division.md) · [Second-digit board](../boards/the-digit-after-division.html). |

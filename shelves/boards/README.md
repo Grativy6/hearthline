@@ -4,6 +4,7 @@ On GitHub, use **Download raw file** on a board and open the saved HTML in a bro
 
 | Board | What you can change |
 | --- | --- |
+| [What fixes the Frobenius lift?](the-tame-selector.html) | Turn the lift by 1 or 289, then vary the slope in the two conjugate equations. [Pencil calculation](../mathematics/seventeen-and-t/what-fixes-the-frobenius-lift.md). |
 | [Two readings at one place](one-place-two-readings.html) | Recover a hidden 17, reverse the root labels, and change the chosen Frobenius lift. [Pencil calculation](../mathematics/seventeen-and-t/the-prime-that-reads-seventeen.md). |
 | [The offset between two orbits](the-orbit-offset.html) | Shift the six place labels. Watch nine pair sums stay fixed while the quadratic measurement changes. [Pencil proof](../mathematics/seventeen-and-t/the-offset-between-two-orbits.md). |
 | [The digit after division](the-digit-after-division.html) | Compare truncated and lifted roots at each marked uniformiser and switch the reciprocity sign. [Pencil proof](../mathematics/seventeen-and-t/the-digit-after-division.md). |

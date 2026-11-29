@@ -1,0 +1,13 @@
+# What fixes the Frobenius lift?
+
+The old example gives two readings at the same prime. The first says 1, the second says 0. We can change the second to 1 by choosing a different representative, called a Frobenius lift. Then the two readings agree. Does the community proof let us make that choice? [Earlier experiment](the-prime-that-reads-seventeen.md)
+
+At the distinguished prime the slope is zero, so the equation ignores the Frobenius reading. At a later prime we have a second instrument, an auxiliary character. It must read zero on the chosen lift. It advances by one each time we move by the chosen tame generator. If its dial has 289 positions, a shift of 289 brings it back to zero. The mathematical question is whether the first instrument can still move. Measuring both together gives them the same exponent. When the first instrument also repeats after 289 steps, the reading stays fixed, including at the reflected place. With one more base-17 digit, 1 and 290 become distinguishable even while the selector reads zero twice. [Try both precisions](../../boards/the-tame-selector.html) · [Pencil proof](https://github.com/Grativy6/riemann-hypothesis/blob/8f10de24fef5920574ac7ebac4ab88ca142aff8c/research/tame-selector/selector.md) · [Higher-precision example](https://github.com/Grativy6/riemann-hypothesis/blob/8f10de24fef5920574ac7ebac4ab88ca142aff8c/research/tame-selector/PrecisionBoundary.lean)
+
+At the marked place over 2,869,771 we can also write both reflected equations on one sheet. For every ordinary whole-number slope those equations force both coordinates of our family to zero. Allow a slope with a quadratic component, and one direction can survive. We produce an actual untied class with an invertible generator reading that passes both equations at this place. The other primes in a complete tuple can still impose further equations. [Paired calculation](https://github.com/Grativy6/riemann-hypothesis/blob/8f10de24fef5920574ac7ebac4ab88ca142aff8c/research/tame-selector/PairedEquations.lean) · [Nonzero class](https://github.com/Grativy6/riemann-hypothesis/blob/8f10de24fef5920574ac7ebac4ab88ca142aff8c/research/tame-selector/SlopeScope.lean)
+
+Christopher Daniel Pang and Hearthline · 29 November 2026. Chris’s PAL question was which distinction survives a change of representative. The community proof provides the auxiliary-prime definitions. A separate upstream contribution lets two of its proofs share their local affine-action argument. [Community PR #11090](https://github.com/leanprover-community/riemann-hypothesis/pull/11090)
+
+## Unresolved
+
+For the two named rational primes, which generator digits and Frobenius offsets does a complete admissible auxiliary tuple realize?
