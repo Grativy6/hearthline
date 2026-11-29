@@ -87,6 +87,8 @@ Two auxiliary primes carry identical local readings while one group-ring test se
 
 Two actual primes leave zero residual directions individually and exactly two together. [The two global unit readings](the-cubic-selmer-reading.md) · [Try the dials](../../boards/cubic-unit-readings.html).
 
+The two original primes read the root shifts in opposite cyclic orders, giving a single global rotation law. [Two primes that turn together](two-primes-that-turn-together.md) · [Turn the orbits](../../boards/two-prime-orbits.html).
+
 In the splitting field, three norms and five units decide whether local readings fit together. [When three steps tell you one](the-sextic-and-its-ray-readings.md) · [Try the dial](../../boards/three-steps-on-a-dial.html).
 
 The cubic root field has class number one. [Why three norm relations suffice at seventeen](https://github.com/Grativy6/riemann-hypothesis/blob/5ba82cb8ce2aebf6c423ca579b5383eba3e118bf/research/local-artin-readings/class-group.md).

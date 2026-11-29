@@ -4,6 +4,7 @@ On GitHub, use **Download raw file** on a board and open the saved HTML in a bro
 
 | Board | What you can change |
 | --- | --- |
+| [Which way do the roots turn?](two-prime-orbits.html) | Turn the conjugate orbit both ways and measure the difference on the real residues. [Pencil proof](../mathematics/seventeen-and-t/two-primes-that-turn-together.md). |
 | [Three steps on a dial](three-steps-on-a-dial.html) | Recover one step from three steps on a dial of size 17 or 3. [Where it enters the proof](../mathematics/seventeen-and-t/the-sextic-and-its-ray-readings.md). |
 | [What can you read at 17?](local-artin-readings.html) | Test finite characters on two local numbers and look for the first differing unit digit. [Paper](../mathematics/seventeen-and-t/one-local-symbol-every-digit.md). |
 | [Three readings at seventeen](three-points-at-seventeen.html) | Change a polynomial and compare three ordinary measurements with one value in the cubic ring. [Pencil proof](../mathematics/seventeen-and-t/three-points-at-seventeen.md). |
