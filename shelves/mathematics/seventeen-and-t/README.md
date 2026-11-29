@@ -87,6 +87,8 @@ Two auxiliary primes carry identical local readings while one group-ring test se
 
 Two actual primes leave zero residual directions individually and exactly two together. [The two global unit readings](the-cubic-selmer-reading.md) · [Try the dials](../../boards/cubic-unit-readings.html).
 
+Changing the slope at an occupied position can exchange the classes that pass. [What survives a change of slope?](when-a-slope-changes.md) · [Try the two readings](../../boards/when-a-slope-changes.html).
+
 An auxiliary character fixes which Frobenius changes preserve the tied readings. [What fixes the Frobenius lift?](what-fixes-the-frobenius-lift.md) · [Try a change](../../boards/the-tame-selector.html).
 
 One place reads two full Selmer coordinates modulo 289. [The prime that reads seventeen](the-prime-that-reads-seventeen.md) · [Change the lift](../../boards/one-place-two-readings.html).

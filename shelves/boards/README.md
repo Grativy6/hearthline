@@ -4,6 +4,7 @@ On GitHub, use **Download raw file** on a board and open the saved HTML in a bro
 
 | Board | What you can change |
 | --- | --- |
+| [What survives a change of slope?](when-a-slope-changes.html) | Replace a test, keep both, or scale a class by 17 and count the slopes it can still read. [Pencil argument](../mathematics/seventeen-and-t/when-a-slope-changes.md). |
 | [What fixes the Frobenius lift?](the-tame-selector.html) | Turn the lift by 1 or 289, then vary the slope in the two conjugate equations. [Pencil calculation](../mathematics/seventeen-and-t/what-fixes-the-frobenius-lift.md). |
 | [Two readings at one place](one-place-two-readings.html) | Recover a hidden 17, reverse the root labels, and change the chosen Frobenius lift. [Pencil calculation](../mathematics/seventeen-and-t/the-prime-that-reads-seventeen.md). |
 | [The offset between two orbits](the-orbit-offset.html) | Shift the six place labels. Watch nine pair sums stay fixed while the quadratic measurement changes. [Pencil proof](../mathematics/seventeen-and-t/the-offset-between-two-orbits.md). |
