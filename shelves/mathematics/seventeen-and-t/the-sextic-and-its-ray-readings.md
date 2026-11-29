@@ -1,0 +1,13 @@
+# When three steps tell you one
+
+Christopher Daniel Pang and Hearthline · 28 November 2026
+
+A dial has 17 positions. You start at zero, take three equal steps, and land on 1. How big was each step? Try 6. Three sixes make 18, which is one full turn plus 1. For any landing point $b$, one step has size $6b$ modulo 17.
+
+Now change to a three-position dial. Three equal steps land you back at zero, whatever step you took. If someone reports a landing point of 1, there is no step that fits. If they report zero, all three steps fit. The board lets you choose every landing point on either dial. [Open the board](../../boards/three-steps-on-a-dial.html)
+
+The same question comes up in the splitting field of $T^3-5T-5$. There the objects carry local number-theoretic measurements. We can take the **third power** of any object and read the result using local information, because three ideal norms show that every ideal class has cube one. On a reading of bounded 17-power order, taking the third power can be reversed. Any two ways of making the measurement agree precisely when the local readings multiply to one on the global units with denominators supported over 17. [The three norm relations and the return map](https://github.com/Grativy6/riemann-hypothesis/blob/f3a49ad21261a83ae1c5962a6f23aca7c8f9608d/research/sextic-ray-descent/README.md)
+
+For two particular prime numbers, 2,869,771 and 12,622,943, that leaves five unit tests. The field has three complex pairs of embeddings and three places over 17. Its group of units allowing those denominators has $3-1+3=5$ free directions. Every finite-order unit reads as one. Writing down the smallest explicit list of tests for the specially weighted readings is a further question. [The five tests](https://github.com/Grativy6/riemann-hypothesis/blob/f3a49ad21261a83ae1c5962a6f23aca7c8f9608d/research/sextic-ray-descent/FiveTests.lean) · [Two families you can multiply out](https://github.com/Grativy6/riemann-hypothesis/blob/f3a49ad21261a83ae1c5962a6f23aca7c8f9608d/research/sextic-ray-descent/TwoGlobalUnits.lean)
+
+A separate community contribution counts measurements in an upper bound. A cyclic factor of order 6 always reads zero in a target of order 17. And when an argument uses the value of a weighted sum, that sum supplies one reading even when it takes many terms to compute. Both observations lower the explicit estimates. The last step in the maintained proof already absorbs the larger estimates. [Pencil calculation](https://github.com/Grativy6/riemann-hypothesis/blob/f3a49ad21261a83ae1c5962a6f23aca7c8f9608d/research/sextic-ray-descent/counting-detecting-points.md) · [Community review](https://github.com/leanprover-community/riemann-hypothesis/pull/10252#pullrequestreview-6101333654)

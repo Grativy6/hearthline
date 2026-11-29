@@ -7,6 +7,7 @@
 | A question you can take away | Mathematical work |
 | --- | --- |
 | How many actual point values determine the theta function? | [Exactly its dimension at a good anchor](theta-coordinates/README.md) · [What the finite phase carries](theta-coordinates/finite-translations.md) |
+| When do two sets of local readings fit together? | [Three norms and five unit tests](seventeen-and-t/the-sextic-and-its-ray-readings.md) · [Three-step dial](../boards/three-steps-on-a-dial.html). |
 | Can the order and the unit be recovered from the same symbol? | [One local symbol, every digit](seventeen-and-t/one-local-symbol-every-digit.md) · [Local readings board](../boards/local-artin-readings.html). |
 | How many places must we measure a polynomial? | [Three points at seventeen](seventeen-and-t/three-points-at-seventeen.md) · [Play with the measurements](../boards/three-points-at-seventeen.html). |
 | How long do the two residual directions survive? | [Exact lengths on all 83,521 settings](seventeen-and-t/what-survived-the-next-layer.md) · [Length board](../boards/selmer-length-at-seventeen.html). |

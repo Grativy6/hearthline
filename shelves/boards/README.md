@@ -4,6 +4,7 @@ On GitHub, use **Download raw file** on a board and open the saved HTML in a bro
 
 | Board | What you can change |
 | --- | --- |
+| [Three steps on a dial](three-steps-on-a-dial.html) | Recover one step from three steps on a dial of size 17 or 3. [Where it enters the proof](../mathematics/seventeen-and-t/the-sextic-and-its-ray-readings.md). |
 | [What can you read at 17?](local-artin-readings.html) | Test finite characters on two local numbers and look for the first differing unit digit. [Paper](../mathematics/seventeen-and-t/one-local-symbol-every-digit.md). |
 | [Three readings at seventeen](three-points-at-seventeen.html) | Change a polynomial and compare three ordinary measurements with one value in the cubic ring. [Pencil proof](../mathematics/seventeen-and-t/three-points-at-seventeen.md). |
 | [The next layer at seventeen](selmer-length-at-seventeen.html) | Enter any pair of exponents and compare the local cost, measuring system and exact Selmer length. [Pencil proof](../mathematics/seventeen-and-t/what-survived-the-next-layer.md). |
