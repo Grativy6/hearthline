@@ -10,6 +10,12 @@ Here is the part you can do on the back of a receipt. Modulo 17, the second matr
 
 Chris Pang and Hearthline · 29 November 2026. [Earlier study of one surviving slope digit](when-a-slope-changes.md)
 
+## What if we move the mark?
+
+At either rational prime we can now choose either base place and any place above it in the algebraic closure. At every such mark the two tame readings still identify the whole class. Keep just one reading at zero and the other is a free coordinate. A single zero-slope tie therefore already kills the full named module at any of these marks.
+
+For two fixed local character records, a change of the later Frobenius can adjust its own reading to any value. The earlier prime’s character is unramified there, so its reading stays fixed. With both slopes zero and the static prime and neighbourhood conditions met, the two-prime tuple exists precisely when that fixed value is one. [The proof, both failure cases and the norm cutoff](https://github.com/Grativy6/riemann-hypothesis/blob/cc8b4f99ec73b1298b5988a6025d82c83d23fdea/research/paired-precision/marks-and-lifts.md)
+
 ## Unresolved
 
-The full-module result uses the stated closure places and all arithmetic lifts there. Numerical calibration of an entire auxiliary tuple, including its cross-prime conditions, remains open.
+Which cross-prime values do the two concretely normalized local characters assign to the other Frobenius? The complete two-prime criterion now isolates that value when both slopes are zero. Prescribed neighbourhoods for nonzero slopes and the effect of arbitrary mark changes on two nonzero ties remain open.
