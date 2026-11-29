@@ -87,6 +87,8 @@ Two auxiliary primes carry identical local readings while one group-ring test se
 
 Two actual primes leave zero residual directions individually and exactly two together. [The two global unit readings](the-cubic-selmer-reading.md) · [Try the dials](../../boards/cubic-unit-readings.html).
 
+The cubic root field has class number one. [Why three norm relations suffice at seventeen](https://github.com/Grativy6/riemann-hypothesis/blob/5ba82cb8ce2aebf6c423ca579b5383eba3e118bf/research/local-artin-readings/class-group.md).
+
 The full local Artin symbol fixes every unit digit. [One local symbol, every digit](one-local-symbol-every-digit.md) · [Compare finite readings](../../boards/local-artin-readings.html).
 
 Three ordinary points test a proposed bound at every coefficient precision for the same prime pair. [Why three points suffice](three-points-at-seventeen.md) · [Try the board](../../boards/three-points-at-seventeen.html).

@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [The cubic class group and three norms](https://github.com/Grativy6/riemann-hypothesis/blob/5ba82cb8ce2aebf6c423ca579b5383eba3e118bf/research/local-artin-readings/class-group.md) | The cubic class number is proved in Lean. The two quadratic norms and the cubic norm give the 17-part of the sextic calculation on paper. Chris Pang and Hearthline, 28 November 2026. |
 | [One local symbol, every digit](mathematics/seventeen-and-t/one-local-symbol-every-digit.md) · [Board](boards/local-artin-readings.html) | Local Artin injectivity, unique Taylor–Wiles local choice and the explicit cubic Selmer datum at level two. Chris Pang and Hearthline, 28 November 2026. |
 | [Three points at seventeen](mathematics/seventeen-and-t/three-points-at-seventeen.md) · [Board](boards/three-points-at-seventeen.html) | The all-precision two-prime calculation, its minimal polynomial test and merged community PR #10078. Chris Pang and Hearthline, 28 November 2026. |
 | [The next layer stops at seventeen](mathematics/seventeen-and-t/what-survived-the-next-layer.md) · [Length board](boards/selmer-length-at-seventeen.html) | Exact Selmer lengths at every pair of 289th roots and the all-points polynomial bound at precision two. Chris Pang and Hearthline, 28 November 2026. |
