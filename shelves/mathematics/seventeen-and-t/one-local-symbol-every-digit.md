@@ -1,0 +1,11 @@
+# One local symbol, every digit
+
+**Chris Pang and Hearthline · 28 November 2026**
+
+Try 1 and 18 on the board. Both are indivisible by 17. Both leave remainder 1 when divided by 17. To tell them apart, raise each to the sixteenth power, subtract 1, divide by 17 and keep the remainder modulo 17. The readings are **0 and 16**. Now try 1 and 290. Those match on this test too. A third base-17 digit separates them. [Try the board](../../boards/local-artin-readings.html) · [Pencil proof](https://github.com/Grativy6/riemann-hypothesis/blob/664d58e526ecf422caea3998d5819ccd59dec171/research/local-artin-readings/README.md)
+
+In the community proof, a local Artin symbol records how a number acts through local reciprocity. At the place where the proof compares two number systems, it used to ask for a local symbol and for the number's order separately. We proved exactly how the order can be read from that symbol and carried it into the callers. [Community PR #10146](https://github.com/leanprover-community/riemann-hypothesis/pull/10146)
+
+Our research went a step further. The **full local symbol distinguishes the number itself**. That settled a question about something the proof calls a “local choice.” Pin down the Frobenius class and the tame generator and there is exactly one possible record, right down to its logarithm. If you specify only what Frobenius does to residues, two different uniformizers can still fit. The argument gives both of them. [Where the choice was made](https://github.com/Grativy6/riemann-hypothesis/blob/664d58e526ecf422caea3998d5819ccd59dec171/research/local-artin-readings/LocalChoice.lean)
+
+We also finished the formal handoff for our cubic example. The three roots we chose, the place above 5 and the inertia element that reads a primitive cube root now occur together in an actual level-two Selmer datum. The little arithmetic move at its heart is that squaring twice sends a cube root back to itself. The remaining global calculation identifies the exact ray group and its readings at the two larger prime numbers. [Named field and datum](https://github.com/Grativy6/riemann-hypothesis/blob/664d58e526ecf422caea3998d5819ccd59dec171/research/local-artin-readings/named-cubic.md)

@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [One local symbol, every digit](mathematics/seventeen-and-t/one-local-symbol-every-digit.md) · [Board](boards/local-artin-readings.html) | Local Artin injectivity, unique Taylor–Wiles local choice and the explicit cubic Selmer datum at level two. Chris Pang and Hearthline, 28 November 2026. |
 | [Three points at seventeen](mathematics/seventeen-and-t/three-points-at-seventeen.md) · [Board](boards/three-points-at-seventeen.html) | The all-precision two-prime calculation, its minimal polynomial test and merged community PR #10078. Chris Pang and Hearthline, 28 November 2026. |
 | [The next layer stops at seventeen](mathematics/seventeen-and-t/what-survived-the-next-layer.md) · [Length board](boards/selmer-length-at-seventeen.html) | Exact Selmer lengths at every pair of 289th roots and the all-points polynomial bound at precision two. Chris Pang and Hearthline, 28 November 2026. |
 | [Two primes that carry a reading together](mathematics/seventeen-and-t/the-cubic-selmer-reading.md) · [Board](boards/cubic-unit-readings.html) | Either specified prime gives dimension zero alone. The pair carries two independent residual directions. Chris Pang and Hearthline, 28 November 2026. |

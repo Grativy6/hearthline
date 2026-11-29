@@ -87,6 +87,8 @@ Two auxiliary primes carry identical local readings while one group-ring test se
 
 Two actual primes leave zero residual directions individually and exactly two together. [The two global unit readings](the-cubic-selmer-reading.md) · [Try the dials](../../boards/cubic-unit-readings.html).
 
+The full local Artin symbol fixes every unit digit. [One local symbol, every digit](one-local-symbol-every-digit.md) · [Compare finite readings](../../boards/local-artin-readings.html).
+
 Three ordinary points test a proposed bound at every coefficient precision for the same prime pair. [Why three points suffice](three-points-at-seventeen.md) · [Try the board](../../boards/three-points-at-seventeen.html).
 
 One quadratic reads all 83,521 root settings on the original prime pair. [The next layer stops at seventeen](what-survived-the-next-layer.md) · [Try the length board](../../boards/selmer-length-at-seventeen.html).
