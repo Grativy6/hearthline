@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| What does the determinant remember about the last coordinate? | [The scaled Eichler map](https://github.com/Grativy6/riemann-hypothesis/blob/ae6dffbbcf8c922bc1c2974c41d153caaae77dc9/research/scaled-eichler-determinant/README.md), with a singular example checked by hand. |
 | How small can a decisive test be? | [One finite patch and one anchored block](one-finite-patch-and-one-anchored-block.md), with exact criteria for measuring a scale and checking parity. |
 | Can the same four readings hide arbitrarily different lengths? | [Four fixed readings and a length that can grow](four-fixed-readings-and-a-moving-frame.md), the exact coefficient condition on a two-vector frame. |
 | What does cancelling a multiplier let us forget? | [What a determinant forgets on the 18-board](what-a-determinant-forgets-on-the-18-board.md), four outcomes in every positive size. |

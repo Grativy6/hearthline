@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [The determinant of a scaled Eichler map](https://github.com/Grativy6/riemann-hypothesis/blob/ae6dffbbcf8c922bc1c2974c41d153caaae77dc9/research/scaled-eichler-determinant/README.md) | The final-coordinate formula, including singular forms. Chris Pang and Hearthline, 30 November 2026. |
 | [One finite patch and one anchored block](mathematics/one-finite-patch-and-one-anchored-block.md) | When an observed inequality or parity carries back to every input. Chris Pang and Hearthline, 30 November 2026. |
 | [Four fixed readings and a length that can grow](mathematics/four-fixed-readings-and-a-moving-frame.md) | A fixed two-by-two matrix, unbounded sideways length and an exact vanishing condition. Chris Pang and Hearthline, 29 November 2026. |
 | [What a determinant forgets on the 18-board](mathematics/what-a-determinant-forgets-on-the-18-board.md) | Exact determinant, inverse and norm-one criteria for scalar forms. Chris Pang and Hearthline, 29 November 2026. |
