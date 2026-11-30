@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [Three tests for polynomial powers](mathematics/three-tests-for-polynomial-powers.md) | Exact kernel and reducedness criterion, two independent nilpotent witnesses and the local trace application. Chris Pang and Hearthline, 29 November 2026. |
 | [Thirteen units of defect](mathematics/thirteen-units-of-defect.md) | Sharp root-weight rise, attained over the field of 25 elements, and the resulting divisibility bound. Chris Pang and Hearthline, 29 November 2026. |
 | [Which slopes can we keep?](mathematics/seventeen-and-t/which-slopes-can-we-keep.md) · [Board](boards/paired-precision.html) | Shared precision count, full untied module and a two-prime determinant of 50. Chris Pang and Hearthline, 29 November 2026. |
 | [What survives a change of slope?](mathematics/seventeen-and-t/when-a-slope-changes.md) · [Board](boards/when-a-slope-changes.html) | Exact zero-slope descent, two incomparable modules, and a class that keeps one digit. Chris Pang and Hearthline, 29 November 2026. |

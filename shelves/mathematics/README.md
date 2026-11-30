@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| When does a square stay visible to another calculation? | [Three tests for polynomial powers](three-tests-for-polynomial-powers.md), the golden ratio, and the dials with four, six and nine positions. |
 | How much defect buys six more powers? | [Thirteen units of defect](thirteen-units-of-defect.md) and the exact bound at each residue-field size. |
 | How many actual point values determine the theta function? | [Exactly its dimension at a good anchor](theta-coordinates/README.md) · [What the finite phase carries](theta-coordinates/finite-translations.md) |
 | How many exceptional slopes can neighbouring levels share? | [Count them and compare both primes](seventeen-and-t/which-slopes-can-we-keep.md) · [Explore](../boards/paired-precision.html). |
