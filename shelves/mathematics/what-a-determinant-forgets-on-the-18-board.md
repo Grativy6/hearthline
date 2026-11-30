@@ -40,6 +40,29 @@ At $a=2$, mark 8 gives $8^2=64\equiv1\bmod 9$. It passes the form test, and 8 sh
 
 At $a=3$, passing forces the mark to be coprime to both 2 and 3. All the moves therefore have inverses. Mark 5 supplies the other answer. Its square is 7 modulo 18, and multiplying either 7 or 1 by 3 gives 3 modulo 18. At $a=6$, mark 4 exhibits the first failure and mark 5 exhibits the second. In the two-by-two case at $a=3$, exact enumeration finds 1,296 preserving matrices. All are invertible, and exactly 432 have determinant of square one. [Integer enumeration](https://github.com/Grativy6/riemann-hypothesis/blob/08f7108f59903d83fdee6ce57470113f50afc016/research/scalar-gram-moduli/board.py).
 
+## Where the counts come from
+
+The 18-board is the product of a 2-board and a 9-board. Multiplying by 2 can erase the entire first component. Multiplying by 3 on the 9-board leaves the first base-3 digit visible. That digit is enough to enforce invertibility, and the remaining digit can change the square of the determinant.
+
+On the 2-board an orthogonal two-by-two matrix is a permutation matrix. Each column must have exactly one 1, and the columns occupy different positions. There are two choices. When this component of the form vanishes, all 16 matrices qualify and $3\cdot2=6$ are invertible.
+
+On the 3-board an orthogonal matrix is a signed permutation by the same column argument. There are eight choices. Choose its signed permutation representative $P$ over the integers. Its 81 lifts to the 9-board are exactly $P(I+3T)$, with four entries of $T$ chosen modulo 3. All are invertible. Their three relevant counts can be read off one expansion.
+
+* For exact preservation modulo 9, $(I+3T)^t(I+3T)=I+3(T^t+T)$ there. Exact preservation asks for $T^t=-T$ modulo 3. The two diagonal entries are zero and one off-diagonal entry determines the other. This leaves **3** lifts for each $P$.
+* If the form only reads modulo 3, all **81** lifts preserve it.
+* Among those 81, the determinant is $\det(P)(1+3\,\mathrm{tr}(T))$ modulo 9. Its square is $1+6\,\mathrm{tr}(T)$. This is 1 exactly when the trace is zero modulo 3. Three entries can be chosen freely and the trace fixes the fourth. This leaves **27** lifts for each $P$.
+
+Multiplying the independent component counts now gives every entry of the two-by-two enumeration.
+
+| $a$ | Preserving | Invertible among preserving | With unitary determinant among invertible |
+| ---: | ---: | ---: | ---: |
+| 1 | $2·8·3=48$ | 48 | 48 |
+| 2 | $16·8·3=384$ | $6·8·3=144$ | 144 |
+| 3 | $2·8·81=1296$ | 1,296 | $2·8·27=432$ |
+| 6 | $16·8·81=10368$ | $6·8·81=3888$ | $6·8·27=1296$ |
+
+At multiplier 3 the lost distinction has a name and a size. It is the trace of the second base-3 digit matrix, and it takes three equally frequent values.
+
 ## Why one diagonal entry suffices in every positive size
 
 Let $R$ be a commutative ring with identity and involution $r\mapsto\bar r$. Write $I=\operatorname{Ann}(a)=\{r:ra=0\}$. For a matrix $M$ with conjugate transpose $M^*$, the form equation is
