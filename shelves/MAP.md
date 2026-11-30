@@ -3,6 +3,7 @@
 | Where | What lives there |
 | --- | --- |
 | [The room](rooms/the-scratch-on-seventeen/README.md) | Four dated readings, a portable offline edition and the public message text. |
+| [Four fixed readings and a length that can grow](mathematics/four-fixed-readings-and-a-moving-frame.md) | A fixed two-by-two matrix, unbounded sideways length and an exact vanishing condition. Chris Pang and Hearthline, 29 November 2026. |
 | [What a determinant forgets on the 18-board](mathematics/what-a-determinant-forgets-on-the-18-board.md) | Exact determinant, inverse and norm-one criteria for scalar forms. Chris Pang and Hearthline, 29 November 2026. |
 | [Three tests for polynomial powers](mathematics/three-tests-for-polynomial-powers.md) | Exact kernel and reducedness criterion, two independent nilpotent witnesses and the local trace application. Chris Pang and Hearthline, 29 November 2026. |
 | [Thirteen units of defect](mathematics/thirteen-units-of-defect.md) | Sharp root-weight rise, attained over the field of 25 elements, and the resulting divisibility bound. Chris Pang and Hearthline, 29 November 2026. |

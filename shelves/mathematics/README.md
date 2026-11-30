@@ -6,6 +6,7 @@
 
 | A question you can take away | Mathematical work |
 | --- | --- |
+| Can the same four readings hide arbitrarily different lengths? | [Four fixed readings and a length that can grow](four-fixed-readings-and-a-moving-frame.md), the exact coefficient condition on a two-vector frame. |
 | What does cancelling a multiplier let us forget? | [What a determinant forgets on the 18-board](what-a-determinant-forgets-on-the-18-board.md), four outcomes in every positive size. |
 | When does a square stay visible to another calculation? | [Three tests for polynomial powers](three-tests-for-polynomial-powers.md), the golden ratio, and the dials with four, six and nine positions. |
 | How much defect buys six more powers? | [Thirteen units of defect](thirteen-units-of-defect.md) and the exact bound at each residue-field size. |
